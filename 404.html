@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota não encontrada, Guilherme Ferreira</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#FFFFFF;--ink:#14181C;--soft:#4A5560;--rule:#DFE3E6;--accent:#E3120B}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111315;--ink:#ECEEF0;--soft:#B3BAC1;--rule:#30363C;--accent:#FF3B2F}}
+:root[data-theme=dark]{--bg:#111315;--ink:#ECEEF0;--soft:#B3BAC1;--rule:#30363C;--accent:#FF3B2F}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);line-height:1.5}
+.bar{border-bottom:1px solid var(--rule)}.bar a{display:inline-block;padding:18px 16px;font-weight:600;color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.cat{margin:0;font-size:13px;font-weight:600;color:var(--accent)}
+.lead{font-size:20px;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink)}
+.btn.ghost{background:none;color:var(--ink)}
+.nfp{padding-top:clamp(28px,4vw,48px);padding-bottom:40px;max-width:760px}
+.nfp h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:8px 0 12px;outline:none}
+.nfsvg{display:block;width:100%;max-width:460px;height:auto;margin:16px 0 8px;overflow:visible}
+.nfrt{fill:none;stroke:var(--soft);stroke-width:1.6;stroke-dasharray:4 6;opacity:.7}
+.nfpt{fill:var(--accent)}.nfbase{font:600 11px/1 var(--display,system-ui);letter-spacing:.12em;fill:var(--soft)}
+.nfx path{stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
+.nfpl path{fill:var(--ink);transform:scale(1.6)}
+.nfbd{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.nfact{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}.nfact .btn{margin-left:0}
+</style></head><body>
+<header class="bar"><div class="wrap"><a href="/">Guilherme Ferreira</a></div></header>
+<main class="wrap"><div class="nfp"><p class="cat">Erro 404</p><h1 id="h-nf" tabindex="-1">Rota não encontrada</h1><p class="lead">Este voo não consta no plano. Vamos voltar para a base.</p><svg class="nfsvg" viewBox="0 0 420 170" aria-hidden="true"><path class="nfrt" id="nfrt" d="M40 140 C 110 140, 170 60, 270 48 C 340 40, 382 68, 366 100 C 350 130, 260 142, 160 138 C 100 136, 60 140, 40 140"/><circle class="nfpt" cx="40" cy="140" r="6"/><text class="nfbase" x="40" y="162" text-anchor="middle">BASE</text><g class="nfx" transform="translate(392 34)"><path d="M-7 -7L7 7M7 -7L-7 7"/></g><g class="nfpl"><path d="M-2 -1.5 9 0l-11 1.5 2.5 6h-2.5l-5-6.2-5 .2 1.5-1.5-1.5-1.5 5 .2 5-6.2h2.5z"/><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#nfrt"/></animateMotion></g></svg><p class="nfbd"><span>Voo GF404</span><span>Destino desconhecido</span><span>Status: retornando</span></p><p class="nfact"><a class="btn" href="/">Voltar para a base</a><a class="btn ghost" href="/#/projetos">Ver os projetos</a></p></div></main>
+<script>
+(()=>{let l='pt';try{const s=localStorage.getItem('gf-lang');if(s)l=s;else if(!/^pt/i.test(navigator.language||''))l='en'}catch(e){if(!/^pt/i.test(navigator.language||''))l='en'}
+try{const t=localStorage.getItem('gf-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const s=document.querySelector('.nfsvg');s&&s.pauseAnimations&&s.pauseAnimations()}
+if(l!=='en')return;const D={"Erro 404": "Error 404", "Rota não encontrada": "Route not found", "Este voo não consta no plano. Vamos voltar para a base.": "This flight isn't in the flight plan. Let's head back to base.", "Voo GF404": "Flight GF404", "Destino desconhecido": "Destination unknown", "Status: retornando": "Status: returning", "Voltar para a base": "Back to base", "Ver os projetos": "See the projects"};document.documentElement.lang='en';document.title='Route not found, Guilherme Ferreira';
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(D[t])n.nodeValue=n.nodeValue.replace(t,D[t])}})();
+</script></body></html>
