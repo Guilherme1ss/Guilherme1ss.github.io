@@ -1612,6 +1612,8 @@ html,body{overflow-x:clip}
 .flagend + .pg{margin-top:12px}
 .flg{width:26px;height:26px;flex:none}.flg .flp{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;fill:none}.flg rect{fill:var(--bg);stroke:var(--ink);stroke-width:.4}.flg rect.fk{fill:var(--ink)}
 .fbot .fmus{margin-top:4px}
+.postcred,.descent{display:none}
+html.pcon .postcred,html.pcon .descent{display:block}
 .foot:has(.descent){z-index:auto}
 .descent{position:relative;z-index:101;height:240vh;margin-top:40px}
 .postcred{position:relative;z-index:101;margin:clamp(70vh,90vh,900px) 0 0}
@@ -8593,6 +8595,8 @@ function open(){
 })();
 
 
+/* referências: a cena pós-créditos só aparece na página de projetos */
+{const sync=()=>{const r=location.hash.replace(/^#\/?/,'').split(/[?#]/)[0];document.documentElement.classList.toggle('pcon',r==='projetos');const pc=document.querySelector('.postcred');if(pc&&r!=='projetos')pc.classList.remove('play')};addEventListener('hashchange',sync);sync()}
 /* aviso no celular: melhor no computador, some quando a pessoa fecha */
 {const n=document.querySelector('.mobnote');if(n){let k=0;try{k=localStorage.getItem('gf-mobnote')}catch(e){}if(!k)n.hidden=false;n.querySelector('.mnx').addEventListener('click',()=>{n.hidden=true;try{localStorage.setItem('gf-mobnote','1')}catch(e){}})}}
 /* referências: arma de portais no botão do modo planilha, abre um portal verde e atravessa para a planilha */
