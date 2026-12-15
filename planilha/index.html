@@ -32,7 +32,10 @@ body{margin:0;background:var(--chrome);color:var(--ink);font:14px/1.4 var(--ui);
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--selc);outline-offset:1px}
-#app{display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;height:100dvh}
+#app{display:grid;grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto;height:100dvh}
+.mb{height:0;overflow:hidden;display:flex;align-items:center;gap:8px;background:light-dark(#fff4ce,#3d3317);color:var(--ink);font:13px/1.3 var(--ui)}
+.mb b{font-weight:600}.mb .mi{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid light-dark(#9c5700,#ffd866);color:light-dark(#9c5700,#ffd866);display:grid;place-items:center;font:700 11px/1 var(--ui)}
+.mb p{margin:0;flex:1}.mb button{flex:none;width:32px;height:32px;border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer;border-radius:3px}.mb button:hover{background:light-dark(#f0e2a8,#4d4120)}
 .tb{display:flex;align-items:center;gap:10px;background:var(--title);color:#fff;padding:6px 12px;min-height:40px}
 .mono{width:26px;height:26px;border-radius:4px;background:#fff;color:var(--title);display:grid;place-items:center;font:700 12px var(--ui);flex:none}
 .fn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -225,6 +228,7 @@ main{overflow:auto;background:var(--bg);position:relative;border-top:1px solid v
  .tosite{padding:3px 7px;font-size:13px;min-height:28px}
  .k-h1.h1s{font-size:22px}
  .rt button{padding:7px 10px 5px}
+ .mb:not([hidden]){height:auto;padding:4px 4px 4px 10px;border-bottom:1px solid light-dark(#e8d48a,#5a4a1f)}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -238,6 +242,7 @@ main{overflow:auto;background:var(--bg);position:relative;border-top:1px solid v
   <a id="tosite" class="tosite" href="#"></a>
   <div class="lg" role="group" aria-label="Idioma / Language"><button id="lpt" type="button">PT</button><button id="len" type="button">EN</button></div>
  </header>
+ <div class="mb" id="mb" role="note"><span class="mi" aria-hidden="true">i</span><p id="mbt"></p><button type="button" id="mbx">✕</button></div>
  <nav class="rt" role="tablist" id="rtabs"></nav>
  <div class="rb" id="rbody"></div>
  <div class="fx">
@@ -578,6 +583,7 @@ $('rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if
 function zoom(z){st.zoom=Math.max(50,Math.min(200,z));$('zr').value=st.zoom;$('zp').textContent=st.zoom+'%';st.selKeep=st.sel;render(true)}
 $('zr').oninput=e=>zoom(+e.target.value);$('zi').onclick=()=>zoom(st.zoom+10);$('zo').onclick=()=>zoom(st.zoom-10);
 function setLang(l){lang=l;try{localStorage.setItem('gf-lang',l)}catch(e){}
+ $('mbt').innerHTML=l==='pt'?'<b>Dica:</b> para uma experiência melhor, abra esta planilha no computador.':'<b>Tip:</b> for the best experience, open this spreadsheet on a computer.';$('mbx').setAttribute('aria-label',l==='pt'?'Fechar aviso':'Close notice');$('mbx').title=l==='pt'?'Fechar':'Close';
  $('tosite').href=D.site;$('tosite').textContent=l==='pt'?'Ver versão site':'View website version';
  document.documentElement.lang=l==='pt'?'pt-BR':'en';
  $('lpt').setAttribute('aria-pressed',l==='pt');$('len').setAttribute('aria-pressed',l==='en');
@@ -586,6 +592,8 @@ function setLang(l){lang=l;try{localStorage.setItem('gf-lang',l)}catch(e){}
  $('tprev').setAttribute('aria-label',u('prev'));$('tnext').setAttribute('aria-label',u('next'));$('zi').setAttribute('aria-label',u('zin'));$('zo').setAttribute('aria-label',u('zout'));
  document.title=l==='pt'?'Guilherme Ferreira · Portfólio em planilha':'Guilherme Ferreira · Spreadsheet portfolio';
  ribbon();tabs();st.selKeep=st.sel;if(G)render(true)}
+try{if(localStorage.getItem('gf-pl-aviso-pc')==='1')$('mb').hidden=true}catch(e){}
+$('mbx').onclick=()=>{$('mb').hidden=true;try{localStorage.setItem('gf-pl-aviso-pc','1')}catch(e){}st.selKeep=st.sel;render(true)};
 $('lpt').onclick=()=>setLang('pt');$('len').onclick=()=>setLang('en');
 let rzT=0,lastW=innerWidth;addEventListener('resize',()=>{const m=innerWidth<720;if(m!==st.mob){st.mob=m;if(m&&st.rtab)st.rtab=null;ribbon();render();lastW=innerWidth;return}clearTimeout(rzT);rzT=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;st.selKeep=st.sel;render(true)}},180)});
 try{document.fonts&&document.fonts.ready.then(()=>{st.selKeep=st.sel;render(true)})}catch(e){}
