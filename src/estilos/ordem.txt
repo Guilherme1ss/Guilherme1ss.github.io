@@ -25,3 +25,4 @@
 24-ia-de-ligacao.css
 25-inicio-com-mais-impacto.css
 26-arvore-do-chatbot.css
+27-estalo-na-troca-de-idioma.css

@@ -1,0 +1,51 @@
+/* troca de idioma: o estalo de dedos que aparece abaixo do botão PT | EN */
+.estalo {
+  position: fixed;
+  z-index: 1200;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.estalo.vai {
+  visibility: visible;
+  animation: estalo 1.2s ease-out both;
+}
+@keyframes estalo {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.4) rotate(-12deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15) rotate(8deg);
+  }
+  30% {
+    transform: scale(0.95) rotate(-4deg);
+  }
+  42% {
+    transform: scale(1) rotate(0);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estalo.vai {
+    animation: estalo-calmo 1.2s linear both;
+  }
+  @keyframes estalo-calmo {
+    0%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}

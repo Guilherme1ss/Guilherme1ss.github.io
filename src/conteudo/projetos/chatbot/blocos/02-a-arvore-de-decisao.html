@@ -1,79 +1,140 @@
-<section class="blk rv"><h2>A árvore de conversa e decisão</h2><p class="fict"><span>Dados fictícios</span> Exemplo genérico, com textos e nomes inventados. A árvore real tem mais blocos.</p><p>Cada caixa é um grupo do fluxo, como no editor do Typebot. As etiquetas dizem o tipo de cada bloco: mensagem, botões, pergunta, condição, variável, código ou transferência.</p>
-<div class="tbt" role="group" aria-label="Exemplo da árvore de conversa e decisão do chatbot">
- <div class="tbt-lv">
-  <div class="tbt-g tbt-ini"><p class="tbt-gt">Início do fluxo</p><ul>
-   <li><i class="k-ev">Gatilho</i><span>Mensagem recebida no WhatsApp</span></li>
-   <li><i class="k-if">Condição</i><span>A primeira mensagem veio de um anúncio?</span></li>
-  </ul></div>
- </div>
- <div class="tbt-lv tbt-two">
-  <div class="tbt-br"><p class="tbt-lb">Veio de anúncio</p>
-   <div class="tbt-g"><p class="tbt-gt">Anúncio</p><ul>
-    <li><i class="k-var">Variável</i><span>origem = anúncio</span></li>
-    <li><i class="k-if">Condição</i><span>Contém "zero km" → Novos</span></li>
-    <li><i class="k-if">Condição</i><span>Contém "seminovo" → Seminovos</span></li>
-    <li><i class="k-if">Condição</i><span>Contém "revisão" → Serviços</span></li>
-   </ul><p class="tbt-nt">Pula o menu e segue direto para o setor</p></div>
-  </div>
-  <div class="tbt-br"><p class="tbt-lb">Direto no WhatsApp</p>
-   <div class="tbt-g"><p class="tbt-gt">Boas-vindas</p><ul>
-    <li><i class="k-msg">Mensagem</i><span>Olá! Sou a assistente virtual da Concessionária Modelo.</span></li>
-    <li><i class="k-btn">Botões</i><span>Aceito a política de privacidade</span></li>
-   </ul></div>
-   <div class="tbt-g"><p class="tbt-gt">Menu de setores</p><ul>
-    <li><i class="k-btn">Botões</i><span>1 Novos · 2 Seminovos · 3 Venda direta · 4 Serviços · 5 Consórcio · 6 Peças</span></li>
-    <li><i class="k-if">Condição</i><span>Opção inválida → reenvia o menu com uma dica</span></li>
-   </ul></div>
+<section class="blk rv"><h2>A árvore de conversa e decisão</h2><p class="fict"><span>Dados fictícios</span> Exemplo genérico, com textos e nomes inventados. O fluxo real tem mais blocos.</p><p>O fluxo é montado no editor do Typebot. Cada cartão é um grupo, cada linha dentro dele é um bloco, e as setas mostram para onde a conversa segue. As setas tracejadas são os laços que voltam a um ponto anterior.</p>
+<div class="tbc" id="tbc">
+ <div class="tbc-bar">
+  <ul class="tbc-lg" aria-label="Tipos de bloco">
+   <li class="k-txt">Mensagem</li><li class="k-in">Pergunta</li><li class="k-if">Lógica</li><li class="k-http">Integração</li>
+  </ul>
+  <div class="tbc-act">
+   <button type="button" class="tbc-b tbc-z" data-a="out" aria-label="Diminuir o zoom" title="Diminuir o zoom">−</button>
+   <button type="button" class="tbc-b tbc-z" data-a="in" aria-label="Aumentar o zoom" title="Aumentar o zoom">+</button>
+   <button type="button" class="tbc-b tbc-z" data-a="fit">Ajustar à tela</button>
+   <button type="button" class="tbc-b tbc-f" data-a="foco" aria-pressed="false"><span class="tbc-on1">Modo foco</span><span class="tbc-on2">Sair do modo foco</span></button>
   </div>
  </div>
- <div class="tbt-lv tbt-six">
-  <div class="tbt-br"><p class="tbt-lb">1</p><div class="tbt-g"><p class="tbt-gt">Novos</p><ul>
-   <li><i class="k-ask">Pergunta</i><span>Qual modelo você procura?</span></li>
-   <li><i class="k-var">Variável</i><code>{modelo}</code></li>
-   <li><i class="k-tag">Etiqueta</i><span>novos</span></li>
-  </ul></div></div>
-  <div class="tbt-br"><p class="tbt-lb">2</p><div class="tbt-g"><p class="tbt-gt">Seminovos</p><ul>
-   <li><i class="k-ask">Pergunta</i><span>Câmbio manual ou automático?</span></li>
-   <li><i class="k-ask">Pergunta</i><span>A partir de qual ano?</span></li>
-   <li><i class="k-ask">Pergunta</i><span>Qual faixa de preço?</span></li>
-   <li><i class="k-var">Variável</i><code>{cambio} {ano} {faixa}</code></li>
-   <li><i class="k-tag">Etiqueta</i><span>seminovos</span></li>
-  </ul></div></div>
-  <div class="tbt-br"><p class="tbt-lb">3</p><div class="tbt-g"><p class="tbt-gt">Venda direta</p><ul>
-   <li><i class="k-ask">Pergunta</i><span>A compra é para empresa ou produtor rural?</span></li>
-   <li><i class="k-var">Variável</i><code>{perfil}</code></li>
-   <li><i class="k-tag">Etiqueta</i><span>venda direta</span></li>
-  </ul></div></div>
-  <div class="tbt-br"><p class="tbt-lb">4</p><div class="tbt-g"><p class="tbt-gt">Serviços</p><ul>
-   <li><i class="k-ask">Pergunta</i><span>Qual serviço? Revisão, pneus ou funilaria</span></li>
-   <li><i class="k-ask">Pergunta</i><span>Qual dia e horário você prefere?</span></li>
-   <li><i class="k-var">Variável</i><code>{servico} {data}</code></li>
-   <li><i class="k-tag">Etiqueta</i><span>serviços</span></li>
-  </ul></div></div>
-  <div class="tbt-br tbt-end"><p class="tbt-lb">5</p><div class="tbt-g"><p class="tbt-gt">Consórcio</p><ul>
-   <li><i class="k-msg">Mensagem</i><span>Envia o contato do setor de consórcio</span></li>
-  </ul><p class="tbt-nt">A conversa termina aqui</p></div></div>
-  <div class="tbt-br tbt-end"><p class="tbt-lb">6</p><div class="tbt-g"><p class="tbt-gt">Peças</p><ul>
-   <li><i class="k-msg">Mensagem</i><span>Envia o contato do balcão de peças</span></li>
-  </ul><p class="tbt-nt">A conversa termina aqui</p></div></div>
+ <div class="tbc-vp" tabindex="0" role="region" aria-label="Canvas do fluxo do chatbot. Arraste para mover e use mais e menos para o zoom.">
+  <div class="tbc-w">
+   <svg class="tbc-ed" aria-hidden="true"></svg>
+
+   <div class="tbg tbg-ev" id="tg-ini" data-c="0">
+    <div class="tbk k-ev" data-ir="tg-ori"><span>Início do fluxo</span></div>
+   </div>
+
+   <div class="tbg" id="tg-ori" data-c="1"><p class="tbg-t">Origem da conversa</p>
+    <div class="tbk k-set"><span>Salva a primeira mensagem em <code>{{primeira_msg}}</code></span></div>
+    <div class="tbk k-if"><ul class="tbk-i">
+     <li data-ir="tg-anu"><code>{{primeira_msg}}</code> veio de um anúncio</li>
+     <li class="tbi-else" data-ir="tg-bv">Senão</li>
+    </ul></div>
+   </div>
+
+   <div class="tbg" id="tg-ina" data-c="1"><p class="tbg-t">Se o cliente parar de responder</p>
+    <div class="tbk k-wait"><span>Espera 10 minutos sem resposta</span></div>
+    <div class="tbk k-set"><span><code>{{lembretes}} = {{lembretes}} + 1</code></span></div>
+    <div class="tbk k-if"><ul class="tbk-i">
+     <li data-ir="tg-ina" data-loop="1"><code>{{lembretes}}</code> menor que 3: manda um lembrete e espera de novo</li>
+     <li class="tbi-else" data-ir="tg-fim">Senão</li>
+    </ul></div>
+   </div>
+
+   <div class="tbg" id="tg-anu" data-c="2"><p class="tbg-t">Veio de anúncio</p>
+    <div class="tbk k-set"><span><code>{{origem}} = anúncio</code></span></div>
+    <div class="tbk k-if"><ul class="tbk-i">
+     <li data-ir="tg-nov">Contém "zero km"</li>
+     <li data-ir="tg-sem">Contém "seminovo"</li>
+     <li data-ir="tg-ser">Contém "revisão"</li>
+     <li class="tbi-else" data-ir="tg-men">Senão</li>
+    </ul></div>
+   </div>
+
+   <div class="tbg" id="tg-bv" data-c="2"><p class="tbg-t">Boas-vindas</p>
+    <div class="tbk k-txt"><span>Olá! Sou a assistente virtual da Concessionária Modelo.</span></div>
+    <div class="tbk k-txt"><span>Para seguir, preciso que você aceite a nossa política de privacidade.</span></div>
+    <div class="tbk k-btn"><ul class="tbk-i">
+     <li data-ir="tg-men">Aceito</li>
+    </ul></div>
+   </div>
+
+   <div class="tbg" id="tg-fim" data-c="2"><p class="tbg-t">Encerramento</p>
+    <div class="tbk k-txt"><span>Como você não respondeu, vou encerrar por aqui. É só mandar um oi para voltar.</span></div>
+   </div>
+
+   <div class="tbg" id="tg-men" data-c="3"><p class="tbg-t">Menu de setores</p>
+    <div class="tbk k-txt"><span>Com qual setor você quer falar? Digite o número.</span></div>
+    <div class="tbk k-txt"><span>1 Novos · 2 Seminovos · 3 Venda direta · 4 Serviços · 5 Consórcio · 6 Peças</span></div>
+    <div class="tbk k-in"><span>Digite sua resposta…</span><code class="tbk-v">{{opcao}}</code></div>
+    <div class="tbk k-if"><ul class="tbk-i">
+     <li data-ir="tg-nov"><code>{{opcao}}</code> igual a 1</li>
+     <li data-ir="tg-sem"><code>{{opcao}}</code> igual a 2</li>
+     <li data-ir="tg-vd"><code>{{opcao}}</code> igual a 3</li>
+     <li data-ir="tg-ser"><code>{{opcao}}</code> igual a 4</li>
+     <li data-ir="tg-con"><code>{{opcao}}</code> igual a 5</li>
+     <li data-ir="tg-pec"><code>{{opcao}}</code> igual a 6</li>
+     <li class="tbi-else" data-ir="tg-inv">Senão</li>
+    </ul></div>
+   </div>
+
+   <div class="tbg" id="tg-inv" data-c="3"><p class="tbg-t">Opção inválida</p>
+    <div class="tbk k-set"><span><code>{{tentativas}} = {{tentativas}} + 1</code></span></div>
+    <div class="tbk k-if"><ul class="tbk-i">
+     <li data-ir="tg-tra"><code>{{tentativas}}</code> igual a 3 ou mais</li>
+     <li class="tbi-else">Senão</li>
+    </ul></div>
+    <div class="tbk k-txt"><span>Não entendi. Digite só o número do setor, de 1 a 6.</span></div>
+    <div class="tbk k-jump" data-ir="tg-men" data-loop="1"><span>Volta para o Menu de setores</span></div>
+   </div>
+
+   <div class="tbg" id="tg-nov" data-c="4"><p class="tbg-t">Novos</p>
+    <div class="tbk k-txt"><span>Qual modelo você procura?</span></div>
+    <div class="tbk k-in"><span>Digite sua resposta…</span><code class="tbk-v">{{modelo}}</code></div>
+    <div class="tbk k-set" data-ir="tg-hor"><span><code>{{setor}} = novos</code></span></div>
+   </div>
+
+   <div class="tbg" id="tg-sem" data-c="4"><p class="tbg-t">Seminovos</p>
+    <div class="tbk k-txt"><span>Câmbio manual ou automático?</span></div>
+    <div class="tbk k-btn"><ul class="tbk-i"><li>Manual</li><li>Automático</li></ul><code class="tbk-v">{{cambio}}</code></div>
+    <div class="tbk k-txt"><span>A partir de qual ano?</span></div>
+    <div class="tbk k-num"><span>Número entre 2010 e 2027</span><code class="tbk-v">{{ano}}</code><small>Se vier fora da faixa: "Digite um ano entre 2010 e 2027"</small></div>
+    <div class="tbk k-set" data-ir="tg-hor"><span><code>{{setor}} = seminovos</code></span></div>
+   </div>
+
+   <div class="tbg" id="tg-vd" data-c="4"><p class="tbg-t">Venda direta</p>
+    <div class="tbk k-txt"><span>A compra é para empresa ou produtor rural?</span></div>
+    <div class="tbk k-btn"><ul class="tbk-i"><li>Empresa</li><li>Produtor rural</li></ul><code class="tbk-v">{{perfil}}</code></div>
+    <div class="tbk k-set" data-ir="tg-hor"><span><code>{{setor}} = venda direta</code></span></div>
+   </div>
+
+   <div class="tbg" id="tg-ser" data-c="4"><p class="tbg-t">Serviços</p>
+    <div class="tbk k-btn"><ul class="tbk-i"><li>Revisão</li><li>Pneus</li><li>Funilaria</li></ul><code class="tbk-v">{{servico}}</code></div>
+    <div class="tbk k-date"><span>Qual dia você prefere?</span><code class="tbk-v">{{data}}</code></div>
+    <div class="tbk k-set" data-ir="tg-hor"><span><code>{{setor}} = serviços</code></span></div>
+   </div>
+
+   <div class="tbg" id="tg-con" data-c="4"><p class="tbg-t">Consórcio</p>
+    <div class="tbk k-txt"><span>Envia o contato do setor de consórcio. A conversa termina aqui.</span></div>
+   </div>
+
+   <div class="tbg" id="tg-pec" data-c="4"><p class="tbg-t">Peças</p>
+    <div class="tbk k-txt"><span>Envia o contato do balcão de peças. A conversa termina aqui.</span></div>
+   </div>
+
+   <div class="tbg" id="tg-hor" data-c="5"><p class="tbg-t">Horário de atendimento</p>
+    <div class="tbk k-code"><span>Calcula o dia da semana e a hora no fuso de Brasília</span><code class="tbk-v">{{aberto}}</code></div>
+    <div class="tbk k-if"><ul class="tbk-i">
+     <li data-ir="tg-tra"><code>{{aberto}}</code> é verdadeiro</li>
+     <li class="tbi-else" data-ir="tg-avi">Senão</li>
+    </ul></div>
+   </div>
+
+   <div class="tbg" id="tg-tra" data-c="6"><p class="tbg-t">Transferência</p>
+    <div class="tbk k-http"><span>Envia o lead ao CRM com as variáveis preenchidas</span></div>
+    <div class="tbk k-txt"><span>Pronto! Já passei a conversa para o time do setor.</span></div>
+   </div>
+
+   <div class="tbg" id="tg-avi" data-c="6"><p class="tbg-t">Aviso de horário</p>
+    <div class="tbk k-txt"><span>Agora estamos fora do horário. Seg. a sex. 9h às 18h, sáb. 9h às 13h.</span></div>
+    <div class="tbk k-http"><span>Deixa a conversa aberta no CRM para o time ver ao chegar</span></div>
+   </div>
+  </div>
  </div>
- <div class="tbt-lv tbt-mg"><p class="tbt-lb">Os setores 1 a 4 seguem para</p>
-  <div class="tbt-g"><p class="tbt-gt">Horário de atendimento</p><ul>
-   <li><i class="k-code">Código</i><span>Calcula o dia da semana e a hora no fuso de Brasília</span></li>
-   <li><i class="k-if">Condição</i><span>Seg. a sex. 9h às 18h · sáb. 9h às 13h</span></li>
-  </ul></div>
- </div>
- <div class="tbt-lv tbt-two">
-  <div class="tbt-br"><p class="tbt-lb">Dentro do horário</p><div class="tbt-g tbt-ok"><p class="tbt-gt">Transferência</p><ul>
-   <li><i class="k-go">Transferência</i><span>Entrega ao time do setor no CRM, com as variáveis preenchidas</span></li>
-  </ul></div></div>
-  <div class="tbt-br"><p class="tbt-lb">Fora do horário</p><div class="tbt-g"><p class="tbt-gt">Aviso de horário</p><ul>
-   <li><i class="k-msg">Mensagem</i><span>Avisa quando o atendimento volta</span></li>
-   <li><i class="k-go">Transferência</i><span>Deixa a conversa aberta para o time ver ao chegar</span></li>
-  </ul></div></div>
- </div>
- <div class="tbt-g tbt-side"><p class="tbt-gt">Se o cliente parar de responder</p><ul>
-  <li><i class="k-var">Variável</i><code>{espera} + 1</code></li>
-  <li><i class="k-msg">Mensagem</i><span>Até 3 lembretes, depois encerra por inatividade</span></li>
- </ul></div>
+ <p class="tbc-dica"><span class="tbc-on1">No modo foco, arraste para mover e use a roda do mouse ou o gesto de pinça para o zoom.</span><span class="tbc-on2">Esc fecha o modo foco.</span></p>
 </div></section>
