@@ -32,7 +32,7 @@ def lista_contatos(site):
 def rodape(site):
     r = site["rodape"]
     paginas = "".join(f'<li><a href="#/{m["rota"]}">{m["texto"]}</a></li>' for m in site["menu"] + [{"rota": "contato", "texto": "Contato"}])
-    paginas += f'<li><a class="fplan" href="/planilha/">{icone_rodape("planilha")}Ver em modo planilha</a></li>'
+    paginas += f'<li><a class="fplan" href="/planilha/">Ver em modo planilha</a></li>'
     contatos = "".join(
         f'\n      <li><a href="{c["link"]}"{LINK_EXTERNO}>{icone_rodape(c["icone"])}{c["nome"]}</a></li>' for c in site["contatos"]
     )
