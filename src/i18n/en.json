@@ -382,7 +382,7 @@
   "A semana inteira em uma tela de celular, sem login e sem servidor.": "The whole week on one phone screen, with no login and no server.",
   "Roda às 9h e às 22h, com log e modo de teste que só mostra o texto.": "Runs at 9 a.m. and 10 p.m., with a log and a test mode that only shows the text.",
   "O resultado é um arquivo só, fácil de mandar por e-mail ou mensagem.": "The result is a single file, easy to send by email or message.",
-  "Python, pandas, Streamlit, openpyxl, Tkinter, PyAutoGUI, PyInstaller": "Python, pandas, Streamlit, openpyxl, Tkinter, PyAutoGUI, PyInstaller",
+  "Python, pandas, Streamlit, openpyxl, JSON, Tkinter, PyAutoGUI, PyInstaller": "Python, pandas, Streamlit, openpyxl, JSON, Tkinter, PyAutoGUI, PyInstaller",
   "Prompt de IA de ligação que convida clientes para um evento de vendas": "AI phone-call prompt that invites customers to a sales event",
   "Testa cenários, como vender primeiro os carros parados há mais tempo.": "It tests scenarios, such as selling the longest-standing cars first.",
   "A página de carros críticos lista as placas que esperam há mais tempo.": "The critical cars page lists the plates that have waited the longest.",

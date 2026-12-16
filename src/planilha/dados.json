@@ -3098,8 +3098,8 @@
           "c": 9,
           "k": "td",
           "v": {
-            "pt": "Python, pandas, Streamlit, openpyxl, Tkinter, PyAutoGUI, PyInstaller",
-            "en": "Python, pandas, Streamlit, openpyxl, Tkinter, PyAutoGUI, PyInstaller"
+            "pt": "Python, pandas, Streamlit, openpyxl, JSON, Tkinter, PyAutoGUI, PyInstaller",
+            "en": "Python, pandas, Streamlit, openpyxl, JSON, Tkinter, PyAutoGUI, PyInstaller"
           },
           "cs": 4,
           "m": 0,
@@ -18058,8 +18058,8 @@
           "c": 3,
           "k": "tm",
           "v": {
-            "pt": "Python, pandas, Streamlit, openpyxl, Tkinter, PyAutoGUI, PyInstaller",
-            "en": "Python, pandas, Streamlit, openpyxl, Tkinter, PyAutoGUI, PyInstaller"
+            "pt": "Python, pandas, Streamlit, openpyxl, JSON, Tkinter, PyAutoGUI, PyInstaller",
+            "en": "Python, pandas, Streamlit, openpyxl, JSON, Tkinter, PyAutoGUI, PyInstaller"
           },
           "cs": 10,
           "m": 3

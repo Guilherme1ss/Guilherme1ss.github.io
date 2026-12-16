@@ -835,6 +835,7 @@
       "pandas",
       "Streamlit",
       "openpyxl",
+      "JSON",
       "Tkinter",
       "PyAutoGUI",
       "PyInstaller"
