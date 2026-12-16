@@ -510,19 +510,6 @@
     margin-top: 0;
   }
 }
-.aia {
-  margin: 16px 0 0;
-  padding: 12px 14px;
-  border-left: 3px solid var(--accent);
-  background: var(--well);
-  border-radius: 0 8px 8px 0;
-  font-size: 15px;
-  line-height: 1.55;
-  max-width: 40em;
-}
-.aia b {
-  font-weight: 600;
-}
 .when {
   margin: 8px 0 0;
   font-size: 14px;

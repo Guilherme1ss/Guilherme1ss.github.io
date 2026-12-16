@@ -1,6 +1,6 @@
 """Partes que aparecem em todas as páginas: cabeçalho, rodapé e contatos."""
 from .base import ler
-from .icones import PLANILHA, icone_rodape
+from .icones import LINK_FORA, PLANILHA, icone_rodape
 
 LINK_EXTERNO = ' target="_blank" rel="noopener"'
 
@@ -24,7 +24,7 @@ def cabecalho(site):
 def lista_contatos(site):
     """Lista da página Contato."""
     itens = "".join(
-        f'  <li><a href="{c["link"]}"{LINK_EXTERNO}><span>{c["nome"]}</span>{c["texto"]}</a></li>\n' for c in site["contatos"]
+        f'  <li><a href="{c["link"]}"{LINK_EXTERNO}><span>{c["nome"]}</span>{c["texto"]}{LINK_FORA}</a></li>\n' for c in site["contatos"]
     )
     return f'<ul class="contact">\n{itens}</ul>'
 
