@@ -1260,6 +1260,17 @@
           "cls": "big"
         },
         {
+          "r": 5,
+          "c": 2,
+          "k": "neutral",
+          "v": {
+            "pt": "Como eu uso IA. Uso o Claude e agentes de código para escrever e revisar código mais rápido. As regras de negócio, as consultas e a conferência de cada número são minhas.",
+            "en": "How I use AI. I use Claude and coding agents to write and review code faster. The business rules, the queries and the check of every number are mine."
+          },
+          "cs": 8,
+          "cls": "wide"
+        },
+        {
           "r": 8,
           "c": 2,
           "k": "h2",
