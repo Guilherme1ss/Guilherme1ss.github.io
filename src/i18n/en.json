@@ -341,7 +341,6 @@
   "Voltar para a base": "Back to base",
   "Ver os projetos": "See the projects",
   "Bandeirada! Você chegou ao fim deste projeto.": "Chequered flag! You've reached the end of this project.",
-  "Feito em Salvador, com Python e Power BI. Misturando Beatles, pagode e muito dendê.": "Made in Salvador, Brazil, with Python and Power BI. Mixing the Beatles, pagode and plenty of dendê.",
   "Cena pós-créditos": "Post-credits scene",
   "O próximo projeto já está em construção.": "The next project is already under construction.",
   "Rever a cena": "Replay the scene",
@@ -393,7 +392,6 @@
   "As semanas que ainda não amadureceram aparecem em cinza, fora da conta.": "Weeks that haven't matured yet show in gray, left out of the count.",
   "A participação de cada marca vem do faturamento da categoria no período.": "Each brand's share comes from the category's revenue in the period.",
   "A segunda página abre a venda por loja, por dia da semana e por horário.": "The second page breaks sales down by store, day of the week and hour.",
-  "Analista de Dados. Power BI, BigQuery e Python para decisões de estoque.": "Data Analyst. Power BI, BigQuery and Python for stock decisions.",
   "Indicador sem amostra suficiente fica em branco, em vez de virar alerta.": "An indicator without enough sample stays blank instead of becoming an alert.",
   "Lê as mesmas tabelas do dashboard e refaz cada métrica, semana a semana.": "It reads the same tables as the dashboard and rebuilds each metric, week by week.",
   "Projetos pessoais, feitos fora do trabalho, com código aberto no GitHub.": "Personal projects, made outside work, with open source code on GitHub.",
@@ -811,5 +809,7 @@
   "Na UFBA fiz o bacharelado interdisciplinar em Ciência e Tecnologia, concluído em 2025. Na iniciação científica, de 2022 a 2024, montei um grafo de conhecimento que integrava bases de educação, com Java, SQL, Python e SPARQL. Juntar fontes diferentes numa estrutura só é o que faço até hoje.": "At UFBA I did the interdisciplinary bachelor's degree in Science and Technology, completed in 2025. In undergraduate research, from 2022 to 2024, I built a knowledge graph that integrated education databases, with Java, SQL, Python and SPARQL. Bringing different sources into a single structure is what I still do today.",
   "Assistente de CRM": "CRM Assistant",
   "Varejo · Assistente de CRM": "Retail · CRM Assistant",
-  "Toco guitarra, violão, cavaquinho, piano e teclado: um instrumento diferente para cada estilo.": "I play electric guitar, acoustic guitar, cavaquinho, piano and keyboard: a different instrument for each style."
+  "Toco guitarra, violão, cavaquinho, piano e teclado: um instrumento diferente para cada estilo.": "I play electric guitar, acoustic guitar, cavaquinho, piano and keyboard: a different instrument for each style.",
+  "Feito em Salvador. Misturando Beatles, pagode e muito dendê.": "Made in Salvador, Brazil. Mixing the Beatles, pagode and plenty of dendê.",
+  "Analista de Dados. Power BI, BigQuery e Python para decisões de negócio.": "Data Analyst. Power BI, BigQuery and Python for business decisions."
 }
