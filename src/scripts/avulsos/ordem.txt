@@ -11,3 +11,5 @@
 10-referencias-arma-de-portais-no.js
 11-referencias-a-descida-ate-a.js
 12-referencias-cena-pos-creditos-toca.js
+13-canvas-do-fluxo-do-typebot.js
+14-estalo-na-troca-de-idioma.js
