@@ -20,7 +20,7 @@ def inicio(projetos, nav):
     cartoes = "".join(cartao_vitrine(p) for p in projetos)
     vitrine = (
         '<section class="page sec" id="vitrine" aria-labelledby="h-vit"><div class="sech"><h2 id="h-vit">Os projetos, de relance</h2>'
-        f'<p class="dl">Uma prévia dos {projeto.TOTAL}. Clique para abrir, ou siga em ordem depois do Sobre mim.</p></div>'
+        f'<p class="dl">Clique para abrir, ou siga em ordem depois do Sobre mim.</p></div>'
         '<div class="oca" id="oca"><div class="ogrid oca-t" id="oca-t" tabindex="0" role="group" aria-roledescription="carrossel" '
         f'aria-label="Prévia dos projetos, passam sozinhos">{cartoes}</div>'
         f'<div class="oca-ctl"><button type="button" class="oca-b" id="oca-pv" aria-label="Projeto anterior">{SETA_ESQ}</button>'
