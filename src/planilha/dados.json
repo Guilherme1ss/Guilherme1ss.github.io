@@ -1617,8 +1617,8 @@
           "c": 4,
           "k": "td",
           "v": {
-            "pt": "Analista de CRM",
-            "en": "CRM Analyst"
+            "pt": "Assistente de CRM",
+            "en": "CRM Assistant"
           },
           "sub": {
             "pt": "Novo Mix, rede de supermercados · jul. 2025 a fev. 2026",
@@ -2923,8 +2923,8 @@
           "c": 2,
           "k": "lab",
           "v": {
-            "pt": "2025 Varejo · Analista de CRM",
-            "en": "2025 Retail · CRM Analyst"
+            "pt": "2025 Varejo · Assistente de CRM",
+            "en": "2025 Retail · CRM Assistant"
           },
           "cs": 11
         },

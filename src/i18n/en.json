@@ -71,7 +71,6 @@
   "Página Inicial": "Home page",
   "SQL e BigQuery": "SQL and BigQuery",
   "pandas e NumPy": "pandas and NumPy",
-  "Analista de CRM": "CRM Analyst",
   "Dados fictícios": "Fictional data",
   "IA no dia a dia": "AI day to day",
   "Leitura da nota": "Score reading",
@@ -146,7 +145,6 @@
   "Engenharia da Computação": "Computer Engineering",
   "Relatórios para a gestão": "Reports for management",
   "UniAmérica · 2025 a 2026": "UniAmérica · 2025 to 2026",
-  "Varejo · Analista de CRM": "Retail · CRM Analyst",
   "Ver todos os 14 projetos": "See all 14 projects",
   "Abrir o dashboard ao vivo": "Open the live dashboard",
   "Ago. 2025 · CRM no varejo": "Aug. 2025 · Retail CRM",
@@ -811,5 +809,7 @@
   "Onde tudo se junta": "Where it all comes together",
   "Hoje junto o que aprendi em cada etapa num problema só, o estoque de seminovos: a nota do estoque, a esteira de entrada, os relatórios automáticos e o app de compra. E os carros, que sempre foram um interesse, viraram trabalho.": "Today I bring what I learned at each stage into a single problem, used-car stock: the stock score, the intake pipeline, the automated reports and the buying app. And cars, which were always an interest, became my work.",
   "Do robô do colégio ao estoque de seminovos: cada etapa me deu uma ferramenta que usei na seguinte. Role e veja no mapa as habilidades de cada uma.": "From the school robot to used-car stock: each stage gave me a tool I used in the next one. Scroll and see the skills of each one on the map.",
-  "Na UFBA fiz o bacharelado interdisciplinar em Ciência e Tecnologia, concluído em 2025. Na iniciação científica, de 2022 a 2024, montei um grafo de conhecimento que integrava bases de educação, com Java, SQL, Python e SPARQL. Juntar fontes diferentes numa estrutura só é o que faço até hoje.": "At UFBA I did the interdisciplinary bachelor's degree in Science and Technology, completed in 2025. In undergraduate research, from 2022 to 2024, I built a knowledge graph that integrated education databases, with Java, SQL, Python and SPARQL. Bringing different sources into a single structure is what I still do today."
+  "Na UFBA fiz o bacharelado interdisciplinar em Ciência e Tecnologia, concluído em 2025. Na iniciação científica, de 2022 a 2024, montei um grafo de conhecimento que integrava bases de educação, com Java, SQL, Python e SPARQL. Juntar fontes diferentes numa estrutura só é o que faço até hoje.": "At UFBA I did the interdisciplinary bachelor's degree in Science and Technology, completed in 2025. In undergraduate research, from 2022 to 2024, I built a knowledge graph that integrated education databases, with Java, SQL, Python and SPARQL. Bringing different sources into a single structure is what I still do today.",
+  "Assistente de CRM": "CRM Assistant",
+  "Varejo · Assistente de CRM": "Retail · CRM Assistant"
 }
