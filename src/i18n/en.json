@@ -750,5 +750,6 @@
   "Avisa quando o atendimento volta": "Says when the team is back",
   "Deixa a conversa aberta para o time ver ao chegar": "Leaves the chat open for the team to see when they arrive",
   "Se o cliente parar de responder": "If the customer stops replying",
-  "Até 3 lembretes, depois encerra por inatividade": "Up to 3 reminders, then closes for inactivity"
+  "Até 3 lembretes, depois encerra por inatividade": "Up to 3 reminders, then closes for inactivity",
+  "Início do fluxo": "Flow start"
 }
