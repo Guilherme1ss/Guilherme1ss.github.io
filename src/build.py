@@ -119,7 +119,7 @@ def corpo_index(site, projetos, capitulos):
     proprias = [parcial(p["pagina"], nav(p["rota"])).rstrip("\n") for p in projetos if "pagina" in p]
     rotas = [
         inicio(projetos, nav("")),
-        linha_do_tempo(capitulos, por_id, nav("projetos")),
+        linha_do_tempo(capitulos, por_id, (nav("projetos")[0], ("contato", "Contato"))),
         paginas_projeto + paineis,
         *proprias,
         parcial("sobre.html", nav("sobre")).rstrip("\n"),

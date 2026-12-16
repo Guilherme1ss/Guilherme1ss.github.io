@@ -606,6 +606,7 @@ html.pcon .descent {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
 }
 .dsph p {
   position: absolute;
@@ -636,7 +637,8 @@ html.pcon .descent {
   border-radius: 14px;
   overflow: hidden;
   color: #f3f4f5;
-  background: radial-gradient(1px 1px at 12% 18%, #fff8, transparent),
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8, transparent),
     radial-gradient(1px 1px at 72% 12%, #fff9, transparent),
     radial-gradient(1.5px 1.5px at 38% 64%, #fff7, transparent),
     radial-gradient(1px 1px at 86% 58%, #fff8, transparent),
@@ -942,6 +944,7 @@ html.pcon .descent {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 140;
   pointer-events: none;
   visibility: hidden;
@@ -1066,6 +1069,7 @@ html.pcon .descent {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 158;
   pointer-events: none;
 }

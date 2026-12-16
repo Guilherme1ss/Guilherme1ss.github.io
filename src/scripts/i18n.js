@@ -205,10 +205,7 @@
   try {
     const q = new URLSearchParams(location.search).get('lang');
     const s = localStorage.getItem('gf-lang');
-    start =
-      q === 'en' || q === 'pt'
-        ? q
-        : s || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+    start = q === 'en' || q === 'pt' ? q : s === 'en' || s === 'pt' ? s : 'pt';
   } catch (e) {}
   if (btn)
     btn.addEventListener('click', (e) => {

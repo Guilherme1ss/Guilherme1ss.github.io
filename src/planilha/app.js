@@ -9,10 +9,8 @@
   let lang = 'pt';
   try {
     const v = localStorage.getItem('gf-lang');
-    lang = v === 'pt' || v === 'en' ? v : /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
-  } catch (e) {
-    lang = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
-  }
+    lang = v === 'pt' || v === 'en' ? v : 'pt';
+  } catch (e) {}
   const st = {
     cur: 'inicio',
     showF: false,

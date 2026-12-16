@@ -21,6 +21,7 @@ HTML
 CRM
 Typebot
 JavaScript
+JSON
 WhatsApp
 requests
 BeautifulSoup
@@ -40,8 +41,6 @@ Power BI, DAX, SQL, BigQuery
 Python, Playwright, Streamlit
 Web scraping
 Games
-Rick and Morty
-Marvel
 guilherme.ferreira1ss@gmail.com
 LinkedIn
 guilherme-ferreira

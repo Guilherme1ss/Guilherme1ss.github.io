@@ -1,0 +1,314 @@
+/* chatbot: exemplo da árvore de conversa e decisão, só com CSS para ficar no lugar em qualquer zoom */
+.tbt {
+  --tbt-gap: 10px;
+  --tbt-line: color-mix(in srgb, var(--soft) 55%, transparent);
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: 13px;
+}
+.tbt ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.tbt-lv {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 26px;
+}
+.tbt-lv:first-child {
+  padding-top: 0;
+}
+.tbt-lv:not(:first-child)::before,
+.tbt-side::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 20px;
+  border-left: 2px solid var(--tbt-line);
+}
+.tbt-lv:not(:first-child)::after,
+.tbt-side::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: calc(50% - 4px);
+  border: 5px solid transparent;
+  border-top-color: var(--tbt-line);
+  border-bottom: 0;
+}
+.tbt-lv > .tbt-g {
+  width: min(100%, 420px);
+}
+.tbt-mg > .tbt-lb {
+  margin: 0 0 6px;
+}
+.tbt-g {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 8px 10px 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  min-width: 0;
+}
+.tbt-g + .tbt-g {
+  margin-top: 22px;
+}
+.tbt-g + .tbt-g::before {
+  content: '';
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  height: 20px;
+  border-left: 2px solid var(--tbt-line);
+}
+.tbt-ini {
+  border-color: var(--series);
+}
+.tbt-ok {
+  border-color: var(--ok);
+}
+.tbt-gt {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.tbt li {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  background: var(--well);
+  border-radius: 6px;
+  padding: 4px 6px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.tbt li i {
+  flex: none;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--tk);
+  background: color-mix(in srgb, var(--tk) 14%, transparent);
+}
+.tbt code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.k-ev {
+  --tk: var(--cc);
+}
+.k-if {
+  --tk: var(--cn);
+}
+.k-var {
+  --tk: var(--series);
+}
+.k-msg {
+  --tk: var(--cs);
+}
+.k-btn {
+  --tk: var(--g-dados);
+}
+.k-ask {
+  --tk: var(--g-auto);
+}
+.k-code {
+  --tk: var(--g-int);
+}
+.k-tag {
+  --tk: var(--cc);
+}
+.k-go {
+  --tk: var(--accent);
+}
+.tbt-nt {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--soft);
+}
+.tbt-lb {
+  margin: 0 auto 6px;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--soft);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 1px 9px;
+  text-align: center;
+}
+.tbt-side {
+  position: relative;
+  margin: 26px auto 0;
+  width: min(100%, 420px);
+  border-style: dashed;
+}
+.tbt-side::before,
+.tbt-side::after {
+  display: none;
+}
+/* galhos: uma linha horizontal liga o centro da primeira à última coluna */
+.tbt-two,
+.tbt-six {
+  display: grid;
+  gap: var(--tbt-gap);
+  align-items: start;
+}
+.tbt-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tbt-six {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.tbt-br {
+  position: relative;
+  padding-top: 14px;
+  min-width: 0;
+}
+.tbt-br::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 14px;
+  border-left: 2px solid var(--tbt-line);
+}
+.tbt-two > .tbt-br:first-child::after,
+.tbt-six > .tbt-br:first-child::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-top: 2px solid var(--tbt-line);
+}
+.tbt-two > .tbt-br:first-child::after {
+  width: calc(100% + var(--tbt-gap));
+}
+.tbt-six > .tbt-br:first-child::after {
+  width: calc(500% + 5 * var(--tbt-gap));
+}
+.tbt-two,
+.tbt-six {
+  padding-top: 20px;
+}
+.tbt-end .tbt-g {
+  border-style: dashed;
+}
+/* em telas estreitas os galhos viram uma lista, com a linha do lado esquerdo */
+@media (max-width: 1100px) {
+  .tbt-six {
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 640px) {
+  .tbt-two {
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 1100px) {
+  .tbt-six {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 16px;
+  }
+  .tbt-six > .tbt-br {
+    padding-top: 8px;
+  }
+  .tbt-six > .tbt-br:first-child::after {
+    top: 17px;
+    left: -16px;
+    width: 14px;
+  }
+  .tbt-six > .tbt-br::after {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: -16px;
+    width: 14px;
+    border-top: 2px solid var(--tbt-line);
+  }
+  .tbt-six > .tbt-br::before {
+    left: -16px;
+    top: calc(-1 * var(--tbt-gap));
+    height: calc(100% + var(--tbt-gap));
+  }
+  .tbt-six > .tbt-br:first-child::before {
+    top: 0;
+    height: 100%;
+  }
+  .tbt-six > .tbt-br:last-child::before {
+    height: calc(17px + var(--tbt-gap));
+  }
+  .tbt-six > .tbt-br:first-child > .tbt-lb::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -16px;
+    width: calc(50% + 8px);
+    border-top: 2px solid var(--tbt-line);
+  }
+  .tbt-six > .tbt-br > .tbt-lb {
+    margin-left: 0;
+  }
+}
+@media (max-width: 640px) {
+  .tbt-two {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 16px;
+  }
+  .tbt-two > .tbt-br {
+    padding-top: 8px;
+  }
+  .tbt-two > .tbt-br:first-child::after {
+    top: 17px;
+    left: -16px;
+    width: 14px;
+  }
+  .tbt-two > .tbt-br::after {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: -16px;
+    width: 14px;
+    border-top: 2px solid var(--tbt-line);
+  }
+  .tbt-two > .tbt-br::before {
+    left: -16px;
+    top: calc(-1 * var(--tbt-gap));
+    height: calc(100% + var(--tbt-gap));
+  }
+  .tbt-two > .tbt-br:first-child::before {
+    top: 0;
+    height: 100%;
+  }
+  .tbt-two > .tbt-br:last-child::before {
+    height: calc(17px + var(--tbt-gap));
+  }
+  .tbt-two > .tbt-br:first-child > .tbt-lb::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -16px;
+    width: calc(50% + 8px);
+    border-top: 2px solid var(--tbt-line);
+  }
+  .tbt-two > .tbt-br > .tbt-lb {
+    margin-left: 0;
+  }
+}

@@ -596,6 +596,7 @@
       "Converx (plataforma de atendimento baseada no Chatwoot)",
       "Typebot",
       "JavaScript",
+      "JSON",
       "WhatsApp"
     ],
     "miniatura": {
@@ -620,6 +621,10 @@
       {
         "tipo": "html",
         "arquivo": "01-converse-com-o-bot.html"
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-a-arvore-de-decisao.html"
       },
       {
         "tipo": "como",

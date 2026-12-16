@@ -6,11 +6,39 @@
     let busy = 0;
     /* as letras: cada caractere visível é desenhado num canvas e vira partículas */
     const SKIP = '.lng,#dsprev,.ptl,.mobnote,.lsfx,script,style,svg,canvas,textarea,input,select';
+    /* tamanho real da janela, em px de CSS; vale para qualquer zoom do navegador e para o celular */
+    const vp = () => ({
+      W: document.documentElement.clientWidth || innerWidth,
+      H: innerHeight,
+    });
+    /* o que o elemento deixa ver: recorte dos pais com overflow, opacidade somada e texto escondido */
+    function view(el, memo) {
+      if (!el || el === document.documentElement) return { l: -1e9, t: -1e9, r: 1e9, b: 1e9, op: 1, off: 0 };
+      if (memo.has(el)) return memo.get(el);
+      const up = view(el.parentElement, memo),
+        cs = getComputedStyle(el),
+        v = { l: up.l, t: up.t, r: up.r, b: up.b, op: up.op * +cs.opacity, off: up.off };
+      if (cs.clip && cs.clip !== 'auto' && cs.position !== 'static' && cs.position !== 'relative') v.off = 1;
+      if (
+        cs.overflowX !== 'visible' ||
+        cs.overflowY !== 'visible' ||
+        (cs.clipPath && cs.clipPath !== 'none')
+      ) {
+        const b = el.getBoundingClientRect();
+        if (b.width < 2 || b.height < 2) v.off = 1;
+        v.l = Math.max(v.l, b.left);
+        v.t = Math.max(v.t, b.top);
+        v.r = Math.min(v.r, b.right);
+        v.b = Math.min(v.b, b.bottom);
+      }
+      memo.set(el, v);
+      return v;
+    }
     function grab() {
-      const W = innerWidth,
-        H = innerHeight,
+      const { W, H } = vp(),
         list = [],
         els = new Set(),
+        memo = new Map(),
         rg = document.createRange(),
         tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let n,
@@ -24,8 +52,15 @@
         const bb = rg.getBoundingClientRect();
         if (!bb.width || bb.bottom < 0 || bb.top > H || bb.right < 0 || bb.left > W) continue;
         const cs = getComputedStyle(pe);
-        if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
-        const font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily,
+        if (cs.visibility === 'hidden') continue;
+        const vw = view(pe, memo);
+        if (vw.off || vw.op < 0.05 || vw.r <= vw.l || vw.b <= vw.t) continue;
+        /* elemento com escala (transform): a letra é desenhada no tamanho que aparece na tela */
+        const fs = parseFloat(cs.fontSize) || 16,
+          ow = pe.offsetWidth,
+          sc = ow ? pe.getBoundingClientRect().width / ow : 1,
+          k = sc > 0.2 && Math.abs(sc - 1) > 0.02 ? sc : 1;
+        const font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs * k + 'px ' + cs.fontFamily,
           up = cs.textTransform === 'uppercase',
           col = cs.color;
         let any = 0;
@@ -43,6 +78,10 @@
           const r = rg.getClientRects()[0];
           if (ch.length > 1) i++;
           if (!r || !r.width || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
+          /* letra cortada pelo pai (carrossel, caixa com rolagem) fica de fora */
+          const cx = r.left + r.width / 2,
+            cy = r.top + r.height / 2;
+          if (cx < vw.l || cx > vw.r || cy < vw.t || cy > vw.b) continue;
           list.push({
             ch: up ? ch.toUpperCase() : ch,
             x: r.left,
@@ -50,7 +89,7 @@
             h: r.height,
             font,
             col,
-            ls: cs.letterSpacing,
+            op: Math.min(1, vw.op),
           });
           any = 1;
           cnt++;
@@ -59,9 +98,14 @@
       }
       return { list, els: [...els] };
     }
+    /* assinatura das posições, para saber se o texto novo ainda se mexeu depois da troca */
+    const sig = (g) => {
+      let s = g.list.length;
+      for (const o of g.list) s = (s * 31 + Math.round(o.x) * 7 + Math.round(o.y)) % 1e9;
+      return s;
+    };
     function raster(g, dpr) {
-      const W = innerWidth,
-        H = innerHeight,
+      const { W, H } = vp(),
         CW = Math.round(W * dpr),
         CH = Math.round(H * dpr),
         c = document.createElement('canvas');
@@ -80,6 +124,7 @@
           as = m.fontBoundingBoxAscent || parseFloat(o.font) * 0.8,
           de = m.fontBoundingBoxDescent || parseFloat(o.font) * 0.2;
         x.fillStyle = o.col;
+        x.globalAlpha = o.op;
         x.fillText(o.ch, o.x, o.y + (o.h - (as + de)) / 2 + as);
       }
       const d = x.getImageData(0, 0, CW, CH).data;
@@ -122,6 +167,9 @@
       cv.setAttribute('aria-hidden', 'true');
       cv.width = CW;
       cv.height = CH;
+      /* o canvas ocupa exatamente a janela medida, e não 100vw/100vh (no celular e com zoom eles diferem) */
+      cv.style.width = CW / dpr + 'px';
+      cv.style.height = CH / dpr + 'px';
       document.body.appendChild(cv);
       const g = cv.getContext('2d');
       const pc = document.createElement('canvas');
@@ -150,16 +198,38 @@
           for (let i = 0; i < s; i++) buf[o + i] = v;
         }
       };
+      let gone = 0;
+      /* mede o texto novo com tudo visível e volta a esconder */
+      const take = () => {
+        if (gone) return;
+        hideText(A.els, 0);
+        if (B) hideText(B.els, 0);
+        const nb = grab();
+        hideText(A.els, 1);
+        hideText(nb.els, 1);
+        if (!B || sig(nb) !== sig(B)) {
+          if (B) B.els.forEach((e) => nb.els.includes(e) || e.classList.remove('lsfx-t'));
+          B = nb;
+          RB = raster(B, dpr);
+        }
+      };
       setTimeout(() => {
         window.__setLang(l);
-        requestAnimationFrame(() => {
-          hideText(A.els, 0);
-          B = grab();
-          hideText(A.els, 1);
-          hideText(B.els, 1);
-          RB = raster(B, dpr);
-        });
+        /* espera o layout assentar (dois quadros) e confere de novo antes da montagem começar */
+        requestAnimationFrame(() => requestAnimationFrame(take));
+        setTimeout(take, TRAV - 60);
       }, IN0 - 30);
+      /* fim da animação; também encerra na hora se a janela mudar de tamanho ou de zoom */
+      const end = () => {
+        if (gone) return;
+        gone = 1;
+        removeEventListener('resize', end);
+        hideText(A.els, 0);
+        if (B) hideText(B.els, 0);
+        cv.remove();
+        busy = 0;
+      };
+      addEventListener('resize', end);
       function fr(now) {
         const t = now - t0;
         g.clearRect(0, 0, CW, CH);
@@ -235,12 +305,7 @@
           px.putImageData(img, 0, 0);
           g.drawImage(pc, 0, 0);
         }
-        const end = () => {
-          hideText(A.els, 0);
-          if (B) hideText(B.els, 0);
-          cv.remove();
-          busy = 0;
-        };
+        if (gone) return;
         if ((done && !live) || t > 3500) {
           end();
           return;
