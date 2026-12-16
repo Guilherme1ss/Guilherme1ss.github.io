@@ -1,0 +1,20 @@
+ATENDIMENTO HUMANO
+  se dia_semana = "Domingo"                       -> fora do horário
+  se dia_semana = "Sábado"
+      e (hora < 9 ou hora >= 13)                  -> fora do horário
+  se hora < 9 ou hora >= 18                       -> fora do horário
+  senão                                           -> transfere ao time
+
+FORA DO HORÁRIO
+  avisa o horário de atendimento
+  deixa a conversa aberta no CRM para o time ver ao chegar
+
+ESPERA
+  espera = espera + 1
+  se espera >= 3  -> avisa que a conversa será encerrada por inatividade
+
+MENSAGEM DE ANÚNCIO (Facebook ou Instagram)
+  texto em minúsculas
+  contém "0 km" ou "zero km"                      -> time de Novos
+  contém "seminovo" ou "usado"                    -> time de Seminovos
+  contém "oficina", "revisão", "pneu", "pintura"  -> time de Serviços

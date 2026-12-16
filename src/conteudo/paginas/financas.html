@@ -1,0 +1,123 @@
+<article class="ppage page fin" data-route="financas" hidden aria-labelledby="h-fin">
+  <p class="crumb step"><span>Projetos pessoais</span><span aria-hidden="true">·</span><span>Projeto 14 de 14</span></p>
+  <p class="cat">Projeto pessoal</p>
+  <h1 id="h-fin" tabindex="-1">Controle de gastos pessoal</h1>
+  <p class="lead">App web para controlar cartões de crédito, faturas, parcelas, gastos de terceiros, orçamentos e metas. Funciona no celular e no computador e abre sem internet.</p>
+  <p class="tools">JavaScript, PWA, IndexedDB. Feito com o Claude.</p>
+  <ul class="facts"><li>Os dados ficam só no aparelho: nada vai para servidor.</li><li>Dinheiro sempre em centavos inteiros, sem erro de arredondamento.</li><li>Uma compra dividida com outra pessoa fecha no centavo, parcela a parcela.</li></ul>
+  <p class="cta"><a class="btn" href="https://guilherme1ss.github.io/controle-financeiro/">Abrir o app</a><a class="lnk" href="https://github.com/Guilherme1ss/controle-financeiro">Ver o código no GitHub</a></p>
+  <div class="blk"><h3>As telas</h3><p class="dl">Telas reais do app no celular, com os dados de exemplo que ele mesmo carrega. Arraste para o lado para ver as outras.</p><ul class="phones"><li><figure><img src="img/6628e71ac883.jpg" width="360" height="779" loading="lazy" alt="Tela Principal do app: quanto gastei no mês, o total com terceiros e as próximas faturas"><figcaption>Principal</figcaption></figure></li><li><figure><img src="img/8afb4534a19a.jpg" width="360" height="779" loading="lazy" alt="Tela Cartões do app: limite, valor em aberto e datas de fechamento de cada cartão"><figcaption>Cartões</figcaption></figure></li><li><figure><img src="img/88d1221b9c6e.jpg" width="360" height="779" loading="lazy" alt="Tela Gráficos do app: gastos do mês por categoria"><figcaption>Gráficos</figcaption></figure></li><li><figure><img src="img/8457df4336aa.jpg" width="360" height="779" loading="lazy" alt="Tela Orçamentos do app: quanto sobra de cada limite do mês"><figcaption>Orçamentos</figcaption></figure></li><li><figure><img src="img/fa0d4b4e641e.jpg" width="360" height="779" loading="lazy" alt="Tela Terceiros do app: quanto outras pessoas devem das compras feitas nos meus cartões"><figcaption>Terceiros</figcaption></figure></li><li><figure><img src="img/4a49a0bd74ad.jpg" width="360" height="779" loading="lazy" alt="Tela Metas do app: quanto falta para a reserva de emergência"><figcaption>Metas</figcaption></figure></li></ul></div>
+  <div class="blk"><h3>Simule uma compra parcelada</h3>
+  <div class="demo" id="fin-d">
+    <div class="ctrls three" id="fin-s"></div>
+    <div class="scroll"><table class="tbl" id="fin-t"><thead><tr><th scope="col">Parcela</th><th scope="col">Fatura que vence em</th><th scope="col" class="n">Valor</th><th scope="col" class="n">Sua parte</th><th scope="col" class="n">Parte da outra pessoa</th></tr></thead><tbody></tbody></table></div>
+    <p class="dl" id="fin-r" aria-live="polite">&nbsp;</p>
+  </div></div>
+  <div class="blk"><h3>O código</h3><p class="dl">Trechos adaptados do código do app, que é público no GitHub.</p><div class="viewer"><div class="vbar"><div class="tabs" role="tablist" aria-label="Arquivos"><button type="button" role="tab" id="ct-fin-0" aria-controls="cp-fin-0" aria-selected="true" tabindex="0">centavos.js</button><button type="button" role="tab" id="ct-fin-1" aria-controls="cp-fin-1" aria-selected="false" tabindex="-1">ciclo_do_cartao.js</button><button type="button" role="tab" id="ct-fin-2" aria-controls="cp-fin-2" aria-selected="false" tabindex="-1">parcelamento.js</button></div><button type="button" class="copy">Copiar</button></div><div class="cpane long" role="tabpanel" id="cp-fin-0" aria-labelledby="ct-fin-0"><pre class="code"><code><span class="ln"><span class="c">// Toda conta de dinheiro roda em centavos (inteiros). Arredondar fica para a tela.</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="k">const</span> somar = (lista) =&gt; <span class="f">lista.reduce</span>((acc, x) =&gt; acc + x, <span class="n">0</span>);</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">emPartesIguais</span>(totalCentavos, quantidade) {</span>
+<span class="ln">  <span class="k">if</span> (!<span class="f">Number.isInteger</span>(quantidade) || quantidade &lt;= <span class="n">0</span>) {</span>
+<span class="ln">    <span class="k">throw</span> <span class="k">new</span> <span class="f">RangeError</span>(<span class="s">&#x27;quantidade precisa ser um inteiro positivo&#x27;</span>);</span>
+<span class="ln">  }</span>
+<span class="ln">  <span class="k">const</span> piso = <span class="f">Math.trunc</span>(totalCentavos / quantidade);</span>
+<span class="ln">  <span class="k">const</span> sobra = totalCentavos - piso * quantidade;</span>
+<span class="ln">  <span class="k">const</span> passo = <span class="f">Math.sign</span>(sobra);</span>
+<span class="ln">  <span class="k">return</span> <span class="f">Array.from</span>({ length: quantidade }, (_, i) =&gt;</span>
+<span class="ln">    i &lt; <span class="f">Math.abs</span>(sobra) ? piso + passo : piso</span>
+<span class="ln">  );</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">proporcional</span>(valorCentavos, pesos) {</span>
+<span class="ln">  <span class="k">if</span> (!pesos.length) <span class="k">return</span> [];</span>
+<span class="ln">  <span class="k">const</span> totalPesos = <span class="f">somar</span>(pesos);</span>
+<span class="ln">  <span class="k">if</span> (totalPesos === <span class="n">0</span>) <span class="k">return</span> <span class="f">pesos.map</span>(() =&gt; <span class="n">0</span>);</span>
+<span class="ln"></span>
+<span class="ln">  <span class="k">const</span> sinal = valorCentavos &lt; <span class="n">0</span> ? -<span class="n">1</span> : <span class="n">1</span>;</span>
+<span class="ln">  <span class="k">const</span> alvo = <span class="f">Math.abs</span>(valorCentavos);</span>
+<span class="ln">  <span class="k">const</span> fatias = <span class="f">pesos.map</span>((peso, i) =&gt; {</span>
+<span class="ln">    <span class="k">const</span> bruto = alvo * peso;</span>
+<span class="ln">    <span class="k">return</span> { i, inteiro: <span class="f">Math.floor</span>(bruto / totalPesos), fracao: bruto % totalPesos };</span>
+<span class="ln">  });</span>
+<span class="ln"></span>
+<span class="ln">  <span class="k">let</span> faltam = alvo - <span class="f">somar</span>(<span class="f">fatias.map</span>((f) =&gt; f.inteiro));</span>
+<span class="ln">  [...fatias]</span>
+<span class="ln">    .<span class="f">sort</span>((a, b) =&gt; b.fracao - a.fracao || a.i - b.i)</span>
+<span class="ln">    .<span class="f">forEach</span>((f) =&gt; { <span class="k">if</span> (faltam &gt; <span class="n">0</span>) { f.inteiro += <span class="n">1</span>; faltam -= <span class="n">1</span>; } });</span>
+<span class="ln"></span>
+<span class="ln">  <span class="k">return</span> <span class="f">fatias.map</span>((f) =&gt; f.inteiro * sinal);</span>
+<span class="ln">}</span>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 35 linhas</button></div><div class="cpane long" role="tabpanel" id="cp-fin-1" aria-labelledby="ct-fin-1" hidden><pre class="code"><code><span class="ln"><span class="c">// Uma fatura é identificada pelo mês em que fecha, no formato &quot;AAAA-MM&quot;.</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">regraVigente</span>(cartao, mes) {</span>
+<span class="ln">  <span class="k">const</span> historica = (cartao.historico ?? []).<span class="f">find</span>((r) =&gt; mes &lt; r.validaAte);</span>
+<span class="ln">  <span class="k">const</span> regra = historica ?? cartao;</span>
+<span class="ln">  <span class="k">return</span> {</span>
+<span class="ln">    fecha: regra.fecha,</span>
+<span class="ln">    vence: regra.vence,</span>
+<span class="ln">    diaDoFechamento: regra.diaDoFechamento ?? <span class="s">&#x27;proxima&#x27;</span>,</span>
+<span class="ln">  };</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">faturaDaCompra</span>(cartao, dataCompra) {</span>
+<span class="ln">  <span class="k">const</span> mes = <span class="f">mesDaData</span>(dataCompra);</span>
+<span class="ln">  <span class="k">const</span> regra = <span class="f">regraVigente</span>(cartao, mes);</span>
+<span class="ln">  <span class="k">const</span> fechamento = <span class="f">diaReal</span>(mes, regra.fecha);</span>
+<span class="ln">  <span class="k">const</span> dia = <span class="f">diaDaData</span>(dataCompra);</span>
+<span class="ln">  <span class="k">const</span> entraNaAtual = regra.diaDoFechamento === <span class="s">&#x27;atual&#x27;</span></span>
+<span class="ln">    ? dia &lt;= <span class="f">diaDaData</span>(fechamento)</span>
+<span class="ln">    : dia &lt; <span class="f">diaDaData</span>(fechamento);</span>
+<span class="ln">  <span class="k">return</span> entraNaAtual ? mes : <span class="f">avancarMeses</span>(mes, <span class="n">1</span>);</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">vencimentoDa</span>(cartao, mesDaFatura) {</span>
+<span class="ln">  <span class="k">const</span> regra = <span class="f">regraVigente</span>(cartao, mesDaFatura);</span>
+<span class="ln">  <span class="k">const</span> fechamento = <span class="f">diaReal</span>(mesDaFatura, regra.fecha);</span>
+<span class="ln">  <span class="k">const</span> mesmoMes = <span class="f">diaReal</span>(mesDaFatura, regra.vence);</span>
+<span class="ln">  <span class="k">return</span> mesmoMes &gt; fechamento</span>
+<span class="ln">    ? mesmoMes</span>
+<span class="ln">    : <span class="f">diaReal</span>(<span class="f">avancarMeses</span>(mesDaFatura, <span class="n">1</span>), regra.vence);</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">function</span> <span class="f">diaReal</span>(mes, dia) {</span>
+<span class="ln">  <span class="k">const</span> [ano, m] = <span class="f">mes.split</span>(<span class="s">&#x27;-&#x27;</span>).<span class="f">map</span>(Number);</span>
+<span class="ln">  <span class="k">const</span> ultimo = <span class="k">new</span> <span class="f">Date</span>(<span class="f">Date.UTC</span>(ano, m, <span class="n">0</span>)).<span class="f">getUTCDate</span>();</span>
+<span class="ln">  <span class="k">return</span> `${mes}-${<span class="f">String</span>(<span class="f">Math.min</span>(dia, ultimo)).<span class="f">padStart</span>(<span class="n">2</span>, <span class="s">&#x27;0&#x27;</span>)}`;</span>
+<span class="ln">}</span>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 37 linhas</button></div><div class="cpane long" role="tabpanel" id="cp-fin-2" aria-labelledby="ct-fin-2" hidden><pre class="code"><code><span class="ln"><span class="k">import</span> { emPartesIguais, proporcional } <span class="k">from</span> <span class="s">&#x27;./centavos.js&#x27;</span>;</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">parcelasDe</span>(compra) {</span>
+<span class="ln">  <span class="k">const</span> quantas = compra.vezes ?? <span class="n">1</span>;</span>
+<span class="ln">  <span class="k">if</span> (compra.parcelaFixa != <span class="k">null</span>) {</span>
+<span class="ln">    <span class="k">return</span> <span class="k">new</span> <span class="f">Array</span>(quantas).<span class="f">fill</span>(compra.parcelaFixa);</span>
+<span class="ln">  }</span>
+<span class="ln">  <span class="k">return</span> <span class="f">emPartesIguais</span>(compra.total, quantas);</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">const</span> cobradoNoCartao = (compra) =&gt;</span>
+<span class="ln">  <span class="f">parcelasDe</span>(compra).<span class="f">reduce</span>((acc, p) =&gt; acc + p, <span class="n">0</span>);</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">const</span> ehCredito = (compra) =&gt; compra.natureza === <span class="s">&#x27;credito&#x27;</span>;</span>
+<span class="ln"></span>
+<span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">dividirParcelas</span>(compra) {</span>
+<span class="ln">  <span class="k">const</span> parcelas = <span class="f">parcelasDe</span>(compra);</span>
+<span class="ln">  <span class="k">const</span> pessoas = compra.divisao?.length</span>
+<span class="ln">    ? compra.divisao</span>
+<span class="ln">    : [{ quem: <span class="s">&#x27;eu&#x27;</span>, valor: compra.total }];</span>
+<span class="ln"></span>
+<span class="ln">  <span class="k">const</span> devido = <span class="f">proporcional</span>(</span>
+<span class="ln">    <span class="f">parcelas.reduce</span>((acc, p) =&gt; acc + p, <span class="n">0</span>),</span>
+<span class="ln">    <span class="f">pessoas.map</span>((p) =&gt; p.valor)</span>
+<span class="ln">  );</span>
+<span class="ln">  <span class="k">const</span> restante = [...devido];</span>
+<span class="ln"></span>
+<span class="ln">  <span class="k">return</span> <span class="f">parcelas.map</span>((parcela) =&gt; {</span>
+<span class="ln">    <span class="k">const</span> fatias = <span class="f">proporcional</span>(parcela, restante);</span>
+<span class="ln">    <span class="f">fatias.forEach</span>((f, i) =&gt; { restante[i] -= f; });</span>
+<span class="ln">    <span class="k">return</span> <span class="f">pessoas.map</span>((p, i) =&gt; ({ quem: p.quem, valor: fatias[i] }));</span>
+<span class="ln">  });</span>
+<span class="ln">}</span>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 33 linhas</button></div></div></div>
+<p class="flagend"><svg class="flg" viewBox="0 0 24 24" aria-hidden="true"><path class="flp" d="M5 21V3"/><rect x="6.0" y="4" width="3.5" height="3" class="fk"/><rect x="9.5" y="4" width="3.5" height="3"/><rect x="13.0" y="4" width="3.5" height="3" class="fk"/><rect x="16.5" y="4" width="3.5" height="3"/><rect x="6.0" y="7" width="3.5" height="3"/><rect x="9.5" y="7" width="3.5" height="3" class="fk"/><rect x="13.0" y="7" width="3.5" height="3"/><rect x="16.5" y="7" width="3.5" height="3" class="fk"/><rect x="6.0" y="10" width="3.5" height="3" class="fk"/><rect x="9.5" y="10" width="3.5" height="3"/><rect x="13.0" y="10" width="3.5" height="3" class="fk"/><rect x="16.5" y="10" width="3.5" height="3"/></svg><span>Bandeirada! Você chegou ao fim deste projeto.</span></p><!--NAVEGACAO-->
+</article>

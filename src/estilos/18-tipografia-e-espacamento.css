@@ -1,0 +1,612 @@
+/* v23 tipografia e espaçamento
+   Uma família só (Inter, com o eixo de tamanho óptico: textos grandes usam o corte display).
+   Escala próxima da do Carbon (IBM): 12, 14, 16, 20, 24, 32, 42, 54.
+   Entrelinha: 1,5 no texto, 1,1 a 1,3 nos títulos. Espaço entre letras negativo nos tamanhos grandes (métrica dinâmica da Inter).
+   Medida de 45 a 75 caracteres no texto corrido. Espaçamento em múltiplos de 8. */
+:root {
+  --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-12: 12px;
+  --t-14: 14px;
+  --t-16: 16px;
+  --t-20: 20px;
+  --t-24: 24px;
+  --t-32: 32px;
+  --t-42: 42px;
+  --t-54: 54px;
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --s-12: 96px;
+  --measure: 66ch;
+}
+body {
+  font:
+    400 16px/1.5 'Inter',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-optical-sizing: auto;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.017em;
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+.brand {
+  font: 600 16px/1 var(--display);
+  letter-spacing: -0.011em;
+}
+@media (min-width: 641px) {
+  .bar nav {
+    font-size: 14px;
+    gap: 4px 24px;
+  }
+}
+.tab {
+  display: none;
+}
+.cat {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.4;
+}
+.hero .who {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 0 0 var(--s-2);
+}
+.lead {
+  font-size: clamp(18px, 0.6vw + 15px, 20px);
+  line-height: 1.5;
+  margin: var(--s-2) 0 0;
+  max-width: 60ch;
+  letter-spacing: -0.006em;
+}
+.lead2 {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+.cred,
+.dl,
+.tools {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cred {
+  margin-top: var(--s-2);
+  max-width: 60ch;
+}
+.btn {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  letter-spacing: -0.003em;
+}
+.btn.sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.cta {
+  margin-top: var(--s-4);
+  gap: var(--s-1) 12px;
+}
+
+/* títulos */
+.hero h1 {
+  font-size: clamp(36px, 2.6vw + 18px, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  max-width: 15em;
+}
+.phead h1,
+.ahead h1,
+.allp h1,
+.case h2 {
+  font-size: clamp(32px, 1.6vw + 20px, 42px);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+}
+.sec > h2,
+.sech h2,
+.quem h2 {
+  font-size: clamp(28px, 0.9vw + 20px, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.021em;
+}
+.sec > h2 {
+  margin-bottom: var(--s-3);
+}
+.blk > h2,
+.tcol h2,
+.fin h2,
+.tch h2,
+.kh h3,
+.walk .case h2 {
+  font-size: clamp(22px, 0.6vw + 18px, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.019em;
+}
+.blk > h2 {
+  margin-bottom: var(--s-2);
+}
+.fin .blk > h3,
+.story h2,
+.change h2,
+.pnhead h1 {
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.017em;
+}
+.card h3,
+.fgrid .card.wide h3,
+.gh h3,
+.stage-i h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.017em;
+}
+.oc h3,
+.tcard h4 {
+  font: 600 17px/1.35 var(--display);
+  letter-spacing: -0.013em;
+}
+.kh h3 {
+  margin: var(--s-1) 0 12px;
+}
+.tch h2 {
+  margin: var(--s-1) 0 var(--s-1);
+}
+
+/* texto corrido */
+.story p,
+.tstory {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: var(--measure);
+}
+.change p {
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  font-weight: 400;
+  max-width: 60ch;
+}
+.card .hook,
+.oc p:not(.cat),
+.k3 dd {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.facts li {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.k3 dt {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+footer {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* números */
+.big {
+  font: 600 clamp(48px, 4vw + 16px, 72px) / 1 var(--display);
+  letter-spacing: -0.032em;
+}
+.stats dt b {
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  font-size: clamp(30px, 2vw + 16px, 42px);
+}
+.stats dd {
+  font-size: 14px;
+  margin-top: var(--s-1);
+}
+.cards b {
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  font-size: clamp(24px, 1.2vw + 14px, 28px);
+}
+.counts b {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 24px;
+}
+.kn {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-size: clamp(40px, 2vw + 24px, 54px);
+}
+.q {
+  font: 600 clamp(20px, 0.6vw + 16px, 24px) / 1.3 var(--display);
+  letter-spacing: -0.018em;
+}
+.steps button b {
+  font: 600 16px/1.3 var(--display);
+  letter-spacing: -0.011em;
+}
+
+/* ritmo vertical */
+.sec {
+  padding-top: clamp(var(--s-6), 6vw, var(--s-12));
+}
+.blk {
+  padding-top: clamp(var(--s-4), 4vw, var(--s-6));
+}
+.hero {
+  padding-top: clamp(var(--s-6), 6vw, var(--s-12));
+  padding-bottom: clamp(var(--s-6), 5vw, var(--s-8));
+}
+.phead {
+  padding: var(--s-2) 0 var(--s-4);
+}
+.facts {
+  margin-top: var(--s-3);
+  gap: var(--s-1);
+}
+.tstory {
+  margin: 0 0 var(--s-3);
+}
+/* v23 telas do app de gastos */
+.phones {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 4px 0 var(--s-2);
+  display: flex;
+  gap: var(--s-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.phones li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.phones figure {
+  margin: 0;
+  width: clamp(200px, 22vw, 240px);
+}
+.phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border: 6px solid #1b1e22;
+  background: #1b1e22;
+  box-shadow:
+    0 1px 2px rgb(0 0 0/0.08),
+    0 8px 24px rgb(0 0 0/0.08);
+}
+.phones figcaption {
+  margin-top: var(--s-1);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--soft);
+  text-align: center;
+}
+.fin .cta {
+  margin-top: var(--s-3);
+}
+.fin.ppage h1 {
+  font-size: clamp(32px, 1.6vw + 20px, 42px);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+}
+.ctrls label > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.ctrls label > span output {
+  color: var(--ink);
+}
+
+/* v24 rodapé e contato */
+.foot {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  margin-top: var(--s-12);
+  padding: var(--s-8) 0 var(--s-6);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.foot .page {
+  display: block;
+}
+.ftop {
+  display: grid;
+  gap: var(--s-4) var(--s-6);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .ftop {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.fid p {
+  margin: var(--s-1) 0 0;
+  max-width: 36ch;
+}
+.fname {
+  font: 600 16px/1.3 var(--display);
+  letter-spacing: -0.011em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.fcol h2 {
+  font: 600 13px/1.4 var(--display);
+  letter-spacing: 0;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.fcol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.fcol a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 32px;
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.fcol a:hover,
+.fname:hover {
+  color: var(--ink);
+}
+.fcol a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fic {
+  flex: none;
+  opacity: 0.85;
+}
+.fbot {
+  display: grid;
+  gap: 12px;
+  margin-top: var(--s-6);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+@media (min-width: 720px) {
+  .fbot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+  .fbot .fnote {
+    justify-self: end;
+    text-align: right;
+  }
+}
+.fbot p {
+  margin: 0;
+}
+.fnote {
+  max-width: 72ch;
+  color: var(--soft);
+  opacity: 0.9;
+}
+@media (max-width: 719px) {
+  .foot {
+    margin-top: var(--s-8);
+    padding-top: var(--s-6);
+  }
+}
+.contact {
+  gap: 12px;
+  margin-top: var(--s-3);
+}
+.contact a {
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  gap: 4px;
+}
+@media (min-width: 1100px) {
+  .contact {
+    grid-template-columns: minmax(max-content, 1.35fr) repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 719px) {
+  .ftop {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fid {
+    grid-column: 1/-1;
+  }
+}
+/* v25: selo de dados fictícios (regra permanente: nenhum número real ou aproximado) */
+.fict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 var(--s-1);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.fict span {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.painel .fict {
+  margin: 0 0 4px;
+}
+.thumb.fx {
+  position: relative;
+}
+.thumb.fx::after {
+  content: 'Dados fictícios';
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--ink);
+  font:
+    500 11px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+  z-index: 2;
+}
+.hshow .bview {
+  position: relative;
+}
+.hshow .bview::after {
+  content: 'Dados fictícios';
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--ink);
+  font:
+    500 11px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+  z-index: 2;
+}
+/* v26: zoom na página do PDF em foco */
+.lbslide {
+  overflow: hidden;
+  touch-action: pan-x;
+}
+.lbslide img {
+  transform-origin: 50% 50%;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: zoom-in;
+}
+.pdflb.zoomed .lbtrack {
+  overflow: hidden;
+}
+.pdflb.zoomed .lbslide {
+  touch-action: none;
+  cursor: grab;
+}
+.pdflb.zoomed .lbslide img {
+  cursor: grab;
+}
+.pdflb.zoomed .lbslide:active img {
+  cursor: grabbing;
+}
+.pdflb.zoomed .lbnav {
+  opacity: 0.35;
+}
+.lbzm {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(255 255 255/0.45);
+  border-radius: 6px;
+  overflow: hidden;
+  flex: none;
+}
+.lbzm button {
+  min-height: 38px;
+  min-width: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font:
+    500 15px Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.lbzm .zr {
+  min-width: 58px;
+  border-left: 1px solid rgb(255 255 255/0.25);
+  border-right: 1px solid rgb(255 255 255/0.25);
+}
+.lbzm button:hover:not([disabled]) {
+  background: rgb(255 255 255/0.12);
+}
+.lbzm button[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+.lbzm button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+.lbhint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: #aab1b8;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .lbzm button {
+    min-width: 34px;
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .lbzm .zr {
+    min-width: 48px;
+  }
+  .lbdl {
+    display: none;
+  }
+  .lbhint {
+    display: none;
+  }
+}

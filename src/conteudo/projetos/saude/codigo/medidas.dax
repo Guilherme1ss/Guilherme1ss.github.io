@@ -1,0 +1,68 @@
+Carros em Estoque =
+CALCULATE (
+    DISTINCTCOUNT ( Estoque[Chassi] ),
+    Estoque[Situacao] IN { "Disponível", "Em preparação" }
+)
+
+Valor em Estoque =
+SUMX ( Estoque, Estoque[CustoContabil] )
+
+Giro 90 Dias =
+VAR Vendidos =
+    CALCULATE (
+        COUNTROWS ( Vendas ),
+        DATESINPERIOD ( Calendario[Data], MAX ( Calendario[Data] ), -90, DAY )
+    )
+RETURN
+    DIVIDE ( Vendidos, [Carros em Estoque] )
+
+Nota Liquidez =
+VAR Giro = [Giro 90 Dias]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Giro ), BLANK (),
+        Giro >= 1.5, 100,
+        Giro <= 0.2, 0,
+        ( Giro - 0.2 ) / 1.3 * 100
+    )
+
+Nota Capital =
+VAR DiasMedios =
+    AVERAGEX ( Estoque, Estoque[DiasEmEstoque] )
+RETURN
+    MAX ( 0, MIN ( 100, 100 - ( DiasMedios - 30 ) * 100 / 90 ) )
+
+Índice da Família =
+VAR Notas =
+    0.35 * [Nota Liquidez]
+        + 0.30 * [Nota Capital]
+        + 0.20 * [Nota Mercado]
+        + 0.15 * [Nota Rentabilidade]
+RETURN
+    IF ( [Carros em Estoque] > 0, Notas )
+
+Índice Geral =
+VAR Base =
+    ADDCOLUMNS (
+        VALUES ( Familia[Familia] ),
+        "@nota", [Índice da Família],
+        "@peso", [Valor em Estoque]
+    )
+VAR ComNota =
+    FILTER ( Base, NOT ISBLANK ( [@nota] ) )
+RETURN
+    DIVIDE ( SUMX ( ComNota, [@nota] * [@peso] ), SUMX ( ComNota, [@peso] ) )
+
+Classe do Índice =
+VAR I = [Índice Geral]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( I ), BLANK (),
+        I >= 75, "Saudável",
+        I >= 65, "Regular",
+        I >= 50, "Atenção",
+        I >= 30, "Risco",
+        "Crítico"
+    )

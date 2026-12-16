@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'Segoe UI';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Segoe UI Light'),
+    url('@fonte:selawik-light.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Segoe UI';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Segoe UI'),
+    url('@fonte:selawik-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Segoe UI';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Segoe UI Semibold'),
+    url('@fonte:selawik-semibold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Segoe UI';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Segoe UI Bold'),
+    url('@fonte:selawik-bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Segoe UI Semibold';
+  font-weight: 100 599;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Segoe UI Semibold'),
+    url('@fonte:selawik-semibold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Segoe UI Semibold';
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('Segoe UI Bold'),
+    url('@fonte:selawik-bold.woff2') format('woff2');
+}

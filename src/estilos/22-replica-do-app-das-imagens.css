@@ -1,0 +1,573 @@
+/* v29: réplica do app das imagens (janela Tk) e a planilha ao lado */
+.iaw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.tkw {
+  border: 1px solid #a9aeb4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d9d9d9;
+  color: #111;
+  font:
+    13px/1.35 'Segoe UI',
+    Inter,
+    system-ui,
+    sans-serif;
+  box-shadow: 0 6px 22px rgb(0 0 0/0.16);
+}
+.tkt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 12px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #d0d0d0;
+  font-size: 12px;
+  color: #333;
+}
+.tkt span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tkt i {
+  font-style: normal;
+  color: #555;
+  flex: none;
+}
+.tkb {
+  padding: 10px 12px 12px;
+}
+.tkh {
+  margin: 0 0 8px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+}
+.tkl {
+  margin: 10px 0 4px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.tkfiles {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.tklist {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  flex: 1;
+  min-width: 0;
+  min-height: 70px;
+  background: #fff;
+  border: 1px solid #8e8e8e;
+  font-size: 12px;
+}
+.tklist li {
+  padding: 1px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tklist li.on {
+  background: #c9d6e8;
+}
+.tkside {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+}
+.tkbtn {
+  font:
+    12.5px 'Segoe UI',
+    Inter,
+    system-ui,
+    sans-serif;
+  color: #111;
+  background: #e9e9e9;
+  border: 1px solid #8e8e8e;
+  border-radius: 3px;
+  padding: 3px 9px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.tkbtn:hover:not([disabled]) {
+  background: #f4f4f4;
+  border-color: #5c5c5c;
+}
+.tkbtn[disabled] {
+  color: #9a9a9a;
+  cursor: default;
+}
+.tkbtn:focus-visible {
+  outline: 2px solid #2b6cb0;
+  outline-offset: 1px;
+}
+.tkgo:not([disabled]) {
+  border-color: #2b6cb0;
+  box-shadow: inset 0 0 0 1px #2b6cb0;
+}
+.tkout {
+  display: flex;
+  gap: 8px;
+}
+.tkin {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #8e8e8e;
+  padding: 3px 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tkst {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+}
+.tkacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.tklog {
+  height: 150px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #8e8e8e;
+  padding: 3px 6px;
+  font:
+    11.5px/1.45 ui-monospace,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.iacap {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.iacap span {
+  color: var(--soft);
+  font-size: 13px;
+}
+.iatbl td,
+.iatbl th {
+  font-size: 13px;
+}
+.iatbl tr.on td {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.iaurl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.iaurl i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+  background: hsl(var(--h) 45% 45%);
+}
+.iaurl span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 15em;
+  font-size: 12px;
+  color: var(--soft);
+}
+.iaempty {
+  color: var(--soft);
+  font-size: 12px;
+}
+.iabusy {
+  color: var(--accent);
+  font-size: 12px;
+}
+.iafail {
+  color: var(--crit, #c0392b);
+  font-size: 12px;
+}
+.iares {
+  margin-top: 10px;
+}
+@media (max-width: 900px) {
+  .iaw {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .tkfiles {
+    flex-direction: column;
+  }
+  .tkside {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .tklist {
+    width: 100%;
+  }
+  .iaurl span {
+    max-width: 9em;
+  }
+}
+.rxl {
+  margin-top: 20px;
+}
+.rxbtns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+/* v29: abas do caso que passam sozinhas; a barra vermelha da aba ativa enche em 5 segundos */
+.steps button {
+  position: relative;
+}
+.case.auto .steps button[aria-selected='true'] {
+  border-top-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.case.auto .steps button[aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -3px;
+  height: 3px;
+  width: calc(var(--p, 0) * 100%);
+  background: var(--accent);
+}
+/* v29: e-mail do caso, no mesmo padrão do cliente de e-mail da esteira */
+.cmail {
+  max-width: 760px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+}
+.cmbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--well);
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--soft);
+}
+.cmin {
+  padding: 16px 18px 14px;
+}
+.cmin .wmbody ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.cmin .wmbody p {
+  margin: 0 0 10px;
+}
+.cmfict {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--soft);
+  border-top: 1px dashed var(--rule);
+  padding-top: 8px;
+}
+@media (max-width: 520px) {
+  .iatbl {
+    table-layout: fixed;
+    width: 100%;
+  }
+  .iatbl th:first-child {
+    width: 2.2em;
+  }
+  .iatbl th:nth-child(2) {
+    width: 42%;
+  }
+  .iatbl td,
+  .iatbl th {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .iaurl {
+    display: flex;
+  }
+  .iaurl span {
+    max-width: none;
+    min-width: 0;
+  }
+}
+/* v32: fotos da robótica */
+.tlph {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.tlpb {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: none;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.tlpb img {
+  display: block;
+  height: 116px;
+  width: auto;
+  transition: transform 0.25s;
+}
+.tlpb:hover img {
+  transform: scale(1.04);
+}
+.tlpb:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.phstage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 64px 18px;
+  box-sizing: border-box;
+}
+.phstage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 640px) {
+  .phstage {
+    padding: 4px 10px 70px;
+  }
+  .phlb .lbnav {
+    display: flex;
+    top: auto;
+    bottom: 14px;
+    transform: none;
+  }
+  .phlb .lbnav.prev {
+    left: calc(50% - 56px);
+  }
+  .phlb .lbnav.next {
+    right: calc(50% - 56px);
+  }
+  .tlpb img {
+    height: 96px;
+  }
+}
+/* v34: lista dos relatórios na página da base comum */
+.krows {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.krows li {
+  border-bottom: 1px solid var(--rule);
+}
+.krows a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 28px 14px 0;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+.krows a::after {
+  content: '›';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: var(--soft);
+}
+.krows a:hover b,
+.krows a:focus-visible b {
+  color: var(--accent);
+}
+.krows b {
+  font-size: 17px;
+  font-weight: 600;
+}
+.krows span {
+  color: var(--soft);
+  font-size: 15px;
+}
+.see .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tlpj {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+.tlpj span {
+  margin-right: 2px;
+}
+.tlpj a {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 2px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.tlpj a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tlpj a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.pdfv.wide figure {
+  width: min(86%, 620px);
+}
+/* v40 */
+.hero .who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero .who .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--rule);
+}
+.ahead {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+.ahead .aphoto {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--rule);
+  margin-top: 6px;
+}
+.ahead > div {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .ahead {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ahead .aphoto {
+    width: 112px;
+    height: 112px;
+    margin-top: 0;
+  }
+}
+.aia {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--well);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 40em;
+}
+.aia b {
+  font-weight: 600;
+}
+.when {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+.when span {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 8px;
+}
+.twhen {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--soft);
+  letter-spacing: 0.01em;
+}
+.part {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.part .pk {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.part h2 {
+  margin: 6px 0 0;
+}
+.part .plead {
+  margin: 8px 0 0;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 40em;
+}
+.sigilo {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--soft);
+  max-width: 44em;
+}
+@media (min-width: 720px) {
+  .k3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

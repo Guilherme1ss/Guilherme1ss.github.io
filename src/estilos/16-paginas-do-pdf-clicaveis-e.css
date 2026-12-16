@@ -1,0 +1,196 @@
+/* v21: páginas do PDF clicáveis e visualizador */
+.pdfv .pgbtn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 2px;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.pdfv .pgbtn:hover {
+  transform: translateY(-2px);
+}
+.pdfv .pgbtn:hover img {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.pdfv .pgbtn:focus-visible {
+  outline: 3px solid var(--accent, #d71920);
+  outline-offset: 3px;
+}
+.pdflb {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(16 18 21/0.94);
+  display: none;
+  flex-direction: column;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+}
+.pdflb.on {
+  display: flex;
+}
+.lbbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  flex: none;
+}
+.lbinfo {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.lbinfo b {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lbinfo span {
+  font-size: 13px;
+  color: #c9ced4;
+}
+.lbdl,
+.lbx {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font:
+    500 15px Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex: none;
+}
+.lbdl {
+  background: #fff;
+  color: #16181b;
+  border: 0;
+}
+.lbdl:hover {
+  background: #e9ecef;
+}
+.lbx {
+  background: none;
+  color: #fff;
+  border: 1px solid rgb(255 255 255/0.45);
+}
+.lbx:hover {
+  border-color: #fff;
+}
+.lbdl:focus-visible,
+.lbx:focus-visible,
+.lbnav:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.lbtrack {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.lbtrack::-webkit-scrollbar {
+  display: none;
+}
+.lbslide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 64px 18px;
+  box-sizing: border-box;
+  cursor: zoom-out;
+}
+.lbslide img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 2px;
+  cursor: default;
+}
+.lbnav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgb(255 255 255/0.14);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lbnav:hover {
+  background: rgb(255 255 255/0.28);
+}
+.lbnav[disabled] {
+  opacity: 0.25;
+  cursor: default;
+}
+.lbnav.prev {
+  left: 12px;
+}
+.lbnav.next {
+  right: 12px;
+}
+@media (max-width: 640px) {
+  .lbslide {
+    padding: 4px 10px 14px;
+  }
+  .lbnav {
+    display: none;
+  }
+  .lbbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .lbdl,
+  .lbx {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .lbinfo b {
+    font-size: 14px;
+  }
+}
+.graph .nd.big,
+.graph .nd.big text {
+  letter-spacing: normal;
+  font-variant-numeric: normal;
+}
+.gl button.big {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  font-variant-numeric: normal;
+}

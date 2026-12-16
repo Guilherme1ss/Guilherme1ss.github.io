@@ -1,0 +1,34 @@
+<section class="blk rv"><h2>Converse com o bot</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><div class="demo wa" id="wa">
+ <div class="wa-ctl">
+  <div><span class="inl">Quando o cliente escreve</span><div class="seg" id="wa-when" role="group" aria-label="Quando o cliente escreve"><button type="button" aria-pressed="true" data-d="2" data-h="10">Terça, 10h</button><button type="button" aria-pressed="false" data-d="6" data-h="15">Sábado, 15h</button><button type="button" aria-pressed="false" data-d="0" data-h="11">Domingo, 11h</button></div></div>
+  <div><span class="inl">Como ele chega</span><div class="seg" id="wa-src" role="group" aria-label="Como o cliente chega"><button type="button" aria-pressed="true" data-s="wpp">Direto no WhatsApp</button><button type="button" aria-pressed="false" data-s="ad">Por um anúncio</button></div></div>
+  <button type="button" class="act ghost2" id="wa-re">Recomeçar</button>
+ </div>
+ <div class="wa-grid">
+  <div class="wa-ph" role="group" aria-label="Simulação da conversa no WhatsApp">
+   <div class="wa-top"><span class="wa-av" aria-hidden="true"></span><div><b>Concessionária</b><small id="wa-st">assistente virtual</small></div></div>
+   <div class="wa-log" id="wa-log" aria-live="polite" tabindex="0"></div>
+   <div class="wa-opts" id="wa-opts"></div>
+   <form class="wa-in" id="wa-f"><input id="wa-t" type="text" autocomplete="off" aria-label="Digite uma mensagem" placeholder="Digite o número da opção"><button type="submit" class="act">Enviar</button></form>
+  </div>
+  <div class="wa-side">
+   <p class="wa-h">O caminho no fluxo</p>
+   <ol class="wa-map" id="wa-map">
+    <li data-n="ent"><b>Mensagem recebida</b><small>Veio de anúncio? Lê as palavras-chave</small></li>
+    <li data-n="priv"><b>Boas-vindas e privacidade</b><small>Aceite da política ao continuar</small></li>
+    <li data-n="menu"><b>Menu de setores</b><small>Opção inválida reenvia o menu</small></li>
+    <li class="wa-br"><ul>
+     <li data-n="novos">Novos</li><li data-n="semi">Seminovos</li><li data-n="vd">Venda direta</li>
+     <li data-n="serv">Serviços</li><li data-n="cons">Consórcio</li><li data-n="pecas">Peças</li>
+    </ul><small>Perguntas de cada setor</small></li>
+    <li data-n="hora"><b>Confere dia e hora</b><small>Seg. a sex. 9h às 18h · sáb. 9h às 13h</small></li>
+    <li class="wa-br two"><ul><li data-n="vend">Transfere ao time</li><li data-n="fora">Avisa o horário</li></ul></li>
+    <li data-n="espera"><b>Espera e lembretes</b><small>Até 3 lembretes, depois encerra</small></li>
+   </ol>
+   <p class="wa-h">O que o bot guarda</p>
+   <dl class="wa-vars" id="wa-vars"></dl>
+   <p class="wa-h">O que ele faz no CRM</p>
+   <ul class="log wa-crm" id="wa-crm"></ul>
+  </div>
+ </div>
+</div></section>

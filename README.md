@@ -4,8 +4,114 @@ Site do meu portfólio de projetos de dados: dashboards em Power BI, consultas e
 
 Todos os números, lojas e pessoas que aparecem nas telas, relatórios e demonstrações são **inventados**. A estrutura e as regras são as do trabalho real; os valores não.
 
-Site em português e inglês. Abra em https://guilherme1ss.github.io
+Site em português e inglês: https://guilherme1ss.github.io. Tem também uma versão extra em modo planilha: https://guilherme1ss.github.io/planilha/.
 
-Tem também uma versão extra em modo planilha, em https://guilherme1ss.github.io/planilha/. O código dela fica no vault obsidian-pessoal, em Ferramentas/portfolio-planilha.
+## Como o repositório está organizado
 
-O ícone do site (G com ponto vermelho) fica em favicon.ico, favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png e site.webmanifest. A fonte e o script que põe as tags no `<head>` de index.html, 404.html e planilha/index.html ficam no vault obsidian-pessoal, em Ferramentas/portfolio/icone.
+O código-fonte fica em `src/`. Os arquivos da raiz `index.html`, `404.html`, `planilha/index.html`, `relatorios/resumo_semanal.html` e a pasta `assets/` são **gerados** a partir dele pelo `src/build.py`. O GitHub Pages publica a raiz, então não edite esses arquivos à mão: edite `src/` e rode o build.
+
+```
+src/
+├── build.py              monta as páginas a partir das peças abaixo
+├── traducao.py           confere se todo texto novo tem inglês
+├── modelo.html           esqueleto do index.html ({{titulo}}, {{estilos}}, {{corpo}}...)
+├── componentes/          funções Python que geram cada parte da página
+│   ├── base.py           ler arquivos, escapar texto, montar listas
+│   ├── layout.py         cabeçalho, rodapé e lista de contatos
+│   ├── projeto.py        cartões, miniaturas, página de projeto e seus blocos
+│   ├── paginas.py        Início, Projetos (linha do tempo), Contato e dashboards em tela cheia
+│   ├── codigo.py         visualizador de código com cores por linguagem
+│   └── icones.py         ícones SVG
+├── conteudo/             o texto do site, separado do código
+│   ├── site.json         nome, menu, contatos e rodapé
+│   ├── projetos.json     os projetos, na ordem em que aparecem
+│   ├── linha_do_tempo.json  capítulos e etapas da página Projetos
+│   ├── paginas/          trechos fixos (abertura do Início, Sobre mim, Finanças, rota 404)
+│   ├── projetos/<id>/    por projeto: blocos/ (HTML das demonstrações) e codigo/ (arquivos mostrados)
+│   └── rodape/           efeitos do rodapé (créditos e cenas extras)
+├── estilos/              CSS do site, um arquivo por assunto; ordem.txt diz a ordem
+├── scripts/
+│   ├── site/             JS que compartilha funções ($, fmt, onSize...) num mesmo escopo
+│   ├── avulsos/          JS independente (chatbot, carrossel, referências...)
+│   ├── comum/            JS usado pelo site e pela página 404
+│   ├── powerbi/          o motor que desenha os dashboards ao vivo
+│   ├── tema.js           escolhe claro ou escuro antes de a página aparecer
+│   └── i18n.js           troca PT/EN usando i18n/en.json
+├── dados/                dados inventados dos dashboards e do resumo semanal
+├── i18n/                 en.json (português → inglês) e iguais.txt (o que não muda em inglês)
+├── planilha/             a versão em modo planilha (modelo, CSS, JS e dados)
+├── erro404/              a página 404 (modelo, CSS e JS)
+└── fontes/               fonte Selawik (woff2)
+```
+
+## Como gerar e publicar
+
+Precisa só de Python 3, sem instalar nada.
+
+```
+python3 src/build.py
+```
+
+Isso reescreve os arquivos gerados na raiz. Depois é só fazer o commit e o push: o GitHub Pages publica sozinho a partir da `main`.
+
+Outras opções:
+
+```
+python3 src/build.py --conferir     confere se a raiz está em dia com src/ (não escreve nada)
+python3 src/build.py --traducao     lista textos da página que ainda não têm inglês
+python3 src/build.py --um-arquivo --saida /tmp/site   gera tudo embutido no HTML, como era antes
+```
+
+Para ver no navegador antes de publicar, rode um servidor na raiz do repositório e abra http://localhost:8000:
+
+```
+python3 -m http.server 8000
+```
+
+## Como adicionar um projeto novo
+
+1. Em `src/conteudo/projetos.json`, copie o bloco de um projeto parecido e mude os campos:
+   - `id`, `rota` (`"p/<id>"`), `n` (a posição na lista), `grupo`, `titulo`, `resumo`, `quando` e `ferramentas`. O total do "Projeto N de M" é contado sozinho;
+   - `miniatura`: o texto alternativo e os nomes das telas em `img/`;
+   - `cabecalho`: área, três fatos curtos, princípios de design (opcional) e botão (opcional);
+   - `historia`: o problema e o que foi construído;
+   - `blocos`: as partes da página, na ordem. Os tipos prontos são:
+     - `{"tipo": "como", "itens": [...]}`: a lista "Como funciona";
+     - `{"tipo": "muda", "texto": "..."}`: o parágrafo "O que muda";
+     - `{"tipo": "codigo", "vid": "<id>", "arquivos": ["exemplo.py"]}`: abas com os arquivos de `conteudo/projetos/<id>/codigo/`;
+     - `{"tipo": "parte", "id": "...", "n": 1, "de": 2, "titulo": "...", "texto": "..."}`: abertura de uma parte, para projetos com mais de uma;
+     - `{"tipo": "html", "arquivo": "01-nome.html"}`: uma demonstração sob medida, em `conteudo/projetos/<id>/blocos/`.
+2. Ponha os arquivos de código em `src/conteudo/projetos/<id>/codigo/` (com nomes de tabelas e campos genéricos) e as demonstrações em `blocos/`.
+3. Em `src/conteudo/linha_do_tempo.json`, ponha o `id` na etapa certa da página Projetos.
+4. Ponha o inglês de cada texto novo em `src/i18n/en.json` e rode `python3 src/build.py --traducao` até aparecer "Tudo traduzido.". Nomes que ficam iguais em inglês (ferramentas, marcas) vão em `src/i18n/iguais.txt`.
+5. Se quiser o projeto também no modo planilha, adicione em `src/planilha/dados.json`.
+6. Rode `python3 src/build.py`, confira no navegador e faça o commit.
+
+Lembre: números sempre inventados e sinalizados como tal; nada de nomes reais de lojas, pessoas ou valores.
+
+## Marcadores usados nos arquivos
+
+- `{{nome}}` nos arquivos `modelo.html`: lugar onde o build põe uma parte gerada.
+- `<!--DADOS:nome-->`: vira o `<script>` com o conteúdo de `src/dados/nome.json`.
+- `<!--NAVEGACAO-->` em `conteudo/paginas/`: vira os links Anterior e Próximo.
+- `@pasta/arquivo` num `ordem.txt`: inclui `src/scripts/pasta/arquivo` naquele ponto.
+- `@fonte:arquivo.woff2` no CSS: aponta para `src/fontes/`.
+
+## Formatação
+
+O CSS e o JS seguem o Prettier, com a configuração em `.prettierrc.json`:
+
+```
+npx prettier --write "src/**/*.{css,js}"
+```
+
+## Outros arquivos
+
+- `img/`: telas e fotos usadas no site e no modo planilha.
+- `relatorios/`: os PDFs de exemplo e o resumo semanal (gerado de `src/dados/resumo_semanal.html`).
+- Ícone do site (G com ponto vermelho): `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` e `site.webmanifest`. As tags do `<head>` vêm do `build.py`.
+- As telas dos dashboards, o `src/dados/pb-spec.json` e o resumo semanal saem de um processo privado que usa os dados reais e troca tudo por valores inventados; aqui só entra o resultado.
+
+## Créditos
+
+- Fonte [Selawik](https://github.com/microsoft/Selawik), da Microsoft, sob a SIL Open Font License 1.1.

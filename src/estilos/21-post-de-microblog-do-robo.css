@@ -1,0 +1,240 @@
+/* v28: post de microblog do robô */
+.mbtl {
+  max-width: 36em;
+  margin-top: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.mbtl .mbempty {
+  padding: 16px;
+}
+.mbp {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px 6px;
+  border-top: 1px solid var(--rule);
+}
+.mbp:first-child {
+  border-top: 0;
+}
+.mbav {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(180deg, #d2161e 0 6px, #151515 6px 12px);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font:
+    700 14px Inter,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+.mbh {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.mbh b {
+  color: var(--ink);
+}
+.mbh span,
+.mbh time {
+  color: var(--soft);
+}
+.mbx {
+  white-space: pre-line;
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.42;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mba {
+  display: flex;
+  justify-content: space-between;
+  max-width: 420px;
+  margin: 6px 0 0 -6px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.mba span,
+.mba button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  min-height: 40px;
+  font: inherit;
+  color: inherit;
+}
+.mba i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.mba button {
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mba button:hover,
+.mba button.on {
+  color: var(--accent);
+}
+.mba svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mba button.on svg {
+  fill: currentColor;
+}
+.mbp.mbnew {
+  animation: mbin 0.45s ease;
+}
+@keyframes mbin {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mbp.mbnew {
+    animation: none;
+  }
+}
+.mbnote {
+  margin-top: 8px;
+  font-size: 13px;
+}
+@media (max-width: 420px) {
+  .mbp {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 12px 4px;
+  }
+  .mbav {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+  }
+}
+
+/* v28: resumo semanal em foco */
+.rf-bar span {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rf-fo {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid #c9cdd2;
+  border-radius: 6px;
+  background: #fff;
+  color: #2b3036;
+  font:
+    500 12px Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  flex: none;
+}
+.rf-fo:hover {
+  border-color: #8d939a;
+  background: #f7f8f9;
+}
+.rf-fo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.rf-fo svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rflb .rfbody {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 16px 16px;
+  display: flex;
+}
+.rflb iframe {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgb(0 0 0/0.4);
+}
+.rflb .lbdl {
+  display: inline-flex;
+}
+@media (max-width: 640px) {
+  .rflb .rfbody {
+    padding: 0 0 0;
+  }
+  .rflb iframe {
+    border-radius: 0;
+  }
+  .rflb .lbinfo span {
+    display: none;
+  }
+  .rflb .lbbar {
+    flex-wrap: wrap;
+  }
+  .rflb .lbinfo {
+    flex-basis: 100%;
+  }
+  .rflb .lbzm {
+    margin-right: auto;
+  }
+}
+.mbh {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.mbh b,
+.mbh time,
+.mbh span {
+  white-space: nowrap;
+}
+.mbh b {
+  flex: none;
+}
+.mbh span:first-of-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rflb {
+  background: #101215;
+}

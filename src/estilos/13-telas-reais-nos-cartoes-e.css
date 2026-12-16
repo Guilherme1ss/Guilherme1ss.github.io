@@ -1,0 +1,251 @@
+/* v10: telas reais nos cartões e na abertura */
+[tabindex='-1']:focus {
+  outline: none;
+}
+.thumb {
+  position: relative;
+  aspect-ratio: 16/10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #fff;
+  margin: -4px -4px 8px;
+}
+.thumb .f {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.thumb .f.on {
+  opacity: 1;
+}
+.thumb .dots {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.55);
+}
+.thumb .dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+.thumb .dots i.on {
+  background: #fff;
+}
+.fgrid .card {
+  gap: 6px;
+}
+.fgrid .card .hook {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+@media (min-width: 640px) {
+  .fgrid .card.wide:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 980px) {
+  .fgrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .fgrid .card {
+    grid-column: span 2;
+  }
+  .fgrid .card.wide,
+  .fgrid .card.wide:first-child {
+    grid-column: span 3;
+  }
+  .fgrid .card.wide h3 {
+    font-size: 26px;
+  }
+}
+
+.hshow {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.bwin {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 24px 60px -28px rgba(18, 18, 18, 0.35);
+}
+.bbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--well);
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.bbar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+.bbar span {
+  margin-left: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bview {
+  position: relative;
+  display: block;
+  aspect-ratio: 16/10;
+  background: #fff;
+  overflow: hidden;
+}
+.bview .f {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: top center;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.bview .f.on {
+  opacity: 1;
+}
+.bview .play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s;
+}
+.bview .play::after {
+  content: '→';
+}
+.bview:hover .play {
+  background: var(--accent);
+  color: #fff;
+}
+.hshow figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.hshow figcaption .dl {
+  font-size: 14px;
+}
+.stats {
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  gap: 12px clamp(20px, 3vw, 40px);
+  max-width: none;
+}
+.stats div {
+  min-width: 0;
+}
+.stats dt b {
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+.stats dd {
+  font-size: 13.5px;
+  line-height: 1.35;
+  max-width: 11em;
+}
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stats dt b {
+    font-size: 26px;
+  }
+  .stats dd {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 640px) {
+  .bar .page {
+    padding-top: 6px;
+  }
+  .hshow {
+    margin-top: 4px;
+  }
+  .hshow figcaption {
+    display: grid;
+    gap: 6px;
+  }
+  #hs-seg {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -4px;
+    padding: 0 4px;
+  }
+  #hs-seg button {
+    flex: 0 0 auto;
+    font-size: 13.5px;
+  }
+  .bview .play {
+    right: 8px;
+    bottom: 8px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .bbar {
+    height: 28px;
+  }
+  .hero {
+    padding-top: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+  .fgrid .card .hook {
+    font-size: 14.5px;
+  }
+}
+@media (max-width: 640px) {
+  .pfr {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+  .pfr button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .pfl {
+    min-width: auto;
+    flex: 0 0 auto;
+  }
+  .steps button {
+    padding-right: 4px;
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+  }
+}

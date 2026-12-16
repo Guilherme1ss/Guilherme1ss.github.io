@@ -1,0 +1,323 @@
+/* VOICE trabalho, para recrutadores e gestores que chegam pelo LinkedIn
+   IDEA o portfólio é um laboratório de dados: tudo dá para mexer
+   PICTURE abertura com o estoque em pontos que se reorganizam; destaques recolhidos; projetos agrupados com página própria; mapa de habilidades com linha do tempo
+   COLOUR fundo branco, tinta quase preta, ardósia nas séries, vermelho só no que pede atenção
+   TYPE Inter em tudo (corte display pelo eixo opsz), IBM Plex Mono no código; escala 12-14-16-20-24-32-42-54; espaçamento em múltiplos de 8
+   LAYOUT coluna de 1200px; abertura em duas colunas; no celular tudo empilha */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #121212;
+  --soft: #4a5560;
+  --rule: #dfe3e6;
+  --well: #eef3f5;
+  --panel: #ffffff;
+  --accent: #e3120b;
+  --series: #2e6f8e;
+  --series2: #9cc0d2;
+  --code: #f5f7f8;
+  --ok: #12a46b;
+  --reg: #6bcb9d;
+  --att: #d4a21a;
+  --risk: #e07b39;
+  --crit: #d9434e;
+  --g-dados: #2e6f8e;
+  --g-neg: #b4231a;
+  --g-auto: #12875a;
+  --g-int: #a8700f;
+  --ck: #b4231a;
+  --cs: #2b7a4b;
+  --cn: #9a5b00;
+  --cc: #6f7a83;
+  --cf: #2e6f8e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #111315;
+    --ink: #f3f4f5;
+    --soft: #b3bac1;
+    --rule: #30363c;
+    --well: #202429;
+    --panel: #1a1d21;
+    --accent: #ff3b2f;
+    --series: #9cc9de;
+    --series2: #3e6577;
+    --code: #0d0f11;
+    --g-dados: #7fb3cc;
+    --g-neg: #ff7a6e;
+    --g-auto: #4cc98f;
+    --g-int: #e3b04b;
+    --ck: #ff8a80;
+    --cs: #8fd3a8;
+    --cn: #f2c27b;
+    --cc: #8b97a1;
+    --cf: #8ec3db;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #111315;
+  --ink: #f3f4f5;
+  --soft: #b3bac1;
+  --rule: #30363c;
+  --well: #202429;
+  --panel: #1a1d21;
+  --accent: #ff3b2f;
+  --series: #9cc9de;
+  --series2: #3e6577;
+  --code: #0d0f11;
+  --g-dados: #7fb3cc;
+  --g-neg: #ff7a6e;
+  --g-auto: #4cc98f;
+  --g-int: #e3b04b;
+  --ck: #ff8a80;
+  --cs: #8fd3a8;
+  --cn: #f2c27b;
+  --cc: #8b97a1;
+  --cf: #8ec3db;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px));
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.n,
+.big,
+.cards b,
+.counts b,
+.tbl td {
+  font-variant-numeric: tabular-nums;
+}
+.cat {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lead {
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.45;
+  margin: 14px 0 0;
+  max-width: 34em;
+}
+.tools {
+  color: var(--soft);
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+.dl {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1.5px solid var(--ink);
+}
+.btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn.ghost {
+  background: none;
+  color: var(--ink);
+}
+.btn.ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: none;
+}
+.btn.sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.lnk {
+  font-weight: 500;
+  color: var(--series);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* barra */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.bar .page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+}
+.brand {
+  font: 600 18px var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bar nav {
+  display: flex;
+  align-items: center;
+  gap: 4px 18px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.bar nav a:not(.btn) {
+  text-decoration: none;
+  color: var(--soft);
+  padding: 8px 0;
+}
+.bar nav a:not(.btn):hover,
+.bar nav a[aria-current='page'] {
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .bar nav a:not(.btn) {
+    display: none;
+  }
+}
+
+/* abertura */
+.hero {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+  padding-top: clamp(36px, 6vw, 80px);
+  padding-bottom: clamp(36px, 5vw, 64px);
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+.tab {
+  display: block;
+  width: 44px;
+  height: 6px;
+  background: var(--accent);
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-size: clamp(44px, 7vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.cred {
+  margin: 12px 0 0;
+  color: var(--soft);
+  font-size: 15px;
+  max-width: 34em;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 24px;
+  align-items: center;
+}
+.units {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.ucan {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.ucan canvas {
+  display: block;
+  width: 100%;
+}
+.units figcaption {
+  font-size: 15px;
+  color: var(--soft);
+  min-height: 3.2em;
+}
+.units figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  font:
+    500 13px/1.35 Inter,
+    sans-serif;
+  padding: 5px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 10px));
+  display: none;
+  z-index: 2;
+}

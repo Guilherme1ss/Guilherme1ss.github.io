@@ -1,0 +1,39 @@
+<section class="blk rv"><h2>Simule a ligação</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><div class="demo lg" id="lg">
+ <div class="wa-ctl">
+  <div><span class="inl">Dia da ligação</span><div class="seg" id="lg-hoje" role="group" aria-label="Dia da ligação"><button type="button" aria-pressed="true" data-h="0">Antes do evento</button><button type="button" aria-pressed="false" data-h="1">No 2º dia</button><button type="button" aria-pressed="false" data-h="2">No último dia</button></div></div>
+  <button type="button" class="act ghost2" id="lg-re">Ligar de novo</button>
+ </div>
+ <div class="wa-grid">
+  <div class="lg-call" role="group" aria-label="Simulação da ligação">
+   <div class="lg-top"><span class="lg-dot" aria-hidden="true"></span><div><b>Ligação para <span id="lg-cn">Paula</span></b><small id="lg-st">chamando…</small></div></div>
+   <div class="lg-log" id="lg-log" aria-live="polite" tabindex="0"></div>
+   <div class="lg-ask"><span class="inl">O que o cliente responde</span><div class="wa-opts" id="lg-opts"></div></div>
+  </div>
+  <div class="wa-side">
+   <p class="wa-h">Painel do evento <small>(troque um campo e veja as falas mudarem)</small></p>
+   <div class="lg-pan" id="lg-pan">
+    <label>Nome da assistente<input data-k="ia" value="Ana"></label>
+    <label>Empresa<input data-k="emp" value="Concessionária Modelo"></label>
+    <label>Nome do evento<input data-k="ev" value="Feirão de Fim de Ano"></label>
+    <label>Loja<input data-k="loja" value="loja do Centro"></label>
+    <label class="w2">Endereço (fala)<input data-k="end" value="Avenida das Flores, número cem"></label>
+    <label class="w2">Ofertas (fala)<input data-k="of" value="condições especiais em novos, seminovos e consórcio"></label>
+    <label>Cliente (vem do CRM)<input data-k="cli" value="Paula"></label>
+    <label>Horário<input data-k="hr" value="" placeholder="não informado"></label>
+   </div>
+   <p class="wa-h">O caminho na ligação</p>
+   <ol class="wa-map" id="lg-map">
+    <li data-n="e0"><b>Etapa 0 · Abertura</b><small>Confere se é o cliente e faz o convite</small></li>
+    <li data-n="e1"><b>Etapa 1 · Já conhece a loja?</b><small>Reage ao que o cliente diz</small></li>
+    <li data-n="e2"><b>Etapa 2 · Convite e dúvidas</b><small>Interesse a qualquer hora pula para a Etapa 3</small></li>
+    <li class="wa-br three"><ul><li data-n="obj">Objeção: responde e retoma</li><li data-n="ret">Retorno: liga depois</li><li data-n="nao">Não: encerra sem insistir</li></ul></li>
+    <li data-n="e3"><b>Etapa 3 · Escolhe o dia</b><small>Só dias que não passaram, nunca escolhe pelo cliente</small></li>
+    <li data-n="wpp"><b>WhatsApp e despedida</b><small>Detalhes no WhatsApp, encerra a ligação</small></li>
+   </ol>
+   <p class="wa-h">Regra aplicada agora</p>
+   <p class="lg-rule" id="lg-rule">—</p>
+   <p class="wa-h">Registro no CRM</p>
+   <ul class="log wa-crm" id="lg-out"></ul>
+  </div>
+ </div>
+</div></section>

@@ -1,0 +1,249 @@
+/* sobre mim */
+.about {
+  padding-top: clamp(28px, 4vw, 48px);
+  padding-bottom: 20px;
+}
+.ahead h1 {
+  font-size: clamp(36px, 5.4vw, 60px);
+  line-height: 1.05;
+  margin-top: 8px;
+  outline: none;
+}
+.agrid {
+  display: grid;
+  gap: 32px 48px;
+  margin-top: 28px;
+}
+@media (min-width: 960px) {
+  .agrid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .gcol {
+    position: sticky;
+    top: 76px;
+    align-self: start;
+  }
+}
+.graph {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+  touch-action: none;
+}
+.graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.graph .e {
+  stroke: var(--rule);
+  stroke-width: 1.2;
+  transition:
+    opacity 0.25s,
+    stroke 0.25s;
+}
+.graph .e.on {
+  stroke: var(--ink);
+  opacity: 0.55;
+}
+.graph .nd {
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+.graph .nd text {
+  font:
+    500 12px Inter,
+    sans-serif;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.graph .nd.big text {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.graph .nd.pj rect {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.graph .nd.pj text {
+  font-size: 11.5px;
+  fill: var(--soft);
+}
+.graph .nd .ring {
+  fill: none;
+  stroke-width: 2.5;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.graph .nd.lit .ring {
+  opacity: 1;
+}
+.graph.dim .nd:not(.lit):not(.near) {
+  opacity: 0.18;
+}
+.graph.dim .e:not(.on) {
+  opacity: 0.15;
+}
+.graph .nd:focus {
+  outline: none;
+}
+.graph .nd:focus-visible circle:first-child,
+.graph .nd:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.glegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: 10px;
+}
+.glegend i,
+.gl h3 i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.glist {
+  display: none;
+  gap: 14px;
+}
+.gl h3 {
+  font:
+    600 15px Inter,
+    sans-serif;
+}
+.gl p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.gl button {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.gl button.big {
+  font-weight: 600;
+}
+.gl button[aria-pressed='true'],
+.gl button.lit {
+  border-color: currentColor;
+  background: var(--well);
+}
+@media (max-width: 700px) {
+  .graph,
+  .glegend {
+    display: none;
+  }
+  .glist {
+    display: grid;
+  }
+}
+.gpanel {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--well);
+  min-height: 4.5em;
+}
+.gpanel b {
+  font-weight: 600;
+}
+.gpanel ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.gpanel a {
+  font-weight: 600;
+  color: var(--series);
+  text-decoration: none;
+}
+.gpanel a::after {
+  content: ' →';
+}
+.gpanel a:hover {
+  text-decoration: underline;
+}
+.tcol h2 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+.tl {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0 0 0 22px;
+  border-left: 2px solid var(--rule);
+}
+.stage-i {
+  position: relative;
+  padding: 14px 0 26px;
+  transition: opacity 0.3s;
+}
+.stage-i .dot {
+  position: absolute;
+  left: -30px;
+  top: 20px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--soft);
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.stage-i.on .dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.stage-i h3 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.stage-i .meta {
+  margin: 2px 0 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+.stage-i p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+.stage-i .todo {
+  color: var(--soft);
+  font-style: italic;
+}
+.stage-i .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.stage-i .chips span {
+  font-size: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 1px 8px;
+  color: var(--soft);
+}
