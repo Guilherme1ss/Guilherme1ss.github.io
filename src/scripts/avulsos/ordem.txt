@@ -1,0 +1,13 @@
+00-tema-claro-ou-escuro-escolhido.js
+01-visualizador-das-paginas-do-pdf.js
+02-fotos-da-linha-do-tempo.js
+03-chatbot-de-atendimento-no-whatsapp.js
+04-ia-de-ligacao-simulacao-do.js
+05-carrossel-de-outros-projetos-passa.js
+@comum/easter-egg.js
+07-referencias-a-cena-pos-creditos.js
+08-aviso-no-celular-melhor-no.js
+09-referencias-na-troca-de-idioma.js
+10-referencias-arma-de-portais-no.js
+11-referencias-a-descida-ate-a.js
+12-referencias-cena-pos-creditos-toca.js

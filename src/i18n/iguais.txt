@@ -1,0 +1,50 @@
+# Textos que ficam iguais em inglês (nomes de ferramentas, marcas, contatos).
+# Um por linha. O build.py --traducao não cobra tradução para eles.
+Guilherme Ferreira
+Português
+PT
+English
+EN
+Power BI
+DAX
+SQL
+BigQuery
+Python
+Playwright
+Figma
+Power Query
+pandas
+NumPy
+Streamlit
+openpyxl
+HTML
+CRM
+Typebot
+JavaScript
+WhatsApp
+requests
+BeautifulSoup
+Tkinter
+PyInstaller
+PyAutoGUI
+PowerPoint
+PWA
+IndexedDB
+Dashboards
+Power BI, DAX, BigQuery, Figma, Python
+Python, pandas, NumPy, BigQuery, SQL
+XLS
+Python, Streamlit, BigQuery
+PowerPoint, Power BI
+Power BI, DAX, SQL, BigQuery
+Python, Playwright, Streamlit
+Web scraping
+Games
+Rick and Morty
+Marvel
+guilherme.ferreira1ss@gmail.com
+LinkedIn
+guilherme-ferreira
+GitHub
+Guilherme1ss
+Episódio XV, Uma nova consulta. O próximo projeto já está em construção. Guilherme will return.

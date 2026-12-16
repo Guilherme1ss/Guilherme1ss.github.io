@@ -1,0 +1,13 @@
+<div class="walk"><section class="case" id="caso" aria-labelledby="h-caso">
+  <div class="case-head"><h2 id="h-caso">Do dado à decisão</h2><p>Um caso do começo ao fim: como a pergunta "onde o estoque está envelhecendo?" vira consulta, conferência, tabela, gráfico e o e-mail que o gestor abre na segunda de manhã. Os números deste exemplo são fictícios.</p></div>
+  <div class="steps" role="tablist" aria-label="Etapas do caso">
+    <button type="button" role="tab" aria-selected="true" data-s="0"><b>1</b>Consulta</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-s="1"><b>2</b>Conferência</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-s="2"><b>3</b>Tabela</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-s="3"><b>4</b>Gráfico</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-s="4"><b>5</b>E-mail</button>
+  </div>
+  <div class="stage" role="tabpanel" aria-live="polite"><p class="note" id="cs-n"></p><div id="cs-b"></div></div>
+  <div class="nav"><button type="button" id="cs-p">Voltar</button><button type="button" id="cs-x">Avançar</button></div>
+  <template id="cs-sql"><pre class="code"><code><span class="ln"><span class="k">SELECT</span></span><span class="ln">  praca,</span><span class="ln">  <span class="f">COUNT</span>(*) <span class="k">AS</span> carros,</span><span class="ln">  <span class="f">COUNTIF</span>(idade_dias &gt; <span class="n">60</span>) <span class="k">AS</span> carros_60,</span><span class="ln">  <span class="f">ROUND</span>(<span class="f">SAFE_DIVIDE</span>(<span class="f">COUNTIF</span>(idade_dias &gt; <span class="n">60</span>), <span class="f">COUNT</span>(*)) * <span class="n">100</span>, <span class="n">1</span>) <span class="k">AS</span> pct_60</span><span class="ln"><span class="k">FROM</span> posicao_estoque</span><span class="ln"><span class="k">WHERE</span> dt_posicao = <span class="f">DATE_SUB</span>(<span class="f">CURRENT_DATE</span>(), <span class="k">INTERVAL</span> <span class="n">1</span> <span class="k">DAY</span>)</span><span class="ln"><span class="k">GROUP BY</span> praca</span><span class="ln"><span class="k">ORDER BY</span> pct_60 <span class="k">DESC</span></span></code></pre></template>
+</section></div>

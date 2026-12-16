@@ -1,0 +1,15 @@
+00-comum.js
+01-abertura-antiga-pontos-desligada.js
+02-sobre-mim-mapa-de-habilidades.js
+03-projecao-de-monte-carlo.js
+04-execucao-da-esteira-de-entrada.js
+05-o-resumo-semanal-em-foco.js
+06-caso-do-comeco-ao-fim.js
+07-carrossel-dos-destaques.js
+08-robo-do-vitoria-v28-post.js
+09-app-que-busca-as-imagens.js
+10-linha-do-tempo-a-linha.js
+11-fundo-rede-neural-com-pulsos.js
+12-encarte-planilha-de-ofertas-para.js
+13-encarte-o-dashboard-do-resultado.js
+14-explosao-de-vendas-replica-da.js

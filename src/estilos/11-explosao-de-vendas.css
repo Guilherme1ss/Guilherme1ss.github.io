@@ -1,0 +1,229 @@
+/* v9: explosão de vendas */
+.ctrls label > span {
+  display: block;
+  font-size: 13px;
+  color: var(--soft);
+  margin-bottom: 4px;
+}
+#exp textarea,
+#exp input[type='text'] {
+  width: 100%;
+  box-sizing: border-box;
+  font:
+    13px/1.5 'IBM Plex Mono',
+    monospace;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--panel);
+  color: var(--ink);
+}
+#exp input[type='text'] {
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  min-height: 40px;
+}
+#exp select {
+  width: 100%;
+}
+.act.ghost2 {
+  background: none;
+  color: var(--ink);
+}
+.xplan {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+.xplan div {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 8px;
+  font-size: 14px;
+}
+.xplan dt {
+  color: var(--soft);
+}
+.xplan dd {
+  margin: 0;
+  font-weight: 600;
+}
+.xplan .dl {
+  font-weight: 400;
+  font-size: 13px;
+}
+.xt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: var(--panel);
+  border-radius: 6px;
+}
+.xt th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--soft);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.xt td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  word-break: break-all;
+}
+.xt td span:not(.chip2) {
+  display: block;
+  color: var(--soft);
+  font-size: 12.5px;
+  word-break: normal;
+}
+.chip2 {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  word-break: normal;
+}
+.chip2.ok {
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+}
+.chip2.att {
+  background: color-mix(in srgb, var(--att) 22%, transparent);
+  color: color-mix(in srgb, var(--att) 70%, var(--ink));
+}
+.chip2.ser {
+  background: color-mix(in srgb, var(--series) 18%, transparent);
+  color: var(--series);
+}
+.chip2.crit {
+  background: color-mix(in srgb, var(--crit) 16%, transparent);
+  color: var(--crit);
+}
+.pbar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--rule);
+  overflow: hidden;
+  margin: 12px 0 8px;
+}
+.pbar[hidden] {
+  display: none;
+}
+.pbar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--series);
+  transition: width 0.3s;
+}
+
+/* v9: painel de ferramentas */
+@media (min-width: 760px) {
+  .hub-c {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.kb {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 820px) {
+  .kb {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.kc {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 160px;
+}
+.kc.over {
+  border-color: var(--accent);
+}
+.kc h4 {
+  margin: 0;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.kc h4 span {
+  color: var(--soft);
+  font-weight: 500;
+}
+.kk {
+  background: var(--well);
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: grab;
+  display: grid;
+  gap: 6px;
+}
+.kk.drag {
+  opacity: 0.5;
+}
+.kk p {
+  margin: 0;
+  font-size: 13.5px;
+}
+.kk select {
+  min-height: 32px;
+  font-size: 12px;
+  width: 100%;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* v9 */
+.dgb {
+  display: grid;
+  gap: 8px;
+}
+.dgr {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3.2em;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+.dgr div {
+  height: 14px;
+  background: var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.dgr i {
+  display: block;
+  height: 100%;
+  background: var(--series);
+  transition: width 0.4s;
+}
+.dgr.top i {
+  background: var(--accent);
+}
+.dgr b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) {
+  .dgr {
+    grid-template-columns: minmax(0, 1fr) 3em;
+  }
+  .dgr div {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}

@@ -4,54 +4,274 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#111315"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#FFFFFF;--ink:#14181C;--soft:#4A5560;--rule:#DFE3E6;--accent:#E3120B}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111315;--ink:#ECEEF0;--soft:#B3BAC1;--rule:#30363C;--accent:#FF3B2F}}
-:root[data-theme=dark]{--bg:#111315;--ink:#ECEEF0;--soft:#B3BAC1;--rule:#30363C;--accent:#FF3B2F}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);line-height:1.5}
-.bar{border-bottom:1px solid var(--rule)}.bar a{display:inline-block;padding:18px 16px;font-weight:600;color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.cat{margin:0;font-size:13px;font-weight:600;color:var(--accent)}
-.lead{font-size:20px;margin:0}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink)}
-.btn.ghost{background:none;color:var(--ink)}
-.nfp{padding-top:clamp(28px,4vw,48px);padding-bottom:40px;max-width:760px}
-.nfp h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:8px 0 12px;outline:none}
-.nfsvg{display:block;width:100%;max-width:460px;height:auto;margin:16px 0 8px;overflow:visible}
-.nfrt{fill:none;stroke:var(--soft);stroke-width:1.6;stroke-dasharray:4 6;opacity:.7}
-.nfpt{fill:var(--accent)}.nfbase{font:600 11px/1 var(--display,system-ui);letter-spacing:.12em;fill:var(--soft)}
-.nfx path{stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
-.nfpl path{fill:var(--ink);transform:scale(1.6)}
-.nfbd{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
-.nfdim{margin:18px 0 0;font-size:14px;color:var(--soft);max-width:560px}
-.nfact{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}.nfact .btn{margin-left:0}
+<style>:root {
+  color-scheme: light dark;
+  --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bg: #ffffff;
+  --ink: #14181c;
+  --soft: #4a5560;
+  --rule: #dfe3e6;
+  --accent: #e3120b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #111315;
+    --ink: #eceef0;
+    --soft: #b3bac1;
+    --rule: #30363c;
+    --accent: #ff3b2f;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #111315;
+  --ink: #eceef0;
+  --soft: #b3bac1;
+  --rule: #30363c;
+  --accent: #ff3b2f;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--display);
+  line-height: 1.5;
+}
+.bar {
+  border-bottom: 1px solid var(--rule);
+}
+.bar a {
+  display: inline-block;
+  padding: 18px 16px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.cat {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.lead {
+  font-size: 20px;
+  margin: 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1.5px solid var(--ink);
+}
+.btn.ghost {
+  background: none;
+  color: var(--ink);
+}
+.nfp {
+  padding-top: clamp(28px, 4vw, 48px);
+  padding-bottom: 40px;
+  max-width: 760px;
+}
+.nfp h1 {
+  font-size: clamp(36px, 5.4vw, 60px);
+  line-height: 1.05;
+  margin: 8px 0 12px;
+  outline: none;
+}
+.nfsvg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 16px 0 8px;
+  overflow: visible;
+}
+.nfrt {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 6;
+  opacity: 0.7;
+}
+.nfpt {
+  fill: var(--accent);
+}
+.nfbase {
+  font: 600 11px/1 var(--display, system-ui);
+  letter-spacing: 0.12em;
+  fill: var(--soft);
+}
+.nfx path {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.nfpl path {
+  fill: var(--ink);
+  transform: scale(1.6);
+}
+.nfbd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 8px 0 0;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nfdim {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--soft);
+  max-width: 560px;
+}
+.nfact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 0;
+}
+.nfact .btn {
+  margin-left: 0;
+}
 </style></head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">Guilherme Ferreira</a></div></header>
 <main class="wrap"><div class="nfp"><p class="cat">Erro 404</p><h1 id="h-nf" tabindex="-1">Rota não encontrada</h1><p class="lead">Este voo não consta no plano. Vamos voltar para a base.</p><svg class="nfsvg" viewBox="0 0 420 170" aria-hidden="true"><path class="nfrt" id="nfrt" d="M40 140 C 110 140, 170 60, 270 48 C 340 40, 382 68, 366 100 C 350 130, 260 142, 160 138 C 100 136, 60 140, 40 140"/><circle class="nfpt" cx="40" cy="140" r="6"/><text class="nfbase" x="40" y="162" text-anchor="middle">BASE</text><g class="nfx" transform="translate(392 34)"><path d="M-7 -7L7 7M7 -7L-7 7"/></g><g class="nfpl"><path d="M-2 -1.5 9 0l-11 1.5 2.5 6h-2.5l-5-6.2-5 .2 1.5-1.5-1.5-1.5 5 .2 5-6.2h2.5z"/><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#nfrt"/></animateMotion></g></svg><p class="nfbd"><span>Voo GF404</span><span>Destino desconhecido</span><span>Status: retornando</span></p><p class="nfdim">Talvez esta página exista em outra dimensão. Enquanto isso, ↑↑↓↓←→←→BA (ou 5 toques no nome lá em cima) libera um voo de bônus.</p><p class="nfact"><a class="btn" href="/">Voltar para a base</a><a class="btn ghost" href="/#/projetos">Ver os projetos</a></p></div></main>
-<script>
-(()=>{let l='pt';try{const s=localStorage.getItem('gf-lang');if(s)l=s;else if(!/^pt/i.test(navigator.language||''))l='en'}catch(e){if(!/^pt/i.test(navigator.language||''))l='en'}
-try{const t=localStorage.getItem('gf-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){const s=document.querySelector('.nfsvg');s&&s.pauseAnimations&&s.pauseAnimations()}
-if(l!=='en')return;const D={"Erro 404": "Error 404", "Rota não encontrada": "Route not found", "Este voo não consta no plano. Vamos voltar para a base.": "This flight isn't in the flight plan. Let's head back to base.", "Voo GF404": "Flight GF404", "Destino desconhecido": "Destination unknown", "Status: retornando": "Status: returning", "Voltar para a base": "Back to base", "Ver os projetos": "See the projects", "Talvez esta página exista em outra dimensão. Enquanto isso, ↑↑↓↓←→←→BA (ou 5 toques no nome lá em cima) libera um voo de bônus.": "Maybe this page exists in another dimension. Meanwhile, ↑↑↓↓←→←→BA (or 5 taps on the name up top) unlocks a bonus flight."};document.documentElement.lang='en';document.title='Route not found, Guilherme Ferreira';
-const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(D[t])n.nodeValue=n.nodeValue.replace(t,D[t])}})();
+<script>(() => {
+  let l = 'pt';
+  try {
+    const s = localStorage.getItem('gf-lang');
+    if (s) l = s;
+    else if (!/^pt/i.test(navigator.language || '')) l = 'en';
+  } catch (e) {
+    if (!/^pt/i.test(navigator.language || '')) l = 'en';
+  }
+  try {
+    const t = localStorage.getItem('gf-tema');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const s = document.querySelector('.nfsvg');
+    s && s.pauseAnimations && s.pauseAnimations();
+  }
+  if (l !== 'en') return;
+  const D = {
+    'Erro 404': 'Error 404',
+    'Rota não encontrada': 'Route not found',
+    'Este voo não consta no plano. Vamos voltar para a base.':
+      "This flight isn't in the flight plan. Let's head back to base.",
+    'Voo GF404': 'Flight GF404',
+    'Destino desconhecido': 'Destination unknown',
+    'Status: retornando': 'Status: returning',
+    'Voltar para a base': 'Back to base',
+    'Ver os projetos': 'See the projects',
+    'Talvez esta página exista em outra dimensão. Enquanto isso, ↑↑↓↓←→←→BA (ou 5 toques no nome lá em cima) libera um voo de bônus.':
+      'Maybe this page exists in another dimension. Meanwhile, ↑↑↓↓←→←→BA (or 5 taps on the name up top) unlocks a bonus flight.',
+  };
+  document.documentElement.lang = 'en';
+  document.title = 'Route not found, Guilherme Ferreira';
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const t = n.nodeValue.trim();
+    if (D[t]) n.nodeValue = n.nodeValue.replace(t, D[t]);
+  }
+})();
 </script>
 <script>/* easter egg: código no teclado ou 5 toques no nome abre o "Voo de bônus" */
-(()=>{
-const SEQ=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-let pos=0;
-addEventListener('keydown',e=>{if(document.getElementById('egg'))return;const k=e.key.length===1?e.key.toLowerCase():e.key;pos=k===SEQ[pos]?pos+1:(k===SEQ[0]?1:0);if(pos===SEQ.length){pos=0;open()}});
-let taps=0,tt=0;const brand=document.querySelector('.brand');
-brand&&brand.addEventListener('click',e=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){e.preventDefault();taps=0;open()}});
-window.__egg=()=>open();
-const T={pt:{t:'Voo de bônus',h:'Segure ↑ e ↓ (ou toque em cima e embaixo) para desviar das barras do dashboard.',go:'Decolar',again:'Voar de novo',bye:'Sair',d:'Distância',best:'Recorde',crash:'Turbulência!',km:'km',esc:'Esc para sair'},
- en:{t:'Bonus flight',h:'Hold ↑ and ↓ (or tap top and bottom) to dodge the dashboard bars.',go:'Take off',again:'Fly again',bye:'Exit',d:'Distance',best:'Best',crash:'Turbulence!',km:'km',esc:'Esc to exit'}};
-function open(){
-  const L=T[document.documentElement.lang==='en'?'en':'pt'];
-  const cs=getComputedStyle(document.documentElement),C=v=>cs.getPropertyValue(v).trim();
-  const ink=C('--ink')||'#14181C',acc=C('--accent')||'#E3120B',soft=C('--soft')||'#4A5560',bg=C('--bg')||'#fff',rule=C('--rule')||'#DFE3E6';
-  const bars=['#2E6F8E','#7FA7BB','#C8371E','#D4A21A','#2F9E6B'];
-  const w=document.createElement('div');w.id='egg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',L.t);
-  w.innerHTML=`<style>#egg{position:fixed;inset:0;z-index:9999;background:color-mix(in srgb,${bg} 70%,transparent);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+(() => {
+  const SEQ = [
+    'ArrowUp',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowLeft',
+    'ArrowRight',
+    'b',
+    'a',
+  ];
+  let pos = 0;
+  addEventListener('keydown', (e) => {
+    if (document.getElementById('egg')) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    pos = k === SEQ[pos] ? pos + 1 : k === SEQ[0] ? 1 : 0;
+    if (pos === SEQ.length) {
+      pos = 0;
+      open();
+    }
+  });
+  let taps = 0,
+    tt = 0;
+  const brand = document.querySelector('.brand');
+  brand &&
+    brand.addEventListener('click', (e) => {
+      taps++;
+      clearTimeout(tt);
+      tt = setTimeout(() => (taps = 0), 1500);
+      if (taps >= 5) {
+        e.preventDefault();
+        taps = 0;
+        open();
+      }
+    });
+  window.__egg = () => open();
+  const T = {
+    pt: {
+      t: 'Voo de bônus',
+      h: 'Segure ↑ e ↓ (ou toque em cima e embaixo) para desviar das barras do dashboard.',
+      go: 'Decolar',
+      again: 'Voar de novo',
+      bye: 'Sair',
+      d: 'Distância',
+      best: 'Recorde',
+      crash: 'Turbulência!',
+      km: 'km',
+      esc: 'Esc para sair',
+    },
+    en: {
+      t: 'Bonus flight',
+      h: 'Hold ↑ and ↓ (or tap top and bottom) to dodge the dashboard bars.',
+      go: 'Take off',
+      again: 'Fly again',
+      bye: 'Exit',
+      d: 'Distance',
+      best: 'Best',
+      crash: 'Turbulence!',
+      km: 'km',
+      esc: 'Esc to exit',
+    },
+  };
+  function open() {
+    const L = T[document.documentElement.lang === 'en' ? 'en' : 'pt'];
+    const cs = getComputedStyle(document.documentElement),
+      C = (v) => cs.getPropertyValue(v).trim();
+    const ink = C('--ink') || '#14181C',
+      acc = C('--accent') || '#E3120B',
+      soft = C('--soft') || '#4A5560',
+      bg = C('--bg') || '#fff',
+      rule = C('--rule') || '#DFE3E6';
+    const bars = ['#2E6F8E', '#7FA7BB', '#C8371E', '#D4A21A', '#2F9E6B'];
+    const w = document.createElement('div');
+    w.id = 'egg';
+    w.setAttribute('role', 'dialog');
+    w.setAttribute('aria-modal', 'true');
+    w.setAttribute('aria-label', L.t);
+    w.innerHTML = `<style>#egg{position:fixed;inset:0;z-index:9999;background:color-mix(in srgb,${bg} 70%,transparent);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
 #egg .eb{background:${bg};border:1px solid ${rule};border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.25);width:min(760px,100%);padding:20px;box-sizing:border-box;font-family:var(--display,system-ui)}
 #egg .eh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}#egg h2{margin:0;font-size:22px;color:${ink}}
 #egg .es{font:500 13px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:${soft};text-transform:uppercase}
@@ -60,33 +280,200 @@ function open(){
 #egg .ego{background:${ink};color:${bg}}#egg .ex{background:none;color:${ink}}</style>
 <div class="eb"><div class="eh"><h2>✈ ${L.t}</h2><span class="es" id="egg-s">${L.d}: 0 ${L.km}</span></div><p>${L.h} ${L.esc}.</p><canvas id="egg-c" width="720" height="300"></canvas>
 <div class="ef"><button type="button" class="ego" id="egg-go">${L.go}</button><button type="button" class="ex" id="egg-x">${L.bye}</button></div></div>`;
-  document.body.appendChild(w);
-  const prev=document.activeElement,cv=w.querySelector('#egg-c'),cx=cv.getContext('2d'),sc=w.querySelector('#egg-s'),go=w.querySelector('#egg-go');
-  const W=cv.width,H=cv.height;let best=0;try{best=+localStorage.getItem('gf-egg')||0}catch(e){}
-  let st,raf=0,up=false,dn=false,run=false;
-  const reset=()=>{st={y:H/2,v:0,x:0,cols:[],t:0,spd:3.2,over:false}};
-  const addCol=()=>{const gap=Math.max(92,140-st.x/600),top=24+Math.random()*(H-48-gap);st.cols.push({x:W+20,w:34,top,gap,c:bars[st.cols.length%bars.length]})};
-  const plane=(x,y,a)=>{cx.save();cx.translate(x,y);cx.rotate(a);cx.fillStyle=ink;cx.beginPath();cx.moveTo(18,0);cx.lineTo(-6,-3);cx.lineTo(-12,-14);cx.lineTo(-17,-14);cx.lineTo(-12,-3);cx.lineTo(-20,-3);cx.lineTo(-24,-8);cx.lineTo(-27,-8);cx.lineTo(-24,0);cx.lineTo(-27,8);cx.lineTo(-24,8);cx.lineTo(-20,3);cx.lineTo(-12,3);cx.lineTo(-17,14);cx.lineTo(-12,14);cx.lineTo(-6,3);cx.closePath();cx.fill();cx.restore()};
-  const draw=()=>{cx.fillStyle=bg;cx.fillRect(0,0,W,H);cx.strokeStyle=rule;cx.lineWidth=1;for(let g=1;g<5;g++){cx.beginPath();cx.moveTo(0,g*H/5);cx.lineTo(W,g*H/5);cx.stroke()}
-    st.cols.forEach(c=>{cx.fillStyle=c.c;cx.fillRect(c.x,0,c.w,c.top);cx.fillRect(c.x,c.top+c.gap,c.w,H-c.top-c.gap)});
-    plane(90,st.y,Math.max(-.35,Math.min(.35,st.v/10)));
-    if(st.over){cx.fillStyle=acc;cx.font='700 28px system-ui';cx.textAlign='center';cx.fillText(L.crash,W/2,H/2-6);cx.fillStyle=soft;cx.font='500 15px system-ui';cx.fillText(`${L.d}: ${Math.floor(st.x/10)} ${L.km} · ${L.best}: ${best} ${L.km}`,W/2,H/2+22);cx.textAlign='start'}};
-  const step=()=>{st.t++;st.v+=(up?-.55:0)+(dn?.55:0);st.v*=.9;st.y+=st.v;st.x+=st.spd;st.spd=Math.min(7,3.2+st.x/4000);
-    if(st.t%Math.round(150/st.spd)===0)addCol();st.cols.forEach(c=>c.x-=st.spd);st.cols=st.cols.filter(c=>c.x>-60);
-    const hit=st.y<10||st.y>H-10||st.cols.some(c=>90+16>c.x&&90-22<c.x+c.w&&(st.y-9<c.top||st.y+9>c.top+c.gap));
-    sc.textContent=`${L.d}: ${Math.floor(st.x/10)} ${L.km}`;
-    if(hit){st.over=true;run=false;best=Math.max(best,Math.floor(st.x/10));try{localStorage.setItem('gf-egg',best)}catch(e){}go.textContent=L.again;go.hidden=false;draw();go.focus();return}
-    draw();raf=requestAnimationFrame(step)};
-  const start=()=>{cancelAnimationFrame(raf);reset();addCol();run=true;go.hidden=true;cv.focus&&cv.focus();raf=requestAnimationFrame(step)};
-  const close=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd,true);removeEventListener('keyup',ku,true);w.remove();prev&&prev.focus&&prev.focus()};
-  const kd=e=>{if(e.key==='Escape'){e.preventDefault();close();return}if(e.key==='ArrowUp'){up=true;e.preventDefault()}if(e.key==='ArrowDown'){dn=true;e.preventDefault()}if(!run&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();start()}};
-  const ku=e=>{if(e.key==='ArrowUp')up=false;if(e.key==='ArrowDown')dn=false};
-  addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);
-  const pt=e=>{const r=cv.getBoundingClientRect(),y=(e.touches?e.touches[0].clientY:e.clientY)-r.top;up=y<r.height/2;dn=!up;if(!run&&!st.over)start()};
-  cv.addEventListener('pointerdown',e=>{pt(e)});addEventListener('pointerup',()=>{up=dn=false});cv.addEventListener('pointerleave',()=>{up=dn=false});
-  go.onclick=start;w.querySelector('#egg-x').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});
-  reset();draw();go.focus();
-}
+    document.body.appendChild(w);
+    const prev = document.activeElement,
+      cv = w.querySelector('#egg-c'),
+      cx = cv.getContext('2d'),
+      sc = w.querySelector('#egg-s'),
+      go = w.querySelector('#egg-go');
+    const W = cv.width,
+      H = cv.height;
+    let best = 0;
+    try {
+      best = +localStorage.getItem('gf-egg') || 0;
+    } catch (e) {}
+    let st,
+      raf = 0,
+      up = false,
+      dn = false,
+      run = false;
+    const reset = () => {
+      st = { y: H / 2, v: 0, x: 0, cols: [], t: 0, spd: 3.2, over: false };
+    };
+    const addCol = () => {
+      const gap = Math.max(92, 140 - st.x / 600),
+        top = 24 + Math.random() * (H - 48 - gap);
+      st.cols.push({ x: W + 20, w: 34, top, gap, c: bars[st.cols.length % bars.length] });
+    };
+    const plane = (x, y, a) => {
+      cx.save();
+      cx.translate(x, y);
+      cx.rotate(a);
+      cx.fillStyle = ink;
+      cx.beginPath();
+      cx.moveTo(18, 0);
+      cx.lineTo(-6, -3);
+      cx.lineTo(-12, -14);
+      cx.lineTo(-17, -14);
+      cx.lineTo(-12, -3);
+      cx.lineTo(-20, -3);
+      cx.lineTo(-24, -8);
+      cx.lineTo(-27, -8);
+      cx.lineTo(-24, 0);
+      cx.lineTo(-27, 8);
+      cx.lineTo(-24, 8);
+      cx.lineTo(-20, 3);
+      cx.lineTo(-12, 3);
+      cx.lineTo(-17, 14);
+      cx.lineTo(-12, 14);
+      cx.lineTo(-6, 3);
+      cx.closePath();
+      cx.fill();
+      cx.restore();
+    };
+    const draw = () => {
+      cx.fillStyle = bg;
+      cx.fillRect(0, 0, W, H);
+      cx.strokeStyle = rule;
+      cx.lineWidth = 1;
+      for (let g = 1; g < 5; g++) {
+        cx.beginPath();
+        cx.moveTo(0, (g * H) / 5);
+        cx.lineTo(W, (g * H) / 5);
+        cx.stroke();
+      }
+      st.cols.forEach((c) => {
+        cx.fillStyle = c.c;
+        cx.fillRect(c.x, 0, c.w, c.top);
+        cx.fillRect(c.x, c.top + c.gap, c.w, H - c.top - c.gap);
+      });
+      plane(90, st.y, Math.max(-0.35, Math.min(0.35, st.v / 10)));
+      if (st.over) {
+        cx.fillStyle = acc;
+        cx.font = '700 28px system-ui';
+        cx.textAlign = 'center';
+        cx.fillText(L.crash, W / 2, H / 2 - 6);
+        cx.fillStyle = soft;
+        cx.font = '500 15px system-ui';
+        cx.fillText(
+          `${L.d}: ${Math.floor(st.x / 10)} ${L.km} · ${L.best}: ${best} ${L.km}`,
+          W / 2,
+          H / 2 + 22
+        );
+        cx.textAlign = 'start';
+      }
+    };
+    const step = () => {
+      st.t++;
+      st.v += (up ? -0.55 : 0) + (dn ? 0.55 : 0);
+      st.v *= 0.9;
+      st.y += st.v;
+      st.x += st.spd;
+      st.spd = Math.min(7, 3.2 + st.x / 4000);
+      if (st.t % Math.round(150 / st.spd) === 0) addCol();
+      st.cols.forEach((c) => (c.x -= st.spd));
+      st.cols = st.cols.filter((c) => c.x > -60);
+      const hit =
+        st.y < 10 ||
+        st.y > H - 10 ||
+        st.cols.some(
+          (c) => 90 + 16 > c.x && 90 - 22 < c.x + c.w && (st.y - 9 < c.top || st.y + 9 > c.top + c.gap)
+        );
+      sc.textContent = `${L.d}: ${Math.floor(st.x / 10)} ${L.km}`;
+      if (hit) {
+        st.over = true;
+        run = false;
+        best = Math.max(best, Math.floor(st.x / 10));
+        try {
+          localStorage.setItem('gf-egg', best);
+        } catch (e) {}
+        go.textContent = L.again;
+        go.hidden = false;
+        draw();
+        go.focus();
+        return;
+      }
+      draw();
+      raf = requestAnimationFrame(step);
+    };
+    const start = () => {
+      cancelAnimationFrame(raf);
+      reset();
+      addCol();
+      run = true;
+      go.hidden = true;
+      cv.focus && cv.focus();
+      raf = requestAnimationFrame(step);
+    };
+    const close = () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('keydown', kd, true);
+      removeEventListener('keyup', ku, true);
+      w.remove();
+      prev && prev.focus && prev.focus();
+    };
+    const kd = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        up = true;
+        e.preventDefault();
+      }
+      if (e.key === 'ArrowDown') {
+        dn = true;
+        e.preventDefault();
+      }
+      if (!run && (e.key === ' ' || e.key === 'Enter') && e.target === document.body) {
+        e.preventDefault();
+        start();
+      }
+    };
+    const ku = (e) => {
+      if (e.key === 'ArrowUp') up = false;
+      if (e.key === 'ArrowDown') dn = false;
+    };
+    addEventListener('keydown', kd, true);
+    addEventListener('keyup', ku, true);
+    const pt = (e) => {
+      const r = cv.getBoundingClientRect(),
+        y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      up = y < r.height / 2;
+      dn = !up;
+      if (!run && !st.over) start();
+    };
+    cv.addEventListener('pointerdown', (e) => {
+      pt(e);
+    });
+    addEventListener('pointerup', () => {
+      up = dn = false;
+    });
+    cv.addEventListener('pointerleave', () => {
+      up = dn = false;
+    });
+    go.onclick = start;
+    w.querySelector('#egg-x').onclick = close;
+    w.addEventListener('click', (e) => {
+      if (e.target === w) close();
+    });
+    reset();
+    draw();
+    go.focus();
+  }
 })();
 </script>
-<script>(()=>{const b=document.querySelector('.brand');let t=0;b&&b.addEventListener('click',e=>{e.preventDefault();clearTimeout(t);t=setTimeout(()=>{if(!document.getElementById('egg'))location.href='/'},450)})})();</script></body></html>
+<script>(() => {
+  const b = document.querySelector('.brand');
+  let t = 0;
+  b &&
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      clearTimeout(t);
+      t = setTimeout(() => {
+        if (!document.getElementById('egg')) location.href = '/';
+      }, 450);
+    });
+})();
+</script></body></html>

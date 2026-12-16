@@ -1,0 +1,255 @@
+/* v9: encarte, painel do resultado */
+.ed {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: clamp(14px, 2.2vw, 22px);
+  display: grid;
+  gap: 14px;
+}
+.ed-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+  align-items: flex-end;
+}
+.ed-lab {
+  margin: 0;
+  font-weight: 600;
+  font-size: 17px;
+}
+.ed-t {
+  margin: 2px 0 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+.ed-sl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+.ed-sl label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--soft);
+}
+.ed-x {
+  background: none;
+  border: 0;
+  color: var(--series);
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 40px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ed-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+}
+.ed-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ed-tabs button[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.ed-chip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 30px;
+}
+.ed-chip button {
+  border: 1px solid var(--series);
+  color: var(--series);
+  background: color-mix(in srgb, var(--series) 10%, transparent);
+  border-radius: 999px;
+  font-size: 13px;
+  padding: 2px 10px;
+  min-height: 30px;
+  cursor: pointer;
+}
+.ed-pg {
+  display: grid;
+  gap: 14px;
+}
+.ed-pg[hidden] {
+  display: none;
+}
+.ed-kpis {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 760px) {
+  .ed-kpis {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.edk {
+  background: var(--well);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 2px;
+}
+.edk b {
+  font:
+    600 clamp(19px, 2.2vw, 24px) Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.edk span {
+  font-size: 13px;
+  color: var(--soft);
+}
+.ed-row {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 820px) {
+  .ed-row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.ed-c {
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+.ed-c figcaption {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.edsv {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.edsv .el {
+  font:
+    11px Inter,
+    sans-serif;
+  fill: var(--soft);
+}
+.edsv .ev {
+  font:
+    600 11px Inter,
+    sans-serif;
+  fill: var(--ink);
+}
+.edsv .eb {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.edsv .eb.dim {
+  opacity: 0.28;
+}
+.edsv .eb:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.edsv .eb:hover rect {
+  opacity: 0.85;
+}
+.edsv.dn {
+  max-width: 170px;
+}
+.edd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+.edd ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+  color: var(--soft);
+}
+.edd i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.edd b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ed-c input[type='search'] {
+  font-size: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  min-height: 40px;
+  padding: 0 10px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.ed-tw {
+  max-height: 300px;
+  overflow: auto;
+}
+.ed-tb {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ed-tb th,
+.ed-tb td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+.ed-tb th:first-child,
+.ed-tb td:first-child {
+  text-align: left;
+  white-space: normal;
+}
+.ed-tb thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: var(--soft);
+  font-weight: 500;
+}
+.ed-tb tfoot td {
+  font-weight: 600;
+  border-bottom: 0;
+  position: sticky;
+  bottom: 0;
+  background: var(--panel);
+}
+.ed-n {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}

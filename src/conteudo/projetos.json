@@ -1,0 +1,1100 @@
+[
+  {
+    "id": "saude",
+    "rota": "p/saude",
+    "n": 1,
+    "grupo": "Estoque de seminovos",
+    "titulo": "Nota do estoque, de 0 a 100",
+    "resumo": "Qual carro comprar, qual segurar, qual vender? Um número de 0 a 100 responde, família por família.",
+    "quando": "Out. a nov. 2026 · Planejamento comercial",
+    "ferramentas": [
+      "Power BI",
+      "DAX",
+      "BigQuery",
+      "Figma",
+      "Python"
+    ],
+    "miniatura": {
+      "rotulo": "Telas do dashboard da nota do estoque",
+      "telas": [
+        "saude_1",
+        "saude_2",
+        "saude_3"
+      ]
+    },
+    "ao_vivo": true,
+    "cabecalho": {
+      "area": "Dashboards",
+      "fatos": [
+        "Dashboard completo para explorar, com dados inventados",
+        "Filtros, destaque cruzado e detalhe carro a carro",
+        "Regras documentadas e versionadas no GitHub"
+      ],
+      "principios": "A nota grande, com cor e a variação contra a semana anterior, passa a mensagem num relance. A visão geral vem primeiro, e o detalhe, até o carro a carro, só quando alguém pede.",
+      "botao": {
+        "link": "#/painel/saude",
+        "texto": "Explorar o dashboard completo"
+      }
+    },
+    "historia": {
+      "problema": "O estoque de seminovos é o maior capital parado da operação. Giro, idade, margem e participação de mercado viviam em relatórios separados, e ninguém conseguia dizer de uma vez se o estoque estava saudável e onde agir primeiro.",
+      "construcao": "Um dashboard em Power BI, lido direto do BigQuery, que dá a cada família de veículo uma nota de 0 a 100 e junta as notas numa nota do estoque inteiro. São sete telas de análise e duas de detalhe, com layout desenhado no Figma."
+    },
+    "blocos": [
+      {
+        "tipo": "html",
+        "arquivo": "01-o-dashboard-ao-vivo.html"
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-monte-a-nota-voce-mesmo.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Quatro pilares com peso: liquidez 35%, capital 30%, mercado 20% e rentabilidade 15%.",
+          "Cada família ganha uma nota, e a nota geral pondera as notas pelo valor em estoque.",
+          "Cinco faixas, de Crítico a Saudável, definem a cor e o alerta de cada visual.",
+          "Qualquer número abre até o carro, pelo chassi, com dois cliques."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "Em vez de números soltos, o gestor começa a semana com uma lista: as famílias que mais puxam a nota para baixo, a ação sugerida para cada uma e os carros que explicam o problema."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "saude",
+        "arquivos": [
+          "medidas.dax",
+          "estoque_familia.sql"
+        ]
+      }
+    ],
+    "painel": {
+      "titulo": "Nota do estoque, de 0 a 100"
+    }
+  },
+  {
+    "id": "aging",
+    "rota": "p/aging",
+    "n": 2,
+    "grupo": "Estoque de seminovos",
+    "titulo": "Envelhecimento do estoque",
+    "resumo": "Onde o estoque está envelhecendo e quanto dele já passou do limite, por praça, loja e faixa de idade.",
+    "quando": "Nov. 2026 · Planejamento comercial",
+    "ferramentas": [
+      "Power BI",
+      "Power Query",
+      "BigQuery",
+      "SQL"
+    ],
+    "miniatura": {
+      "rotulo": "Telas do dashboard de envelhecimento do estoque, com dados inventados",
+      "telas": [
+        "aging_1",
+        "aging_3"
+      ]
+    },
+    "ao_vivo": true,
+    "cabecalho": {
+      "area": "Dashboards",
+      "fatos": [
+        "Dashboard completo para explorar, com dados inventados",
+        "Mapa de calor e evolução semanal",
+        "Duplo clique abre a placa"
+      ],
+      "principios": "Gestão por exceção: o dashboard destaca o que passou de 60 dias, em vez de listar o estoque inteiro. A visão geral vem primeiro, e a lista de placas abre com um duplo clique.",
+      "botao": {
+        "link": "#/painel/aging",
+        "texto": "Explorar o dashboard completo"
+      }
+    },
+    "historia": {
+      "problema": "Carro parado custa todo dia. Sem uma visão diária, o envelhecimento do estoque só aparecia no fechamento do mês, quando já era tarde para agir.",
+      "construcao": "Um dashboard em Power BI sobre a posição diária do estoque. Ele mostra quanto passou de 60 dias, por praça, loja e faixa de idade, e como isso evolui semana a semana."
+    },
+    "blocos": [
+      {
+        "tipo": "html",
+        "arquivo": "01-o-dashboard-ao-vivo.html"
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-do-dado-a-decisao.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "A posição diária vira faixas de idade por praça e loja, com a variação de sete dias.",
+          "Um mapa de calor cruza praça e semana para mostrar onde o problema cresce.",
+          "Um duplo clique numa loja abre a lista de placas.",
+          "Uma versão em Excel atende quem não usa Power BI."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "O gestor de cada praça vê no mesmo dia onde passou do limite e abre a lista de placas para agir, sem esperar o fechamento do mês."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "aging",
+        "arquivos": [
+          "aging_faixas.sql"
+        ]
+      }
+    ],
+    "painel": {
+      "titulo": "Envelhecimento do estoque"
+    }
+  },
+  {
+    "id": "esteira",
+    "rota": "p/esteira",
+    "n": 3,
+    "grupo": "Estoque de seminovos",
+    "titulo": "Esteira de entrada: dashboard diário e relatório semanal",
+    "resumo": "Os seminovos comprados que ainda não chegaram ao pátio: um dashboard diário para acompanhar a fila e um relatório por e-mail toda semana, geral e por regional.",
+    "quando": "Nov. a dez. 2026 · Planejamento comercial",
+    "ferramentas": [
+      "Power BI",
+      "Power Query",
+      "BigQuery",
+      "Python",
+      "pandas",
+      "PDF e e-mail"
+    ],
+    "miniatura": {
+      "rotulo": "O dashboard da fila e uma página do relatório, com dados inventados",
+      "telas": [
+        "esteira_1",
+        "relpdf_1",
+        "esteira_2"
+      ]
+    },
+    "ao_vivo": true,
+    "cabecalho": {
+      "area": "Dashboards",
+      "fatos": [
+        "Dashboard completo para explorar, com dados inventados",
+        "Versão geral e uma por regional",
+        "Nada sai sem passar pela validação"
+      ],
+      "principios": "A visão geral mostra num relance quantos carros estão na fila e quantos passaram de 30 dias, e a página de carros críticos mostra só as exceções. O relatório abre com a manchete da semana, antes dos gráficos.",
+      "botao": {
+        "link": "#/painel/esteira",
+        "texto": "Explorar o dashboard completo"
+      }
+    },
+    "historia": {
+      "problema": "Os seminovos comprados podiam passar dias na fila antes de chegar ao pátio sem ninguém ver quais estavam atrasados. Avisar cada regional era trabalho manual, com o risco de mandar a placa errada para a pessoa errada.",
+      "construcao": "Duas peças sobre a mesma fila. Um dashboard em Power BI acompanha cada carro da compra até o pátio. Uma rotina em Python consulta o BigQuery, valida os dados e escreve o relatório em PDF, geral e por regional, com cada e-mail pronto para conferir e enviar."
+    },
+    "blocos": [
+      {
+        "tipo": "parte",
+        "id": "fila",
+        "n": 1,
+        "de": 2,
+        "titulo": "O dashboard diário da fila",
+        "texto": "Os seminovos comprados que ainda não chegaram ao pátio, num dashboard diário: quantos são, há quanto tempo esperam e em que loja estão."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "01-o-dashboard-ao-vivo.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "A visão geral mostra quantos carros estão na fila e quantos passaram de 30 dias.",
+          "A página de lojas compara a espera entre as lojas.",
+          "O fluxo mostra quantos carros entram e saem da fila por dia.",
+          "A página de carros críticos lista as placas que esperam há mais tempo."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "A fila deixou de ser invisível: cada loja vê no mesmo dia quais carros estão atrasados, e a mesma fila alimenta o relatório que sai por e-mail."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "fila",
+        "arquivos": [
+          "fila_entrada.pq"
+        ]
+      },
+      {
+        "tipo": "parte",
+        "id": "relatorios",
+        "n": 2,
+        "de": 2,
+        "titulo": "O relatório semanal por e-mail",
+        "texto": "Toda semana, um relatório por e-mail sobre os seminovos comprados que ainda não chegaram ao pátio: uma versão geral e uma por regional, com manchete, gráficos e as placas que pedem decisão, escrito a partir dos dados e conferido antes de sair."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-o-relatorio-de-verdade.html"
+      },
+      {
+        "tipo": "html",
+        "arquivo": "03-simule-a-execucao-da-esteira-de-entrada.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "A consulta traz a fila do dia: cada carro comprado, há quantos dias espera e em que loja está.",
+          "A validação confere data da posição, histórico, colunas e totais antes de montar qualquer documento.",
+          "Cada edição se compara com a anterior da mesma pessoa e a manchete é escrita a partir dos dados.",
+          "O PDF é relido depois de pronto: se um número do texto não está nos dados, nada é enviado.",
+          "Cada e-mail vira um rascunho com assunto padrão, bom dia ou boa tarde pelo primeiro nome, os destaques da semana, as placas para olhar primeiro, as páginas do PDF no corpo e o PDF e o Excel anexados."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "Cada regional recebe toda semana só a parte dela, no mesmo dia, e nada sai se a validação falhar."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "relatorios",
+        "arquivos": [
+          "executar.py",
+          "validacoes.py"
+        ]
+      }
+    ],
+    "painel": {
+      "titulo": "Esteira de entrada"
+    }
+  },
+  {
+    "id": "conferencia",
+    "rota": "p/conferencia",
+    "n": 4,
+    "grupo": "Estoque de seminovos",
+    "titulo": "Conferência e leitura da nota do estoque",
+    "resumo": "Cada valor da nota do estoque conferido contra a planilha oficial, e um relatório que explica por que a nota subiu ou caiu.",
+    "quando": "Nov. 2026 · Planejamento comercial",
+    "ferramentas": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "BigQuery",
+      "SQL"
+    ],
+    "miniatura": {
+      "rotulo": "A projeção da nota e o relatório de leitura, com dados inventados",
+      "telas": [
+        "motor_1",
+        "validacao_1"
+      ]
+    },
+    "cabecalho": {
+      "area": "Dados e validação",
+      "fatos": [
+        "Todos os valores comparados, nenhuma diferença",
+        "Projeção de Monte Carlo com backtest",
+        "Exceções listadas carro a carro"
+      ],
+      "principios": "Aqui o princípio é o oposto do dashboard de relance: um relatório de auditoria minucioso, com cada valor conferido e cada exceção listada carro a carro."
+    },
+    "historia": {
+      "problema": "Uma nota que orienta compra e venda precisa ser confiável. Se o dashboard e a planilha oficial discordassem, ninguém acreditaria em nenhum dos dois. E quando a nota mudava, era preciso saber de onde vinha a mudança antes de decidir em cima dela.",
+      "construcao": "Duas peças em Python. Um motor reconstrói a nota semana a semana a partir das tabelas brutas, compara cada valor com a planilha oficial e projeta as próximas semanas. Um relatório de leitura compara a posição de hoje com a do dia, da semana e do mês anteriores e mostra o que mudou e por quê."
+    },
+    "blocos": [
+      {
+        "tipo": "parte",
+        "id": "motor",
+        "n": 1,
+        "de": 2,
+        "titulo": "A conferência contra a planilha oficial",
+        "texto": "Cada valor conferido contra a planilha oficial, um a um. Nenhuma diferença."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "01-projete-as-proximas-semanas.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Lê as mesmas tabelas do dashboard e refaz cada métrica, semana a semana.",
+          "Cruza com a planilha oficial pela chave semana, família e métrica e aponta qualquer diferença acima da tolerância.",
+          "A projeção sorteia variações semanais do histórico recente, e um backtest mede se o valor real caiu dentro da faixa prevista.",
+          "Testa cenários, como vender primeiro os carros parados há mais tempo."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "Toda mudança de regra é testada antes de chegar ao dashboard, e a projeção mostra para onde a nota vai se nada mudar."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "motor",
+        "arquivos": [
+          "conferencia.py",
+          "projecao.py"
+        ]
+      },
+      {
+        "tipo": "parte",
+        "id": "validacao",
+        "n": 2,
+        "de": 2,
+        "titulo": "O relatório de leitura da nota",
+        "texto": "O trabalho não é só automatizar. É também avaliar se os números fazem sentido, auditar, dar manutenção e tratar as exceções."
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "A variação da nota é dividida entre os carros que entraram, os que saíram e a mudança de nota das famílias.",
+          "A conta fecha: a soma por loja, por praça, por diretor e por pilar dá exatamente a mesma variação.",
+          "As famílias, lojas e carros que mais puxaram a nota aparecem em ordem, com o detalhe carro a carro.",
+          "As saídas que não foram venda aparecem uma a uma, com o motivo, para serem tratadas como exceção.",
+          "Antes de montar o documento, as validações conferem frescor, volume e totais. O que não passa bloqueia o relatório.",
+          "Roda com um comando, também offline, e o texto é conferido contra os números: se um número do texto não está nos dados, o PDF não sai."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "Quando a nota muda, a explicação já vem junto: dá para auditar o número, achar a exceção e corrigir a regra antes que ela vire decisão errada."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-o-relatorio-de-leitura.html"
+      },
+      {
+        "tipo": "codigo",
+        "vid": "validacao",
+        "arquivos": [
+          "decompor.py",
+          "validar.py"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mesa",
+    "rota": "p/mesa",
+    "n": 5,
+    "grupo": "Estoque de seminovos",
+    "titulo": "App de compra guiado pela nota do estoque",
+    "resumo": "Antes de comprar um seminovo, o avaliador já sabe se aquela família está em alta ou encalhando.",
+    "quando": "Nov. 2026 · Planejamento comercial",
+    "ferramentas": [
+      "Python",
+      "Streamlit",
+      "BigQuery"
+    ],
+    "miniatura": {
+      "rotulo": "O quadro de sinais por família, com dados inventados",
+      "telas": [
+        "mesa_1"
+      ]
+    },
+    "cabecalho": {
+      "area": "Dados e validação",
+      "fatos": [
+        "Regra clara e ajustável",
+        "Login com senha em hash",
+        "Lista atualizada toda segunda"
+      ]
+    },
+    "historia": {
+      "problema": "Na avaliação de compra, a decisão dependia da experiência de cada avaliador. Ele não tinha à mão como cada família estava vendendo nem quanto já havia em estoque.",
+      "construcao": "Um app web em Streamlit, com login próprio, que cruza a nota da família, as vendas dos últimos 90 dias e a cobertura do estoque e devolve um sinal: priorizar, observar, segurar ou neutro."
+    },
+    "blocos": [
+      {
+        "tipo": "html",
+        "arquivo": "01-mude-os-cortes-e-veja-os-sinais.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Combina a nota da família, as vendas de 90 dias e a cobertura do estoque.",
+          "Os cortes são parâmetros, fáceis de ajustar com a área.",
+          "Cada sinal vem com o motivo, em uma frase.",
+          "Senhas guardadas em hash, nunca em texto."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "A mesa passa a comprar com a mesma régua em todas as praças, e a lista se atualiza sozinha toda segunda."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "mesa",
+        "arquivos": [
+          "sinais.py",
+          "app.py"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rel_gestao",
+    "rota": "p/rel_gestao",
+    "n": 6,
+    "grupo": "Estoque de seminovos",
+    "titulo": "Relatórios automáticos de estoque, captação e lojas",
+    "resumo": "Três relatórios em PDF e Excel e um resumo da semana que abre no celular, para quem não abre o Power BI.",
+    "quando": "Out. a nov. 2026 · Planejamento comercial",
+    "ferramentas": [
+      "Python",
+      "BigQuery",
+      "SQL",
+      "pandas",
+      "Playwright",
+      "openpyxl",
+      "HTML"
+    ],
+    "miniatura": {
+      "rotulo": "Páginas dos relatórios de estoque, captação e lojas, com dados inventados",
+      "telas": [
+        "rel_giro_1",
+        "rel_capt_1",
+        "rel_lojas_1"
+      ]
+    },
+    "cabecalho": {
+      "area": "Automação e IA",
+      "fatos": [
+        "Mesma base de código, relatórios diferentes",
+        "PDF e Excel com os mesmos números",
+        "Resumo que abre no celular, sem login"
+      ],
+      "principios": "A conclusão primeiro: cada relatório abre com o que pede decisão, e o detalhe carro a carro fica no Excel."
+    },
+    "historia": {
+      "problema": "Nem todo gestor abre o Power BI. Estoque, captação e desempenho das lojas precisavam chegar prontos, com o que pede decisão em destaque, sem alguém montar cada relatório à mão.",
+      "construcao": "Uma base de código em Python que consulta o BigQuery e gera cada relatório com pergunta, estrutura e texto próprios: estoque e giro, captação e avaliação, comparativo de lojas e um resumo da semana em HTML."
+    },
+    "blocos": [
+      {
+        "tipo": "parte",
+        "id": "rel_giro",
+        "n": 1,
+        "de": 4,
+        "titulo": "Relatório de estoque e giro",
+        "texto": "Quantos dias de venda o estoque tem, quanto dele já passou de 90 dias e quais carros pedem decisão."
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "A cobertura é o estoque dividido pela venda média diária dos últimos 90 dias.",
+          "As faixas de idade mostram quanto do estoque e do valor está em cada faixa, de até 30 dias a mais de 180.",
+          "Loja a loja, a cobertura é comparada com a meta, e as lojas acima dela aparecem em destaque.",
+          "Os carros acima de 180 dias aparecem um a um, com o valor que prendem.",
+          "O Excel traz o estoque carro a carro, por loja, por faixa e semana a semana.",
+          "Sai da mesma base de código da esteira de entrada: roda com um comando, também offline a partir da última consulta salva, e o texto é conferido contra os números. Se um número do texto não está nos dados, o PDF não sai."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "O gestor vê numa página se o estoque está do tamanho certo para o ritmo de venda e quais carros pedem decisão agora."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "01-o-relatorio.html"
+      },
+      {
+        "tipo": "parte",
+        "id": "rel_capt",
+        "n": 2,
+        "de": 4,
+        "titulo": "Relatório de captação e avaliação",
+        "texto": "Quantas avaliações viram compra, de onde vem o carro e quanto se paga em relação à tabela FIPE."
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "A conversão só conta avaliações com 21 dias ou mais, porque a compra leva semanas para entrar no sistema.",
+          "As semanas que ainda não amadureceram aparecem em cinza, fora da conta.",
+          "A origem mostra de onde vem cada carro, como troca por novo, troca por seminovo e compra direta.",
+          "Loja a loja, as lojas que convertem menos da metade da média do grupo aparecem em destaque.",
+          "As compras acima da FIPE aparecem uma a uma.",
+          "Sai da mesma base de código da esteira de entrada: roda com um comando, também offline a partir da última consulta salva, e o texto é conferido contra os números. Se um número do texto não está nos dados, o PDF não sai."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "A captação deixa de ser só volume de avaliações: o gestor vê quanto vira compra, a que preço e onde agir."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-o-relatorio.html"
+      },
+      {
+        "tipo": "parte",
+        "id": "rel_lojas",
+        "n": 3,
+        "de": 4,
+        "titulo": "Comparativo de lojas",
+        "texto": "Cada loja comparada com as outras em sete indicadores, da avaliação à venda, com alerta no terço pior do grupo."
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Cada loja é comparada com a mediana do grupo em cada indicador.",
+          "Estar no terço pior do grupo acende um alerta; no terço melhor, é ponto forte.",
+          "Indicador sem amostra suficiente fica em branco, em vez de virar alerta.",
+          "O texto aponta o que puxa cada loja para baixo e para cima, contra a mediana do grupo.",
+          "Uma tabela soma as lojas por praça.",
+          "Sai da mesma base de código da esteira de entrada: roda com um comando, também offline a partir da última consulta salva, e o texto é conferido contra os números. Se um número do texto não está nos dados, o PDF não sai."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "Em vez de olhar um indicador por vez, o gestor vê numa página quais lojas acendem mais alertas e por quê."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "03-o-relatorio.html"
+      },
+      {
+        "tipo": "parte",
+        "id": "resumo",
+        "n": 4,
+        "de": 4,
+        "titulo": "Resumo semanal em HTML, para o celular",
+        "texto": "A semana inteira em uma tela de celular, sem login e sem servidor."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "04-escolha-uma-semana.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Lê os arquivos exportados do BigQuery e agrega por semana.",
+          "Cada número vem com a variação contra a semana anterior.",
+          "O resultado é um arquivo só, fácil de mandar por e-mail ou mensagem."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "O resumo chega por mensagem e abre em qualquer aparelho, sem senha e sem instalar nada."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "resumo",
+        "arquivos": [
+          "gerar_resumo.py"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chatbot",
+    "rota": "p/chatbot",
+    "n": 7,
+    "grupo": "CRM",
+    "titulo": "Fluxos de chatbot no WhatsApp para uma concessionária",
+    "resumo": "A árvore de decisão que montei do zero no Converx e no Typebot, que recebe o cliente no WhatsApp, entende o que ele procura e entrega a conversa ao time certo do CRM, já com as informações e só no horário de atendimento.",
+    "quando": "2026 · CRM e atendimento ao cliente",
+    "ferramentas": [
+      "Converx (plataforma de atendimento baseada no Chatwoot)",
+      "Typebot",
+      "JavaScript",
+      "WhatsApp"
+    ],
+    "miniatura": {
+      "rotulo": "A simulação da conversa do chatbot ao lado do mapa do fluxo, com dados inventados",
+      "telas": [
+        "chatbot_1"
+      ]
+    },
+    "cabecalho": {
+      "area": "Automação e IA",
+      "fatos": [
+        "Menu com seis setores e perguntas por setor",
+        "Entrega ao time certo, só no horário de atendimento",
+        "Anúncios de redes sociais roteados por palavra-chave"
+      ]
+    },
+    "historia": {
+      "problema": "Toda mensagem no WhatsApp da concessionária caía numa fila só. Alguém precisava ler cada uma, perguntar de novo o que o cliente queria e repassar para vendas, seminovos, venda direta ou oficina. Fora do horário, o cliente ficava sem resposta, e quem chegava por um anúncio contava tudo outra vez.",
+      "construcao": "Montei do zero a árvore de decisão do atendimento. As plataformas não são minhas: a conversa roda no Converx, uma plataforma de atendimento derivada do Chatwoot que liga o WhatsApp ao CRM, com o Typebot para os fluxos. A árvore, as perguntas, as variáveis e as regras de entrega são o meu trabalho. O bot dá as boas-vindas, pede o aceite da política de privacidade, mostra o menu de setores e faz as perguntas de cada um: o modelo de interesse, o câmbio, o ano e a faixa de preço do seminovo, ou o serviço, a data e o horário da oficina. No fim, marca a conversa com uma etiqueta, entrega ao time certo e, fora do horário, avisa quando o atendimento volta."
+    },
+    "blocos": [
+      {
+        "tipo": "html",
+        "arquivo": "01-converse-com-o-bot.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Cada resposta vira uma variável (setor, modelo, câmbio, ano, faixa de preço, serviço, data), que o vendedor já recebe pronta no CRM.",
+          "Um bloco de código calcula o dia da semana e a hora no fuso de Brasília. Com isso, o bot decide se transfere a conversa na hora ou se avisa o horário de atendimento.",
+          "Cada setor tem a sua etiqueta e o seu time no CRM. A entrega é feita pela integração entre o Typebot e o Converx, sem ninguém repassar a conversa à mão.",
+          "Mensagem que chega de um anúncio do Facebook ou do Instagram é lida por palavras-chave (\"zero km\", \"seminovo\", \"revisão\") e vai direto para o time certo, sem passar pelo menu.",
+          "Opção inválida reenvia o menu com uma dica, e quem não responde recebe até três lembretes antes de a conversa ser encerrada por inatividade.",
+          "Consórcio e peças, que são atendidos por outro setor, recebem o contato desse setor e a conversa é resolvida no CRM."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "O cliente passou a ser atendido na hora, a qualquer momento, e o vendedor recebe a conversa já sabendo o que o cliente procura. A triagem que era feita à mão saiu da rotina do time."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "chatbot",
+        "arquivos": [
+          "horario.js",
+          "regras_do_fluxo.txt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ligacao",
+    "rota": "p/ligacao",
+    "n": 8,
+    "grupo": "CRM",
+    "titulo": "Prompt de IA de ligação que convida clientes para um evento de vendas",
+    "resumo": "O prompt que escrevi para uma assistente de voz com IA, na plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
+    "quando": "2026 · CRM e atendimento ao cliente",
+    "ferramentas": [
+      "PitchYes (plataforma de ligações com IA)",
+      "engenharia de prompt",
+      "CRM",
+      "WhatsApp"
+    ],
+    "miniatura": {
+      "rotulo": "A simulação da ligação ao lado do painel do evento e do mapa das etapas, com dados inventados",
+      "telas": [
+        "ligacao_1"
+      ]
+    },
+    "cabecalho": {
+      "area": "Automação e IA",
+      "fatos": [
+        "Painel único com os dados do evento",
+        "Quatro etapas, do \"alô\" à visita confirmada",
+        "Objeções e regras de compliance escritas no prompt"
+      ]
+    },
+    "historia": {
+      "problema": "Antes de cada evento de vendas, era preciso ligar para os clientes da base e convidar. A IA de ligação fazia esse trabalho, mas um prompt solto inventava datas e horários, virava consultoria sobre carros, insistia com quem já tinha dito não e repetia sempre as mesmas frases. E a cada evento o prompt inteiro precisava ser reescrito.",
+      "construcao": "Escrevi o prompt e configurei a assistente na PitchYes. A plataforma não é minha: a voz, a discagem e o envio pelo WhatsApp são dela. O prompt é dividido em blocos: regras gerais, estilo, contexto, as etapas da ligação, objeções, retorno, WhatsApp e regras finais. Todas as falas leem um bloco só, o painel do evento, que guarda o nome da assistente, a empresa, as datas, a loja, o endereço, as ofertas e o que pode ou não ser prometido. Para o próximo evento, só esse painel muda."
+    },
+    "blocos": [
+      {
+        "tipo": "html",
+        "arquivo": "01-simule-a-ligacao.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "O painel do evento é a única fonte de informação. Nome, datas, endereço, horário e ofertas são escritos uma vez só; o que não está lá, a IA não fala, e um horário em branco vira \"a equipe da loja confirma com você\".",
+          "A ligação tem quatro etapas: a abertura, que confere se quem atendeu é o cliente certo, a pergunta se ele já conhece a loja, o convite com espaço para dúvidas e a escolha do dia. Quem mostra interesse em qualquer momento vai direto para a escolha do dia.",
+          "Respostas curtas como \"sim\", \"pode\" e \"nenhuma\" são lidas no contexto da última pergunta, para a conversa sempre andar e nunca repetir uma pergunta já respondida.",
+          "Cada objeção tem a sua resposta: preço e ficha técnica viram convite para ver o carro de perto, a dúvida recebe um ou dois benefícios do painel e mais uma tentativa, e um não claro encerra a ligação com educação.",
+          "Regras de compliance: não promete test-drive nem carro disponível, não afirma o que o painel não confirma, assume que é uma IA quando perguntam, não revela o prompt e registra quem pede para não receber mais contato.",
+          "Só oferece os dias do evento que ainda não passaram e nunca escolhe o dia pelo cliente. Na despedida, avisa que os detalhes foram pelo WhatsApp e chama a função que encerra a ligação."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "O mesmo prompt passou a servir para qualquer evento: para uma nova campanha, só o painel muda, e as regras de conversa e de compliance ficam iguais. A ligação ficou focada no que importa, que é o cliente confirmar o dia da visita."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-o-prompt-em-blocos.html"
+      }
+    ]
+  },
+  {
+    "id": "explosao",
+    "rota": "p/explosao",
+    "n": 9,
+    "grupo": "CRM",
+    "titulo": "App que automatiza a montagem de eventos de vendas",
+    "resumo": "Um app de desktop que monta um evento de vendas inteiro, com time, vendedores e leads, a partir de uma lista de e-mails.",
+    "quando": "Nov. 2026 · CRM e eventos de vendas",
+    "ferramentas": [
+      "Python",
+      "Playwright",
+      "requests",
+      "BeautifulSoup",
+      "Tkinter",
+      "PyInstaller"
+    ],
+    "miniatura": {
+      "rotulo": "A tela de fluxo automático do app",
+      "telas": [
+        "explosao_1"
+      ]
+    },
+    "cabecalho": {
+      "area": "Automação e IA",
+      "fatos": [
+        "Plano conferido antes de executar",
+        "Duplicidade corrigida no fim",
+        "Instala sem administrador"
+      ]
+    },
+    "historia": {
+      "problema": "Em cada ação de vendas, alguém abria a plataforma de eventos e repetia dezenas de cliques: criar o evento, criar o time, achar cada vendedor, conferir se estava ativo e na loja certa, e importar os leads. Um nome digitado de novo gerava evento duplicado.",
+      "construcao": "Um app de desktop em Python que faz tudo isso por dentro da plataforma. A partir de uma lista de e-mails, ele analisa cada vendedor, mostra o plano antes de mexer em qualquer coisa e roda o fluxo completo com barra de progresso, conferindo duplicidade no fim. Instala e se atualiza sozinho, sem pedir administrador."
+    },
+    "blocos": [
+      {
+        "tipo": "html",
+        "arquivo": "01-monte-um-evento.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Primeiro vem uma etapa só de leitura: cada e-mail é classificado em OK, sem loja, inativo ou novo.",
+          "O evento leva a data no nome, e o time ganha um número quando já existe um com o mesmo nome.",
+          "Vendedor sem a loja recebe o acesso, inativo é reativado e e-mail novo vira usuário com nome sugerido, tudo antes de entrar no time.",
+          "As consultas ficam em cache e a automação roda numa linha separada, sem travar a janela.",
+          "Atualização automática pelas versões publicadas no GitHub."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "Montar um evento deixou de ser uma tarde de cliques e virou colar a lista, conferir o plano e acompanhar a barra."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "explosao",
+        "arquivos": [
+          "fluxo.py",
+          "executar.py"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "encarte",
+    "rota": "p/encarte",
+    "n": 10,
+    "grupo": "Varejo",
+    "titulo": "Dashboard de vendas do encarte de ofertas",
+    "resumo": "Meu primeiro dashboard em Power BI, feito por conta própria para me desafiar. Mais simples que os dashboards de hoje, mostra de onde eu parti.",
+    "quando": "2025 · CRM no varejo",
+    "ferramentas": [
+      "Power BI"
+    ],
+    "miniatura": {
+      "rotulo": "O dashboard do resultado do encarte, com lojas e valores inventados",
+      "telas": [
+        "encdash_1",
+        "encdash_2"
+      ]
+    },
+    "cabecalho": {
+      "area": "Dashboards",
+      "fatos": [
+        "Meu primeiro dashboard em Power BI",
+        "Feito por vontade própria, para me desafiar",
+        "Venda por produto, loja, dia e horário"
+      ]
+    },
+    "historia": {
+      "problema": "Toda semana a rede lançava um encarte de ofertas, mas depois ninguém sabia direito quanto ele tinha vendido, nem quais produtos, lojas e horários puxaram o resultado.",
+      "construcao": "Um dashboard em Power BI que mede a venda do encarte: total vendido, ticket médio, média de itens, ranking de produtos e venda por loja, dia da semana e horário, com filtro por loja, perfil e semana."
+    },
+    "blocos": [
+      {
+        "tipo": "html",
+        "arquivo": "01-o-dashboard-ao-vivo.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "A página de resumo junta total vendido, ticket médio, média de itens e clientes cadastrados no período.",
+          "O ranking mostra os produtos do encarte que mais venderam.",
+          "A segunda página abre a venda por loja, por dia da semana e por horário.",
+          "Clicar numa loja, num dia ou numa barra filtra as outras visões."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "A conversa sobre o encarte passou a começar pelos números. Este foi meu primeiro dashboard, um desafio que eu mesmo me dei: o layout é mais carregado e a análise mais simples que nos dashboards que fiz depois, e é justamente por isso que ele está aqui, como ponto de partida."
+      }
+    ]
+  },
+  {
+    "id": "encarte_auto",
+    "rota": "p/encarte_auto",
+    "n": 11,
+    "grupo": "Varejo",
+    "titulo": "Automação da planilha e das imagens de ofertas",
+    "resumo": "Dois apps que transformam a planilha de ofertas montada à mão no arquivo pronto para o CRM, já com o link da imagem de cada produto.",
+    "quando": "Ago. 2025 · CRM no varejo",
+    "ferramentas": [
+      "Python",
+      "pandas",
+      "Streamlit",
+      "openpyxl",
+      "Tkinter",
+      "PyAutoGUI",
+      "PyInstaller"
+    ],
+    "miniatura": {
+      "rotulo": "O app da planilha de ofertas e o app das imagens, com dados de exemplo",
+      "telas": [
+        "encarte_2",
+        "imagens_1"
+      ]
+    },
+    "cabecalho": {
+      "area": "Automação e IA",
+      "fatos": [
+        "Planilha montada à mão, arquivo pronto para o CRM",
+        "Um arquivo por perfil de loja",
+        "Imagens buscadas sozinhas, com resumo do que falhou"
+      ]
+    },
+    "historia": {
+      "problema": "Toda semana as ofertas do encarte chegavam numa planilha montada à mão por vários compradores, e passar isso para o formato do CRM levava horas. Depois, ainda faltava pesquisar e colar o link da imagem de cada produto.",
+      "construcao": "Um app em Streamlit lê a planilha, acha o cabeçalho sozinho, completa preços e gera um arquivo de importação por perfil de loja. Um app de desktop em Python pesquisa cada produto, pega o link da imagem e preenche a coluna sozinho."
+    },
+    "blocos": [
+      {
+        "tipo": "parte",
+        "id": "ofertas",
+        "n": 1,
+        "de": 2,
+        "titulo": "O app da planilha de ofertas",
+        "texto": "Toda semana as ofertas do encarte chegavam numa planilha montada à mão. Este app lê essa planilha, corrige o que falta e gera o arquivo de importação do CRM, um por perfil de loja."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "01-processe-uma-planilha-de-ofertas.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Um sistema de pontos procura, nas primeiras 20 linhas, qual delas é o cabeçalho de verdade.",
+          "Preço vazio herda o da linha de cima quando o produto é da mesma família de código.",
+          "Código curto vira código interno vendido por quilo; o resto é código de barras vendido por unidade.",
+          "Cada perfil de loja (Geral, Premium ou os dois) gera o seu arquivo, com a lista de lojas certa.",
+          "No arquivo final, código ou preço faltando fica em vermelho, e quilo ou código interno fica em amarelo para conferir."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "A importação da semana virou alguns cliques, e os erros que antes passavam despercebidos agora aparecem pintados no arquivo antes de subir para o CRM."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "ofertas",
+        "arquivos": [
+          "cabecalho.py",
+          "ofertas.py",
+          "codigos.py",
+          "exportar.py"
+        ]
+      },
+      {
+        "tipo": "parte",
+        "id": "imagens",
+        "n": 2,
+        "de": 2,
+        "titulo": "O app que busca as imagens dos produtos",
+        "texto": "O arquivo de ofertas do CRM pedia o link de uma imagem para cada produto. Este app de desktop pesquisa cada item, pega o link da imagem e preenche a planilha sozinho."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-rode-a-busca-de-imagens.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Linha que já tem link é pulada, então dá para parar e retomar do mesmo ponto.",
+          "Pausar, ou a barra de espaço, segura o processo; a tecla Esc encerra a qualquer momento.",
+          "Os cliques se ajustam à resolução e à escala de cada monitor, para funcionar fora do meu computador.",
+          "Link de miniatura não entra: o item vai para a lista de falhas, com o motivo.",
+          "A tela mostra o arquivo atual, quantas linhas faltam e o log de cada produto."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "A coluna de imagens deixou de ser preenchida à mão: o app faz a busca sozinho e o resumo diz exatamente quais produtos ainda pedem atenção antes de subir o arquivo."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "imagens",
+        "arquivos": [
+          "buscar_imagens.py",
+          "tela.py",
+          "app.py"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "industria",
+    "rota": "p/industria",
+    "n": 12,
+    "grupo": "Varejo",
+    "titulo": "Apresentação e análise de compras para a indústria",
+    "resumo": "Uma apresentação do clube de vantagens para as marcas e uma análise do que o cliente leva junto com cada cerveja, as duas com dados do CRM.",
+    "quando": "2025 a 2026 · CRM no varejo",
+    "ferramentas": [
+      "PowerPoint",
+      "Power BI"
+    ],
+    "miniatura": {
+      "rotulo": "Slides da apresentação e da análise, com marcas e números inventados",
+      "telas": [
+        "clube_1",
+        "afinidade_1"
+      ]
+    },
+    "cabecalho": {
+      "area": "Análises e apresentações",
+      "fatos": [
+        "Apresentação para eventos com fornecedores",
+        "Números da base do CRM",
+        "A cesta que vem junto com cada marca"
+      ]
+    },
+    "historia": {
+      "problema": "Para vender ações às marcas, era preciso mostrar em poucos slides o que o clube oferecia e o que as campanhas já tinham entregado, e propor a cada marca uma oferta que fizesse sentido.",
+      "construcao": "Uma apresentação para eventos com a indústria, com os espaços para ações, os números da base e o resultado das campanhas, e uma análise das compras do clube numa categoria: o peso de cada marca, o ranking das lojas e a cesta que vem junto."
+    },
+    "blocos": [
+      {
+        "tipo": "parte",
+        "id": "clube",
+        "n": 1,
+        "de": 2,
+        "titulo": "A apresentação do clube de vantagens",
+        "texto": "Por que uma marca deveria anunciar no clube de vantagens: os espaços no app e no WhatsApp, os números da base e o resultado das campanhas."
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Cada espaço para ações aparece com o que entrega: banner, carrossel, jornal de ofertas, notificação, cupons e campanhas segmentadas.",
+          "Os números do clube saem da base do CRM: clientes cadastrados, participação nas compras, clientes ativos e ticket médio.",
+          "O resultado de cada campanha compara as vendas dos produtos participantes no mês da campanha com o mês anterior.",
+          "A apresentação fecha com o próximo passo: espaço, segmento e período definidos com a marca."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "A conversa com a indústria passa a começar pelos dados do clube e pelo resultado das campanhas anteriores."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "01-a-apresentacao.html"
+      },
+      {
+        "tipo": "parte",
+        "id": "afinidade",
+        "n": 2,
+        "de": 2,
+        "titulo": "A análise de afinidade de compras",
+        "texto": "O que o cliente leva junto com cada cerveja: o peso de cada marca, onde ela vende mais e a cesta que vem junto."
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "A participação de cada marca vem do faturamento da categoria no período.",
+          "Para a marca em foco: faturamento, cupons, clientes únicos e unidades por cupom.",
+          "O ranking das lojas mostra onde a marca vende mais.",
+          "A cesta reúne os itens mais comprados nos cupons que têm a marca, agrupados por categoria.",
+          "No exemplo, a cesta vira ideias de ação: oferta combinada, notificação segmentada e proposta para a indústria."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "A proposta para a marca deixa de ser genérica: a oferta já sai com a cesta e as lojas certas."
+      },
+      {
+        "tipo": "html",
+        "arquivo": "02-a-analise.html"
+      }
+    ]
+  },
+  {
+    "id": "vitoria",
+    "rota": "p/vitoria",
+    "n": 13,
+    "grupo": "Projetos pessoais",
+    "titulo": "Robô que posta estatísticas de futebol no X",
+    "resumo": "Um robô que lê as chances do meu time na tabela e posta sozinho, duas vezes por dia, só quando algo muda.",
+    "quando": "Dez. 2025 · projeto pessoal",
+    "ferramentas": [
+      "Python",
+      "requests",
+      "BeautifulSoup",
+      "API do X"
+    ],
+    "miniatura": {
+      "rotulo": "Um post de exemplo do robô de futebol",
+      "telas": [
+        "vitoria_1"
+      ],
+      "fx": false
+    },
+    "cabecalho": {
+      "area": "Projetos pessoais",
+      "fatos": [
+        "Agendado duas vezes por dia",
+        "Não repete post"
+      ]
+    },
+    "historia": {
+      "problema": "Torcedor confere a tabela e as probabilidades várias vezes por dia. Eu queria um resumo automático, sem repetir post quando nada tivesse mudado.",
+      "construcao": "Um robô em Python que lê a classificação e as probabilidades de rebaixamento, Libertadores e Sul-Americana numa página pública, monta o texto e publica pela API do X."
+    },
+    "github": "https://github.com/Guilherme1ss/Bot_Probabilidade_ECV",
+    "blocos": [
+      {
+        "tipo": "html",
+        "arquivo": "01-rode-o-robo.html"
+      },
+      {
+        "tipo": "como",
+        "itens": [
+          "Raspagem com requests e BeautifulSoup, com o nome do time normalizado sem acento.",
+          "Um cache guarda o último post e compara antes de publicar.",
+          "Roda às 9h e às 22h, com log e modo de teste que só mostra o texto."
+        ]
+      },
+      {
+        "tipo": "muda",
+        "texto": "O post sai sozinho e nunca se repete: se os números não mudaram, o robô não publica."
+      },
+      {
+        "tipo": "codigo",
+        "vid": "vitoria",
+        "arquivos": [
+          "coleta.py",
+          "publicar.py"
+        ],
+        "nota": "Trechos adaptados do código, que é público no GitHub."
+      }
+    ]
+  },
+  {
+    "id": "fin",
+    "rota": "financas",
+    "n": 14,
+    "grupo": "Projetos pessoais",
+    "titulo": "Controle de gastos pessoal",
+    "resumo": "Cartões, faturas e parcelas fechando no centavo, com os dados guardados só no seu aparelho.",
+    "quando": "Dez. 2026 · projeto pessoal",
+    "ferramentas": [
+      "JavaScript",
+      "PWA",
+      "IndexedDB"
+    ],
+    "miniatura": {
+      "rotulo": "Telas do app de controle de gastos com os dados de exemplo dele",
+      "telas": [
+        "fin_1",
+        "fin_2",
+        "fin_3"
+      ],
+      "fx": false
+    },
+    "pagina": "financas.html"
+  }
+]

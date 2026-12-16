@@ -1,0 +1,1804 @@
+[
+  {
+    "k": "geral",
+    "who": "Diretoria e gerência",
+    "rot": "Versão geral",
+    "greet": "prezados",
+    "to": [
+      "diretoria.comercial@exemplo.com.br",
+      "gerencia.seminovos@exemplo.com.br"
+    ],
+    "cc": [
+      "planejamento@exemplo.com.br",
+      "coordenacao.seminovos@exemplo.com.br"
+    ],
+    "subj": "Esteira de Entrada - 11/12/2026",
+    "lab": "Versão geral",
+    "pdf": {
+      "n": "Esteira de Entrada - 11-12-2026.pdf",
+      "p": 6
+    },
+    "xls": {
+      "n": "Esteira de Entrada - 11-12-2026.xlsx",
+      "t": 8,
+      "s": [
+        {
+          "n": "Fila a receber",
+          "h": [
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Destino",
+            "Dias de espera",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "WGY0R32",
+              "ONIX LT 1.0 TURBO",
+              "Vale Verde",
+              "Outlet",
+              "157",
+              "Sim",
+              "150.800"
+            ],
+            [
+              "IKM6L95",
+              "HILUX SRV",
+              "Boa Hora",
+              "Outlet",
+              "150",
+              "Sim",
+              "165.800"
+            ],
+            [
+              "MXG8P25",
+              "STRADA FREEDOM",
+              "Boa Hora",
+              "Showroom",
+              "149",
+              "Sim",
+              "203.400"
+            ],
+            [
+              "GUI5M71",
+              "RANGER XLS",
+              "Campo Belo",
+              "Showroom",
+              "148",
+              "Sim",
+              "170.200"
+            ],
+            [
+              "CPJ4J71",
+              "COROLLA XEI 2.0",
+              "Porto Novo",
+              "Repasse",
+              "136",
+              "Sim",
+              "167.200"
+            ],
+            [
+              "KGP5G47",
+              "YARIS XL",
+              "Porto Novo",
+              "Sem avaliação",
+              "116",
+              "Sim",
+              "142.600"
+            ],
+            [
+              "MNE5J44",
+              "COROLLA CROSS XRE",
+              "Porto Novo",
+              "Showroom",
+              "109",
+              "Sim",
+              "141.500"
+            ],
+            [
+              "JJD4S23",
+              "HR-V EXL",
+              "Boa Hora",
+              "Showroom",
+              "109",
+              "Sim",
+              "109.500"
+            ],
+            [
+              "VJU4J39",
+              "CITY EXL",
+              "Boa Hora",
+              "Outlet",
+              "103",
+              "Sim",
+              "62.300"
+            ],
+            [
+              "GXU6S17",
+              "KICKS SV",
+              "Boa Hora",
+              "Repasse",
+              "101",
+              "Sim",
+              "148.500"
+            ],
+            [
+              "ORL3U91",
+              "TORO VOLCANO",
+              "Vale Verde",
+              "Outlet",
+              "99",
+              "Sim",
+              "73.100"
+            ],
+            [
+              "NDV2G70",
+              "ONIX LT 1.0 TURBO",
+              "Boa Hora",
+              "Showroom",
+              "95",
+              "Sim",
+              "133.800"
+            ],
+            [
+              "XVT6U99",
+              "FASTBACK IMPULSE",
+              "Campo Belo",
+              "Showroom",
+              "88",
+              "Sim",
+              "73.200"
+            ],
+            [
+              "AWK8X08",
+              "ARGO DRIVE",
+              "Porto Novo",
+              "Showroom",
+              "88",
+              "Sim",
+              "167.200"
+            ]
+          ],
+          "more": 86,
+          "num": [
+            4,
+            6
+          ]
+        },
+        {
+          "n": "Por loja",
+          "h": [
+            "Loja",
+            "Seminovos",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "Boa Hora",
+              "20",
+              "59,0",
+              "12",
+              "2.698.200"
+            ],
+            [
+              "Campo Belo",
+              "7",
+              "59,0",
+              "4",
+              "966.000"
+            ],
+            [
+              "Porto Novo",
+              "20",
+              "47,5",
+              "11",
+              "3.345.600"
+            ],
+            [
+              "Vale Verde",
+              "19",
+              "44,8",
+              "11",
+              "2.721.200"
+            ],
+            [
+              "Nova Vista",
+              "11",
+              "33,1",
+              "5",
+              "1.586.000"
+            ],
+            [
+              "Alto do Sol",
+              "5",
+              "30,6",
+              "2",
+              "801.700"
+            ],
+            [
+              "Praia Mar - Matriz",
+              "14",
+              "24,4",
+              "4",
+              "1.875.900"
+            ],
+            [
+              "Serra Azul",
+              "4",
+              "18,0",
+              "1",
+              "529.900"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "n": "Por destino",
+          "h": [
+            "Destino",
+            "Seminovos",
+            "% da fila",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "Showroom",
+              "53",
+              "53,0",
+              "39,4",
+              "26",
+              "7.342.100"
+            ],
+            [
+              "Outlet",
+              "16",
+              "16,0",
+              "57,6",
+              "8",
+              "2.107.900"
+            ],
+            [
+              "Repasse",
+              "11",
+              "11,0",
+              "50,1",
+              "7",
+              "1.864.800"
+            ],
+            [
+              "Sem avaliação",
+              "20",
+              "20,0",
+              "38,0",
+              "9",
+              "3.209.700"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Desde a edição de 04/12",
+          "h": [
+            "Situação",
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Dias em 04/12",
+            "Dias agora"
+          ],
+          "r": [
+            [
+              "Segue na fila",
+              "WGY0R32",
+              "ONIX LT 1.0 TURBO",
+              "Vale verde",
+              "150",
+              "157"
+            ],
+            [
+              "Segue na fila",
+              "IKM6L95",
+              "HILUX SRV",
+              "Boa hora",
+              "143",
+              "150"
+            ],
+            [
+              "Segue na fila",
+              "MXG8P25",
+              "STRADA FREEDOM",
+              "Boa hora",
+              "142",
+              "149"
+            ],
+            [
+              "Segue na fila",
+              "GUI5M71",
+              "RANGER XLS",
+              "Campo belo",
+              "141",
+              "148"
+            ],
+            [
+              "Segue na fila",
+              "CPJ4J71",
+              "COROLLA XEI 2.0",
+              "Porto novo",
+              "129",
+              "136"
+            ],
+            [
+              "Segue na fila",
+              "KGP5G47",
+              "YARIS XL",
+              "Porto novo",
+              "109",
+              "116"
+            ],
+            [
+              "Passou de 30 dias",
+              "YUM7W67",
+              "STRADA FREEDOM",
+              "Alto do sol",
+              "",
+              "37"
+            ],
+            [
+              "Passou de 30 dias",
+              "WAS7C47",
+              "ONIX LT 1.0 TURBO",
+              "Porto novo",
+              "",
+              "36"
+            ],
+            [
+              "Passou de 30 dias",
+              "NKW6M50",
+              "TRACKER PREMIER",
+              "Porto novo",
+              "",
+              "33"
+            ],
+            [
+              "Passou de 30 dias",
+              "JER8A88",
+              "STRADA FREEDOM",
+              "Boa hora",
+              "",
+              "32"
+            ],
+            [
+              "Passou de 30 dias",
+              "EEU6S43",
+              "S10 LTZ",
+              "Vale verde",
+              "",
+              "32"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "pars": [
+      "Uma loja subiu <b>7,8 dias</b> de espera. <b>Boa Hora</b> foi de 51,2 para <b>59,0 dias</b> desde a edição de 04/12, com 20 seminovos na fila.",
+      "<b>6 placas cobradas seguem na fila desde 04/12.</b> WGY0R32, em <b>Vale Verde</b>, já soma <b>157 dias</b>; tinha 150 dias em 04/12.",
+      "<b>50</b> seminovos esperam há mais de 30 dias, somando <b>R$ 7,2 mi</b>."
+    ],
+    "acao": [
+      "WGY0R32 · ONIX LT 1.0 TURBO · <b>Vale Verde</b> · <b>157 dias</b> na fila (na edição de 04/12 eram 150)",
+      "IKM6L95 · HILUX SRV · <b>Boa Hora</b> · <b>150 dias</b> na fila (na edição de 04/12 eram 143)",
+      "MXG8P25 · STRADA FREEDOM · <b>Boa Hora</b> · <b>149 dias</b> na fila (na edição de 04/12 eram 142)"
+    ],
+    "fecho": "Qualquer número que não bata com o que você vê na loja, é só me avisar que eu confiro."
+  },
+  {
+    "k": "norte",
+    "who": "Marina Costa",
+    "rot": "Regional Norte",
+    "greet": "Marina",
+    "to": [
+      "marina.costa@exemplo.com.br"
+    ],
+    "cc": [
+      "diretoria.norte@exemplo.com.br",
+      "planejamento@exemplo.com.br"
+    ],
+    "subj": "Esteira de Entrada - Marina - 11/12/2026",
+    "lab": "Versão de uma regional",
+    "pdf": {
+      "n": "Esteira de Entrada - Marina - 11-12-2026.pdf",
+      "p": 5
+    },
+    "xls": {
+      "n": "Esteira de Entrada - Marina - 11-12-2026.xlsx",
+      "t": 7,
+      "s": [
+        {
+          "n": "Fila a receber",
+          "h": [
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Destino",
+            "Dias de espera",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "CPJ4J71",
+              "COROLLA XEI 2.0",
+              "Porto Novo",
+              "Repasse",
+              "136",
+              "Sim",
+              "167.200"
+            ],
+            [
+              "KGP5G47",
+              "YARIS XL",
+              "Porto Novo",
+              "Sem avaliação",
+              "116",
+              "Sim",
+              "142.600"
+            ],
+            [
+              "MNE5J44",
+              "COROLLA CROSS XRE",
+              "Porto Novo",
+              "Showroom",
+              "109",
+              "Sim",
+              "141.500"
+            ],
+            [
+              "AWK8X08",
+              "ARGO DRIVE",
+              "Porto Novo",
+              "Showroom",
+              "88",
+              "Sim",
+              "167.200"
+            ],
+            [
+              "JFC4C88",
+              "ARGO DRIVE",
+              "Porto Novo",
+              "Showroom",
+              "74",
+              "Sim",
+              "205.100"
+            ],
+            [
+              "BMW3Y28",
+              "HR-V EXL",
+              "Porto Novo",
+              "Showroom",
+              "73",
+              "Sim",
+              "105.700"
+            ],
+            [
+              "BHZ6U84",
+              "COROLLA CROSS XRE",
+              "Praia Mar - Matriz",
+              "Showroom",
+              "67",
+              "Sim",
+              "72.300"
+            ],
+            [
+              "NCH1C86",
+              "STRADA FREEDOM",
+              "Porto Novo",
+              "Sem avaliação",
+              "64",
+              "Sim",
+              "94.300"
+            ],
+            [
+              "ZRF0E77",
+              "TRACKER PREMIER",
+              "Praia Mar - Matriz",
+              "Repasse",
+              "64",
+              "Sim",
+              "150.900"
+            ],
+            [
+              "SCG7Z70",
+              "SW4 SRX",
+              "Porto Novo",
+              "Sem avaliação",
+              "54",
+              "Sim",
+              "134.700"
+            ],
+            [
+              "TPB8O03",
+              "SW4 SRX",
+              "Porto Novo",
+              "Showroom",
+              "51",
+              "Sim",
+              "198.300"
+            ],
+            [
+              "ZOJ9U08",
+              "CITY EXL",
+              "Praia Mar - Matriz",
+              "Showroom",
+              "48",
+              "Sim",
+              "127.100"
+            ],
+            [
+              "RXO0Z66",
+              "TORO VOLCANO",
+              "Praia Mar - Matriz",
+              "Outlet",
+              "45",
+              "Sim",
+              "119.200"
+            ],
+            [
+              "WAS7C47",
+              "ONIX LT 1.0 TURBO",
+              "Porto Novo",
+              "Showroom",
+              "36",
+              "Sim",
+              "207.200"
+            ]
+          ],
+          "more": 20,
+          "num": [
+            4,
+            6
+          ]
+        },
+        {
+          "n": "Por loja",
+          "h": [
+            "Loja",
+            "Seminovos",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$",
+            "Diferença para o grupo"
+          ],
+          "r": [
+            [
+              "Porto Novo",
+              "20",
+              "47,5",
+              "11",
+              "3.345.600",
+              "4,3"
+            ],
+            [
+              "Praia Mar - Matriz",
+              "14",
+              "24,4",
+              "4",
+              "1.875.900",
+              "-18,8"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Por destino",
+          "h": [
+            "Destino",
+            "Seminovos",
+            "% da fila",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "Showroom",
+              "19",
+              "55,9",
+              "35,1",
+              "8",
+              "2.957.200"
+            ],
+            [
+              "Outlet",
+              "4",
+              "11,8",
+              "25,2",
+              "1",
+              "645.600"
+            ],
+            [
+              "Repasse",
+              "5",
+              "14,7",
+              "51,6",
+              "3",
+              "738.900"
+            ],
+            [
+              "Sem avaliação",
+              "6",
+              "17,6",
+              "44,2",
+              "3",
+              "879.800"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Desde a edição de 04/12",
+          "h": [
+            "Situação",
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Dias em 04/12",
+            "Dias agora"
+          ],
+          "r": [
+            [
+              "Segue na fila",
+              "CPJ4J71",
+              "COROLLA XEI 2.0",
+              "Porto novo",
+              "129",
+              "136"
+            ],
+            [
+              "Segue na fila",
+              "KGP5G47",
+              "YARIS XL",
+              "Porto novo",
+              "109",
+              "116"
+            ],
+            [
+              "Segue na fila",
+              "MNE5J44",
+              "COROLLA CROSS XRE",
+              "Porto novo",
+              "102",
+              "109"
+            ],
+            [
+              "Segue na fila",
+              "AWK8X08",
+              "ARGO DRIVE",
+              "Porto novo",
+              "81",
+              "88"
+            ],
+            [
+              "Segue na fila",
+              "JFC4C88",
+              "ARGO DRIVE",
+              "Porto novo",
+              "67",
+              "74"
+            ],
+            [
+              "Saiu da fila",
+              "GMB3P00",
+              "YARIS XL",
+              "Porto novo",
+              "99",
+              ""
+            ],
+            [
+              "Passou de 30 dias",
+              "WAS7C47",
+              "ONIX LT 1.0 TURBO",
+              "Porto novo",
+              "",
+              "36"
+            ],
+            [
+              "Passou de 30 dias",
+              "NKW6M50",
+              "TRACKER PREMIER",
+              "Porto novo",
+              "",
+              "33"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "pars": [
+      "Virada: espera <b>12% abaixo</b> do grupo. Na edição de 04/12, a regional estava no ritmo do grupo (6% abaixo da média do grupo).",
+      "<b>5 placas cobradas seguem na fila desde 04/12.</b> CPJ4J71, em <b>Porto Novo</b>, já soma <b>136 dias</b>; tinha 129 dias em 04/12.",
+      "Acima de 30 dias estão <b>15</b> seminovos, 44,1% da fila (grupo: 50,0%)."
+    ],
+    "acao": [
+      "CPJ4J71 · COROLLA XEI 2.0 · <b>Porto Novo</b> · <b>136 dias</b> na fila (na edição de 04/12 eram 129)",
+      "KGP5G47 · YARIS XL · <b>Porto Novo</b> · <b>116 dias</b> na fila (na edição de 04/12 eram 109)",
+      "MNE5J44 · COROLLA CROSS XRE · <b>Porto Novo</b> · <b>109 dias</b> na fila (na edição de 04/12 eram 102)"
+    ],
+    "fecho": "Qualquer número que não bata com o que você vê na loja, é só me avisar que eu confiro."
+  },
+  {
+    "k": "sul",
+    "who": "Rafael Lima",
+    "rot": "Regional Sul",
+    "greet": "Rafael",
+    "to": [
+      "rafael.lima@exemplo.com.br"
+    ],
+    "cc": [
+      "diretoria.sul@exemplo.com.br",
+      "planejamento@exemplo.com.br"
+    ],
+    "subj": "Esteira de Entrada - Rafael - 11/12/2026",
+    "lab": "Regional Sul",
+    "pdf": {
+      "n": "Esteira de Entrada - Rafael - 11-12-2026.pdf",
+      "p": 5
+    },
+    "xls": {
+      "n": "Esteira de Entrada - Rafael - 11-12-2026.xlsx",
+      "t": 8,
+      "s": [
+        {
+          "n": "Fila a receber",
+          "h": [
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Destino",
+            "Dias de espera",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "WGY0R32",
+              "ONIX LT 1.0 TURBO",
+              "Vale Verde",
+              "Outlet",
+              "157",
+              "Sim",
+              "150.800"
+            ],
+            [
+              "ORL3U91",
+              "TORO VOLCANO",
+              "Vale Verde",
+              "Outlet",
+              "99",
+              "Sim",
+              "73.100"
+            ],
+            [
+              "EPH7K17",
+              "COROLLA CROSS XRE",
+              "Vale Verde",
+              "Showroom",
+              "80",
+              "Sim",
+              "177.900"
+            ],
+            [
+              "LEP2D24",
+              "HB20 COMFORT 1.0",
+              "Vale Verde",
+              "Sem avaliação",
+              "78",
+              "Sim",
+              "226.000"
+            ],
+            [
+              "KBY3U59",
+              "RENEGADE SPORT",
+              "Vale Verde",
+              "Repasse",
+              "72",
+              "Sim",
+              "231.700"
+            ],
+            [
+              "AND9Y16",
+              "HR-V EXL",
+              "Alto do Sol",
+              "Outlet",
+              "64",
+              "Sim",
+              "106.200"
+            ],
+            [
+              "APV0R80",
+              "208 ACTIVE",
+              "Vale Verde",
+              "Showroom",
+              "63",
+              "Sim",
+              "98.700"
+            ],
+            [
+              "OPI2T49",
+              "TORO VOLCANO",
+              "Vale Verde",
+              "Showroom",
+              "52",
+              "Sim",
+              "67.600"
+            ],
+            [
+              "PAB6P33",
+              "ONIX LT 1.0 TURBO",
+              "Vale Verde",
+              "Repasse",
+              "45",
+              "Sim",
+              "189.100"
+            ],
+            [
+              "EYH0K29",
+              "CAPTUR ZEN",
+              "Vale Verde",
+              "Showroom",
+              "43",
+              "Sim",
+              "71.000"
+            ],
+            [
+              "IEI1V49",
+              "TORO VOLCANO",
+              "Vale Verde",
+              "Showroom",
+              "41",
+              "Sim",
+              "191.700"
+            ],
+            [
+              "YUM7W67",
+              "STRADA FREEDOM",
+              "Alto do Sol",
+              "Showroom",
+              "37",
+              "Sim",
+              "224.400"
+            ],
+            [
+              "EEU6S43",
+              "S10 LTZ",
+              "Vale Verde",
+              "Repasse",
+              "32",
+              "Sim",
+              "239.400"
+            ],
+            [
+              "WBS6X44",
+              "CAPTUR ZEN",
+              "Alto do Sol",
+              "Outlet",
+              "29",
+              "Não",
+              "146.300"
+            ]
+          ],
+          "more": 10,
+          "num": [
+            4,
+            6
+          ]
+        },
+        {
+          "n": "Por loja",
+          "h": [
+            "Loja",
+            "Seminovos",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$",
+            "Diferença para o grupo"
+          ],
+          "r": [
+            [
+              "Vale Verde",
+              "19",
+              "44,8",
+              "11",
+              "2.721.200",
+              "1,6"
+            ],
+            [
+              "Alto do Sol",
+              "5",
+              "30,6",
+              "2",
+              "801.700",
+              "-12,6"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Por destino",
+          "h": [
+            "Destino",
+            "Seminovos",
+            "% da fila",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "Showroom",
+              "11",
+              "45,8",
+              "31,5",
+              "6",
+              "1.420.500"
+            ],
+            [
+              "Outlet",
+              "6",
+              "25,0",
+              "60,5",
+              "3",
+              "818.400"
+            ],
+            [
+              "Repasse",
+              "3",
+              "12,5",
+              "49,7",
+              "3",
+              "660.200"
+            ],
+            [
+              "Sem avaliação",
+              "4",
+              "16,7",
+              "36,8",
+              "1",
+              "623.800"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Desde a edição de 04/12",
+          "h": [
+            "Situação",
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Dias em 04/12",
+            "Dias agora"
+          ],
+          "r": [
+            [
+              "Segue na fila",
+              "WGY0R32",
+              "ONIX LT 1.0 TURBO",
+              "Vale verde",
+              "150",
+              "157"
+            ],
+            [
+              "Segue na fila",
+              "ORL3U91",
+              "TORO VOLCANO",
+              "Vale verde",
+              "92",
+              "99"
+            ],
+            [
+              "Segue na fila",
+              "EPH7K17",
+              "COROLLA CROSS XRE",
+              "Vale verde",
+              "73",
+              "80"
+            ],
+            [
+              "Segue na fila",
+              "LEP2D24",
+              "HB20 COMFORT 1.0",
+              "Vale verde",
+              "71",
+              "78"
+            ],
+            [
+              "Segue na fila",
+              "KBY3U59",
+              "RENEGADE SPORT",
+              "Vale verde",
+              "65",
+              "72"
+            ],
+            [
+              "Segue na fila",
+              "AND9Y16",
+              "HR-V EXL",
+              "Alto do sol",
+              "57",
+              "64"
+            ],
+            [
+              "Passou de 30 dias",
+              "YUM7W67",
+              "STRADA FREEDOM",
+              "Alto do sol",
+              "",
+              "37"
+            ],
+            [
+              "Passou de 30 dias",
+              "EEU6S43",
+              "S10 LTZ",
+              "Vale verde",
+              "",
+              "32"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "pars": [
+      "6 placas cobradas <b>continuam paradas</b>. WGY0R32, em <b>Vale Verde</b>, já soma <b>157 dias</b>; tinha 150 dias em 04/12.",
+      "<b>Alto do Sol</b> foi a loja que mais piorou: de 25,5 para 30,6 dias desde 04/12."
+    ],
+    "acao": [
+      "WGY0R32 · ONIX LT 1.0 TURBO · <b>Vale Verde</b> · <b>157 dias</b> na fila (na edição de 04/12 eram 150)",
+      "ORL3U91 · TORO VOLCANO · <b>Vale Verde</b> · <b>99 dias</b> na fila (na edição de 04/12 eram 92)",
+      "EPH7K17 · COROLLA CROSS XRE · <b>Vale Verde</b> · <b>80 dias</b> na fila (na edição de 04/12 eram 73)"
+    ],
+    "fecho": "Se algum carro estiver com dias ou destino que não batem com o que você vê na loja, me avise que eu confiro."
+  },
+  {
+    "k": "leste",
+    "who": "Júlia Prado",
+    "rot": "Regional Leste",
+    "greet": "Júlia",
+    "to": [
+      "julia.prado@exemplo.com.br"
+    ],
+    "cc": [
+      "diretoria.leste@exemplo.com.br",
+      "planejamento@exemplo.com.br"
+    ],
+    "subj": "Esteira de Entrada - Júlia - 11/12/2026",
+    "lab": "Regional Leste",
+    "pdf": {
+      "n": "Esteira de Entrada - Júlia - 11-12-2026.pdf",
+      "p": 4
+    },
+    "xls": {
+      "n": "Esteira de Entrada - Júlia - 11-12-2026.xlsx",
+      "t": 8,
+      "s": [
+        {
+          "n": "Fila a receber",
+          "h": [
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Destino",
+            "Dias de espera",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "UVS8O19",
+              "HR-V EXL",
+              "Nova Vista",
+              "Outlet",
+              "83",
+              "Sim",
+              "112.000"
+            ],
+            [
+              "PWZ6C82",
+              "KICKS SV",
+              "Nova Vista",
+              "Showroom",
+              "52",
+              "Sim",
+              "86.000"
+            ],
+            [
+              "LVL3P71",
+              "COMPASS LONGITUDE",
+              "Nova Vista",
+              "Showroom",
+              "47",
+              "Sim",
+              "77.500"
+            ],
+            [
+              "BFW4W03",
+              "ARGO DRIVE",
+              "Nova Vista",
+              "Showroom",
+              "42",
+              "Sim",
+              "86.500"
+            ],
+            [
+              "WBN6N32",
+              "ONIX LT 1.0 TURBO",
+              "Nova Vista",
+              "Sem avaliação",
+              "41",
+              "Sim",
+              "145.500"
+            ],
+            [
+              "GTR5T33",
+              "S10 LTZ",
+              "Serra Azul",
+              "Showroom",
+              "39",
+              "Sim",
+              "60.700"
+            ],
+            [
+              "WEY9H05",
+              "ONIX LT 1.0 TURBO",
+              "Nova Vista",
+              "Showroom",
+              "30",
+              "Não",
+              "109.100"
+            ],
+            [
+              "IUS4W55",
+              "TORO VOLCANO",
+              "Nova Vista",
+              "Sem avaliação",
+              "27",
+              "Não",
+              "182.300"
+            ],
+            [
+              "BPH2Y85",
+              "CITY EXL",
+              "Nova Vista",
+              "Repasse",
+              "22",
+              "Não",
+              "236.500"
+            ],
+            [
+              "ZUW8Z64",
+              "YARIS XL",
+              "Serra Azul",
+              "Showroom",
+              "17",
+              "Não",
+              "80.000"
+            ],
+            [
+              "WFM2L83",
+              "TRACKER PREMIER",
+              "Nova Vista",
+              "Sem avaliação",
+              "14",
+              "Não",
+              "202.600"
+            ],
+            [
+              "NSU0Z28",
+              "TRACKER PREMIER",
+              "Serra Azul",
+              "Showroom",
+              "10",
+              "Não",
+              "168.600"
+            ],
+            [
+              "UNF6Z19",
+              "RENEGADE SPORT",
+              "Nova Vista",
+              "Showroom",
+              "6",
+              "Não",
+              "201.500"
+            ],
+            [
+              "XSF5C40",
+              "COROLLA CROSS XRE",
+              "Serra Azul",
+              "Showroom",
+              "6",
+              "Não",
+              "220.600"
+            ]
+          ],
+          "more": 1,
+          "num": [
+            4,
+            6
+          ]
+        },
+        {
+          "n": "Por loja",
+          "h": [
+            "Loja",
+            "Seminovos",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$",
+            "Diferença para o grupo"
+          ],
+          "r": [
+            [
+              "Nova Vista",
+              "11",
+              "33,1",
+              "5",
+              "1.586.000",
+              "-10,1"
+            ],
+            [
+              "Serra Azul",
+              "4",
+              "18,0",
+              "1",
+              "529.900",
+              "-25,2"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Por destino",
+          "h": [
+            "Destino",
+            "Seminovos",
+            "% da fila",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "Showroom",
+              "10",
+              "66,7",
+              "24,9",
+              "4",
+              "1.237.000"
+            ],
+            [
+              "Outlet",
+              "1",
+              "6,7",
+              "83,0",
+              "1",
+              "112.000"
+            ],
+            [
+              "Repasse",
+              "1",
+              "6,7",
+              "22,0",
+              "0",
+              "236.500"
+            ],
+            [
+              "Sem avaliação",
+              "3",
+              "20,0",
+              "27,3",
+              "1",
+              "530.400"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Desde a edição de 04/12",
+          "h": [
+            "Situação",
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Dias em 04/12",
+            "Dias agora"
+          ],
+          "r": [
+            [
+              "Segue na fila",
+              "UVS8O19",
+              "HR-V EXL",
+              "Nova vista",
+              "76",
+              "83"
+            ],
+            [
+              "Segue na fila",
+              "PWZ6C82",
+              "KICKS SV",
+              "Nova vista",
+              "45",
+              "52"
+            ],
+            [
+              "Segue na fila",
+              "LVL3P71",
+              "COMPASS LONGITUDE",
+              "Nova vista",
+              "40",
+              "47"
+            ],
+            [
+              "Segue na fila",
+              "BFW4W03",
+              "ARGO DRIVE",
+              "Nova vista",
+              "35",
+              "42"
+            ],
+            [
+              "Saiu da fila",
+              "FGJ0X63",
+              "NIVUS COMFORT",
+              "Serra azul",
+              "51",
+              ""
+            ],
+            [
+              "Saiu da fila",
+              "IMZ5B94",
+              "ONIX LT 1.0 TURBO",
+              "Nova vista",
+              "38",
+              ""
+            ]
+          ],
+          "more": 0,
+          "num": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "pars": [
+      "<b>4 das 6</b> placas seguem na fila. UVS8O19, em <b>Nova Vista</b>, já soma <b>83 dias</b>; tinha 76 dias em 04/12.",
+      "Acima de 30 dias estão <b>6</b> seminovos, 40,0% da fila (grupo: 50,0%)."
+    ],
+    "acao": [
+      "UVS8O19 · HR-V EXL · <b>Nova Vista</b> · <b>83 dias</b> na fila (na edição de 04/12 eram 76)",
+      "PWZ6C82 · KICKS SV · <b>Nova Vista</b> · <b>52 dias</b> na fila (na edição de 04/12 eram 45)",
+      "LVL3P71 · COMPASS LONGITUDE · <b>Nova Vista</b> · <b>47 dias</b> na fila (na edição de 04/12 eram 40)"
+    ],
+    "fecho": "Qualquer número que não bata com o que você vê na loja, é só me avisar que eu confiro."
+  },
+  {
+    "k": "oeste",
+    "who": "Caio Andrade",
+    "rot": "Regional Oeste",
+    "greet": "Caio",
+    "to": [
+      "caio.andrade@exemplo.com.br"
+    ],
+    "cc": [
+      "diretoria.oeste@exemplo.com.br",
+      "planejamento@exemplo.com.br"
+    ],
+    "subj": "Esteira de Entrada - Caio - 11/12/2026",
+    "lab": "Regional Oeste",
+    "pdf": {
+      "n": "Esteira de Entrada - Caio - 11-12-2026.pdf",
+      "p": 6
+    },
+    "xls": {
+      "n": "Esteira de Entrada - Caio - 11-12-2026.xlsx",
+      "t": 8,
+      "s": [
+        {
+          "n": "Fila a receber",
+          "h": [
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Destino",
+            "Dias de espera",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "IKM6L95",
+              "HILUX SRV",
+              "Boa Hora",
+              "Outlet",
+              "150",
+              "Sim",
+              "165.800"
+            ],
+            [
+              "MXG8P25",
+              "STRADA FREEDOM",
+              "Boa Hora",
+              "Showroom",
+              "149",
+              "Sim",
+              "203.400"
+            ],
+            [
+              "GUI5M71",
+              "RANGER XLS",
+              "Campo Belo",
+              "Showroom",
+              "148",
+              "Sim",
+              "170.200"
+            ],
+            [
+              "JJD4S23",
+              "HR-V EXL",
+              "Boa Hora",
+              "Showroom",
+              "109",
+              "Sim",
+              "109.500"
+            ],
+            [
+              "VJU4J39",
+              "CITY EXL",
+              "Boa Hora",
+              "Outlet",
+              "103",
+              "Sim",
+              "62.300"
+            ],
+            [
+              "GXU6S17",
+              "KICKS SV",
+              "Boa Hora",
+              "Repasse",
+              "101",
+              "Sim",
+              "148.500"
+            ],
+            [
+              "NDV2G70",
+              "ONIX LT 1.0 TURBO",
+              "Boa Hora",
+              "Showroom",
+              "95",
+              "Sim",
+              "133.800"
+            ],
+            [
+              "XVT6U99",
+              "FASTBACK IMPULSE",
+              "Campo Belo",
+              "Showroom",
+              "88",
+              "Sim",
+              "73.200"
+            ],
+            [
+              "HAZ0D96",
+              "HB20 COMFORT 1.0",
+              "Boa Hora",
+              "Showroom",
+              "84",
+              "Sim",
+              "161.700"
+            ],
+            [
+              "MKW6X17",
+              "STRADA FREEDOM",
+              "Campo Belo",
+              "Outlet",
+              "84",
+              "Sim",
+              "113.300"
+            ],
+            [
+              "CIX4L24",
+              "ARGO DRIVE",
+              "Campo Belo",
+              "Sem avaliação",
+              "56",
+              "Sim",
+              "238.300"
+            ],
+            [
+              "YXY6S58",
+              "COMPASS LONGITUDE",
+              "Boa Hora",
+              "Sem avaliação",
+              "56",
+              "Sim",
+              "192.300"
+            ],
+            [
+              "IOE9N52",
+              "KICKS SV",
+              "Boa Hora",
+              "Showroom",
+              "47",
+              "Sim",
+              "85.600"
+            ],
+            [
+              "IHM5N45",
+              "T-CROSS HIGHLINE",
+              "Boa Hora",
+              "Sem avaliação",
+              "47",
+              "Sim",
+              "214.400"
+            ]
+          ],
+          "more": 13,
+          "num": [
+            4,
+            6
+          ]
+        },
+        {
+          "n": "Por loja",
+          "h": [
+            "Loja",
+            "Seminovos",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$",
+            "Diferença para o grupo"
+          ],
+          "r": [
+            [
+              "Boa Hora",
+              "20",
+              "59,0",
+              "12",
+              "2.698.200",
+              "15,8"
+            ],
+            [
+              "Campo Belo",
+              "7",
+              "59,0",
+              "4",
+              "966.000",
+              "15,8"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Por destino",
+          "h": [
+            "Destino",
+            "Seminovos",
+            "% da fila",
+            "Espera média (dias)",
+            "Acima de 30 dias",
+            "Custo R$"
+          ],
+          "r": [
+            [
+              "Showroom",
+              "13",
+              "48,1",
+              "63,7",
+              "8",
+              "1.727.400"
+            ],
+            [
+              "Outlet",
+              "5",
+              "18,5",
+              "75,0",
+              "3",
+              "531.900"
+            ],
+            [
+              "Repasse",
+              "2",
+              "7,4",
+              "61,0",
+              "1",
+              "229.200"
+            ],
+            [
+              "Sem avaliação",
+              "7",
+              "25,9",
+              "38,1",
+              "4",
+              "1.175.700"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": "Desde a edição de 04/12",
+          "h": [
+            "Situação",
+            "Placa",
+            "Modelo",
+            "Loja",
+            "Dias em 04/12",
+            "Dias agora"
+          ],
+          "r": [
+            [
+              "Segue na fila",
+              "IKM6L95",
+              "HILUX SRV",
+              "Boa hora",
+              "143",
+              "150"
+            ],
+            [
+              "Segue na fila",
+              "MXG8P25",
+              "STRADA FREEDOM",
+              "Boa hora",
+              "142",
+              "149"
+            ],
+            [
+              "Segue na fila",
+              "GUI5M71",
+              "RANGER XLS",
+              "Campo belo",
+              "141",
+              "148"
+            ],
+            [
+              "Segue na fila",
+              "JJD4S23",
+              "HR-V EXL",
+              "Boa hora",
+              "102",
+              "109"
+            ],
+            [
+              "Segue na fila",
+              "VJU4J39",
+              "CITY EXL",
+              "Boa hora",
+              "96",
+              "103"
+            ],
+            [
+              "Segue na fila",
+              "GXU6S17",
+              "KICKS SV",
+              "Boa hora",
+              "94",
+              "101"
+            ],
+            [
+              "Passou de 30 dias",
+              "JER8A88",
+              "STRADA FREEDOM",
+              "Boa hora",
+              "",
+              "32"
+            ]
+          ],
+          "more": 0,
+          "num": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "pars": [
+      "<b>59,0 dias</b> de espera, 7,5 a mais que na última edição. Na edição de 04/12, a espera média era de 51,5 dias.",
+      "<b>Espera média 36% acima do grupo.</b> <b>Campo Belo</b> é a loja mais lenta: <b>59,0 dias</b>, com 7 seminovos na fila.",
+      "Em showroom, a espera média foi de 55,8 para <b>63,7 dias</b> desde 04/12."
+    ],
+    "acao": [
+      "IKM6L95 · HILUX SRV · <b>Boa Hora</b> · <b>150 dias</b> na fila (na edição de 04/12 eram 143)",
+      "MXG8P25 · STRADA FREEDOM · <b>Boa Hora</b> · <b>149 dias</b> na fila (na edição de 04/12 eram 142)",
+      "GUI5M71 · RANGER XLS · <b>Campo Belo</b> · <b>148 dias</b> na fila (na edição de 04/12 eram 141)"
+    ],
+    "fecho": "Se algum carro estiver com dias ou destino que não batem com o que você vê na loja, me avise que eu confiro."
+  }
+]

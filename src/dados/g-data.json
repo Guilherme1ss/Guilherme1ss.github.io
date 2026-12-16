@@ -1,0 +1,372 @@
+{
+  "g": [
+    [
+      "dados",
+      "Dados e BI"
+    ],
+    [
+      "neg",
+      "Negócio"
+    ],
+    [
+      "auto",
+      "Automação e IA"
+    ],
+    [
+      "int",
+      "Interesses"
+    ]
+  ],
+  "sk": [
+    [
+      "pbi",
+      "Power BI",
+      "dados",
+      1,
+      [
+        "saude",
+        "aging",
+        "esteira",
+        "industria"
+      ]
+    ],
+    [
+      "sql",
+      "SQL e BigQuery",
+      "dados",
+      1,
+      [
+        "saude",
+        "conferencia",
+        "esteira",
+        "aging",
+        "mesa",
+        "rel_gestao"
+      ]
+    ],
+    [
+      "py",
+      "Python",
+      "dados",
+      1,
+      [
+        "saude",
+        "conferencia",
+        "esteira",
+        "rel_gestao",
+        "mesa",
+        "explosao",
+        "vitoria",
+        "encarte_auto"
+      ]
+    ],
+    [
+      "dax",
+      "DAX",
+      "dados",
+      0,
+      [
+        "saude"
+      ]
+    ],
+    [
+      "pq",
+      "Power Query",
+      "dados",
+      0,
+      [
+        "aging",
+        "esteira"
+      ]
+    ],
+    [
+      "pd",
+      "pandas e NumPy",
+      "dados",
+      0,
+      [
+        "conferencia",
+        "esteira",
+        "rel_gestao",
+        "encarte_auto"
+      ]
+    ],
+    [
+      "fig",
+      "Figma",
+      "dados",
+      0,
+      [
+        "saude"
+      ]
+    ],
+    [
+      "pesq",
+      "Pesquisa e modelagem",
+      "dados",
+      0,
+      [
+        "conferencia"
+      ]
+    ],
+    [
+      "plan",
+      "Planejamento comercial",
+      "neg",
+      1,
+      [
+        "saude",
+        "mesa"
+      ]
+    ],
+    [
+      "est",
+      "Estoque de seminovos",
+      "neg",
+      1,
+      [
+        "saude",
+        "conferencia",
+        "aging",
+        "esteira",
+        "mesa"
+      ]
+    ],
+    [
+      "rel",
+      "Relatórios para gestão",
+      "neg",
+      0,
+      [
+        "esteira",
+        "rel_gestao",
+        "aging",
+        "conferencia",
+        "industria"
+      ]
+    ],
+    [
+      "crm",
+      "CRM e leads",
+      "neg",
+      0,
+      [
+        "chatbot",
+        "ligacao",
+        "explosao",
+        "encarte_auto",
+        "industria"
+      ]
+    ],
+    [
+      "autr",
+      "Automação de relatórios",
+      "auto",
+      1,
+      [
+        "esteira",
+        "rel_gestao"
+      ]
+    ],
+    [
+      "ia",
+      "Claude e IA aplicada",
+      "auto",
+      0,
+      [
+        "chatbot",
+        "ligacao",
+        "conferencia",
+        "esteira",
+        "financas"
+      ]
+    ],
+    [
+      "pw",
+      "Playwright",
+      "auto",
+      0,
+      [
+        "explosao",
+        "rel_gestao"
+      ]
+    ],
+    [
+      "st",
+      "Streamlit",
+      "auto",
+      0,
+      [
+        "mesa"
+      ]
+    ],
+    [
+      "scrap",
+      "Web scraping",
+      "auto",
+      0,
+      [
+        "vitoria",
+        "explosao"
+      ]
+    ],
+    [
+      "rpa",
+      "Automação de tela (RPA)",
+      "auto",
+      0,
+      [
+        "encarte_auto"
+      ]
+    ],
+    [
+      "git",
+      "Git e GitHub",
+      "auto",
+      0,
+      [
+        "saude",
+        "conferencia",
+        "esteira",
+        "financas",
+        "vitoria"
+      ]
+    ],
+    [
+      "web",
+      "JavaScript e TypeScript",
+      "auto",
+      0,
+      [
+        "financas"
+      ]
+    ],
+    [
+      "carros",
+      "Carros",
+      "int",
+      0,
+      []
+    ],
+    [
+      "fut",
+      "Futebol",
+      "int",
+      0,
+      [
+        "vitoria"
+      ]
+    ],
+    [
+      "fin",
+      "Finanças pessoais e mercado",
+      "int",
+      0,
+      [
+        "financas"
+      ]
+    ]
+  ],
+  "ln": [
+    [
+      "pbi",
+      "dax"
+    ],
+    [
+      "pbi",
+      "pq"
+    ],
+    [
+      "sql",
+      "py"
+    ],
+    [
+      "py",
+      "pd"
+    ],
+    [
+      "pbi",
+      "sql"
+    ],
+    [
+      "plan",
+      "est"
+    ],
+    [
+      "autr",
+      "py"
+    ],
+    [
+      "pw",
+      "py"
+    ],
+    [
+      "st",
+      "py"
+    ],
+    [
+      "ia",
+      "autr"
+    ],
+    [
+      "git",
+      "py"
+    ],
+    [
+      "crm",
+      "rel"
+    ],
+    [
+      "rel",
+      "pbi"
+    ],
+    [
+      "carros",
+      "est"
+    ],
+    [
+      "fin",
+      "pd"
+    ],
+    [
+      "web",
+      "ia"
+    ],
+    [
+      "pesq",
+      "pd"
+    ],
+    [
+      "fig",
+      "pbi"
+    ],
+    [
+      "scrap",
+      "py"
+    ],
+    [
+      "fut",
+      "scrap"
+    ],
+    [
+      "rpa",
+      "py"
+    ]
+  ],
+  "pj": {
+    "saude": "Nota do estoque",
+    "aging": "Envelhecimento do estoque",
+    "esteira": "Esteira de entrada",
+    "conferencia": "Conferência da nota",
+    "rel_gestao": "Relatórios para a gestão",
+    "mesa": "App de compra",
+    "encarte": "Dashboard do encarte",
+    "chatbot": "Chatbot no WhatsApp",
+    "ligacao": "IA de ligação",
+    "explosao": "App de eventos",
+    "encarte_auto": "Automação das ofertas",
+    "industria": "Apresentações para a indústria",
+    "vitoria": "Robô de futebol",
+    "financas": "Controle financeiro"
+  }
+}
