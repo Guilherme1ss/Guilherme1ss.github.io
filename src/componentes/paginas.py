@@ -46,10 +46,10 @@ def linha_do_tempo(capitulos, por_id, nav):
         etapas = ""
         for e in c["etapas"]:
             rotulo = f'<h4 class="tsl">{e["rotulo"]}</h4>' if e.get("rotulo") else ""
-            etapas += f'<div class="tstep">{rotulo}<div class="tgrid">' + "".join(cartao_linha(por_id[i]) for i in e["projetos"]) + "</div></div>"
+            etapas += f'<div class="tstep" data-n="{min(len(e["projetos"]), 3)}">{rotulo}<div class="tgrid">' + "".join(cartao_linha(por_id[i]) for i in e["projetos"]) + "</div></div>"
         itens.append(
             f'<li class="tch rv"><span class="tdot" aria-hidden="true"></span><p class="tyr">{c["periodo"]}<span>{c["onde"]}</span></p>'
-            f'<h2>{c["titulo"]}</h2><p class="tstory">{c["texto"]}</p>{etapas}</li>'
+            f'<h2>{c["titulo"]}</h2><p class="tstory">{c["texto"]}</p><div class="tsteps">{etapas}</div></li>'
         )
     return (
         '<div data-route="projetos" class="page allp" hidden>\n'

@@ -6,7 +6,7 @@
     "texto": "Com o estoque de seminovos, um dashboard só não bastava. Montei uma cadeia, nesta ordem: ver o estoque, conferir os números, decidir o que comprar e fazer a rotina rodar sozinha.",
     "etapas": [
       {
-        "rotulo": "Ver o estoque",
+        "rotulo": "Dashboards",
         "projetos": [
           "saude",
           "aging",
@@ -14,19 +14,19 @@
         ]
       },
       {
-        "rotulo": "Conferir os números",
+        "rotulo": "Auditorias",
         "projetos": [
           "conferencia"
         ]
       },
       {
-        "rotulo": "Decidir o que comprar",
+        "rotulo": "Apps",
         "projetos": [
           "mesa"
         ]
       },
       {
-        "rotulo": "Fazer a rotina rodar sozinha",
+        "rotulo": "Relatórios",
         "projetos": [
           "rel_gestao"
         ]
@@ -40,9 +40,15 @@
     "texto": "No CRM da rede, organizei o atendimento no WhatsApp, as ligações feitas por IA e a montagem dos eventos de vendas.",
     "etapas": [
       {
+        "rotulo": "Chatbots e IA",
         "projetos": [
           "chatbot",
-          "ligacao",
+          "ligacao"
+        ]
+      },
+      {
+        "rotulo": "Apps",
+        "projetos": [
           "explosao"
         ]
       }
@@ -55,9 +61,20 @@
     "texto": "Numa rede de supermercados, fiz o meu primeiro dashboard em Power BI, para ver quanto o encarte de ofertas vendia. Também automatizei a planilha que alimentava esse encarte e a busca das imagens dos produtos, e montava apresentações para a indústria e análises das compras dos clientes do clube.",
     "etapas": [
       {
+        "rotulo": "Dashboards",
         "projetos": [
-          "encarte",
-          "encarte_auto",
+          "encarte"
+        ]
+      },
+      {
+        "rotulo": "Automações",
+        "projetos": [
+          "encarte_auto"
+        ]
+      },
+      {
+        "rotulo": "Relatórios",
+        "projetos": [
           "industria"
         ]
       }
@@ -70,8 +87,14 @@
     "texto": "Projetos feitos fora do trabalho, com código aberto no GitHub.",
     "etapas": [
       {
+        "rotulo": "Automações",
         "projetos": [
-          "vitoria",
+          "vitoria"
+        ]
+      },
+      {
+        "rotulo": "Apps",
+        "projetos": [
           "fin"
         ]
       }
