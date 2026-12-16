@@ -117,9 +117,14 @@
       g.globalCompositeOperation = 'source-over';
     }
     const pc = pl.querySelector('.ptp'),
-      pg = pc.getContext('2d'),
+      pg = pc.getContext('2d');
+    /* a densidade da tela muda com o zoom do navegador; é medida de novo a cada abertura */
+    let dpr = 1;
+    const fit = () => {
       dpr = Math.min(2, devicePixelRatio || 1);
-    pc.width = pc.height = 72 * dpr;
+      pc.width = pc.height = Math.round(72 * dpr);
+    };
+    fit();
     function loop(now) {
       if (!pl.classList.contains('on') && !going) {
         raf = 0;
@@ -137,13 +142,14 @@
       const r = a.getBoundingClientRect(),
         w = pl.offsetWidth,
         c = r.left + r.width / 2,
-        l = Math.min(Math.max(8, c - w / 2), innerWidth - w - 8);
+        l = Math.min(Math.max(8, c - w / 2), (document.documentElement.clientWidth || innerWidth) - w - 8);
       pl.style.top = r.bottom + 12 + 'px';
       pl.style.left = l + 'px';
       pl.style.setProperty('--ax', Math.min(w - 18, Math.max(18, c - l)) + 'px');
     }
     function show() {
       clearTimeout(t);
+      fit();
       place();
       if (!pl.classList.contains('on')) {
         void pl.offsetWidth;
@@ -171,6 +177,8 @@
         WT = 0.4;
       fx.width = W;
       fx.height = H;
+      fx.style.width = W + 'px';
+      fx.style.height = H + 'px';
       fx.classList.add('go');
       pl.classList.add('go');
       const s0 = performance.now();
@@ -207,6 +215,9 @@
     }
     a.addEventListener('focus', show);
     a.addEventListener('blur', hide);
+    addEventListener('resize', () => {
+      if (pl.classList.contains('on') && !going) place();
+    });
     addEventListener(
       'scroll',
       () => {

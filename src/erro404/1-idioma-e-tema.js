@@ -2,11 +2,8 @@
   let l = 'pt';
   try {
     const s = localStorage.getItem('gf-lang');
-    if (s) l = s;
-    else if (!/^pt/i.test(navigator.language || '')) l = 'en';
-  } catch (e) {
-    if (!/^pt/i.test(navigator.language || '')) l = 'en';
-  }
+    if (s === 'en' || s === 'pt') l = s;
+  } catch (e) {}
   try {
     const t = localStorage.getItem('gf-tema');
     if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;

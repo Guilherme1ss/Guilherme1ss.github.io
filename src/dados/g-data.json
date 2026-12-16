@@ -242,6 +242,15 @@
       ]
     ],
     [
+      "json",
+      "JSON",
+      "auto",
+      0,
+      [
+        "chatbot"
+      ]
+    ],
+    [
       "carros",
       "Carros",
       "int",
@@ -351,6 +360,10 @@
     [
       "rpa",
       "py"
+    ],
+    [
+      "json",
+      "web"
     ]
   ],
   "pj": {

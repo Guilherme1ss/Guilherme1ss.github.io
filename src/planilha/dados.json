@@ -1372,8 +1372,8 @@
           "c": 5,
           "k": "td",
           "v": {
-            "pt": "Automação de relatórios, Claude e IA aplicada, Playwright, Streamlit, Web scraping, Automação de tela (RPA), Git e GitHub, JavaScript e TypeScript",
-            "en": "Report automation, Claude and applied AI, Playwright, Streamlit, Web scraping, Screen automation (RPA), Git and GitHub, JavaScript and TypeScript"
+            "pt": "Automação de relatórios, Claude e IA aplicada, Playwright, Streamlit, Web scraping, Automação de tela (RPA), Git e GitHub, JavaScript e TypeScript, JSON",
+            "en": "Report automation, Claude and applied AI, Playwright, Streamlit, Web scraping, Screen automation (RPA), Git and GitHub, JavaScript and TypeScript, JSON"
           },
           "cs": 8,
           "m": 3
@@ -2806,8 +2806,8 @@
           "c": 9,
           "k": "td",
           "v": {
-            "pt": "Converx (plataforma de atendimento baseada no Chatwoot), Typebot, JavaScript, WhatsApp",
-            "en": "Converx (customer service platform based on Chatwoot), Typebot, JavaScript, WhatsApp"
+            "pt": "Converx (plataforma de atendimento baseada no Chatwoot), Typebot, JavaScript, JSON, WhatsApp",
+            "en": "Converx (customer service platform based on Chatwoot), Typebot, JavaScript, JSON, WhatsApp"
           },
           "cs": 4,
           "m": 0,
@@ -14214,8 +14214,8 @@
           "c": 3,
           "k": "tm",
           "v": {
-            "pt": "Converx (plataforma de atendimento baseada no Chatwoot), Typebot, JavaScript, WhatsApp",
-            "en": "Converx (customer service platform based on Chatwoot), Typebot, JavaScript, WhatsApp"
+            "pt": "Converx (plataforma de atendimento baseada no Chatwoot), Typebot, JavaScript, JSON, WhatsApp",
+            "en": "Converx (customer service platform based on Chatwoot), Typebot, JavaScript, JSON, WhatsApp"
           },
           "cs": 10,
           "m": 3
