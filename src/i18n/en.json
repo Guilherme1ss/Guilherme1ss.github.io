@@ -340,7 +340,6 @@
   "Status: retornando": "Status: returning",
   "Voltar para a base": "Back to base",
   "Ver os projetos": "See the projects",
-  "Toco guitarra, violão, cavaquinho, piano e teclado. Escuto de rock e Beatles a samba e pagode.": "I play electric guitar, acoustic guitar, cavaquinho, piano and keyboard. I listen to everything from rock and the Beatles to samba and pagode.",
   "Bandeirada! Você chegou ao fim deste projeto.": "Chequered flag! You've reached the end of this project.",
   "Feito em Salvador, com Python e Power BI. Misturando Beatles, pagode e muito dendê.": "Made in Salvador, Brazil, with Python and Power BI. Mixing the Beatles, pagode and plenty of dendê.",
   "Cena pós-créditos": "Post-credits scene",
@@ -811,5 +810,6 @@
   "Do robô do colégio ao estoque de seminovos: cada etapa me deu uma ferramenta que usei na seguinte. Role e veja no mapa as habilidades de cada uma.": "From the school robot to used-car stock: each stage gave me a tool I used in the next one. Scroll and see the skills of each one on the map.",
   "Na UFBA fiz o bacharelado interdisciplinar em Ciência e Tecnologia, concluído em 2025. Na iniciação científica, de 2022 a 2024, montei um grafo de conhecimento que integrava bases de educação, com Java, SQL, Python e SPARQL. Juntar fontes diferentes numa estrutura só é o que faço até hoje.": "At UFBA I did the interdisciplinary bachelor's degree in Science and Technology, completed in 2025. In undergraduate research, from 2022 to 2024, I built a knowledge graph that integrated education databases, with Java, SQL, Python and SPARQL. Bringing different sources into a single structure is what I still do today.",
   "Assistente de CRM": "CRM Assistant",
-  "Varejo · Assistente de CRM": "Retail · CRM Assistant"
+  "Varejo · Assistente de CRM": "Retail · CRM Assistant",
+  "Toco guitarra, violão, cavaquinho, piano e teclado: um instrumento diferente para cada estilo.": "I play electric guitar, acoustic guitar, cavaquinho, piano and keyboard: a different instrument for each style."
 }
