@@ -6886,8 +6886,8 @@ if ($('#col-i')) {
       ed.setAttribute('height', H);
       let out =
         '<defs><marker id="tbc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0 10 5 0 10z"/></marker></defs>';
-      w.querySelectorAll('[data-to]').forEach((src) => {
-        const g = document.getElementById(src.dataset.to);
+      w.querySelectorAll('[data-ir]').forEach((src) => {
+        const g = document.getElementById(src.dataset.ir);
         if (!g) return;
         const own = src.closest('.tbg'),
           a = rel(src),

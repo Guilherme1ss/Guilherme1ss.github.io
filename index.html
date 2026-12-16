@@ -713,14 +713,14 @@
    <svg class="tbc-ed" aria-hidden="true"></svg>
 
    <div class="tbg tbg-ev" id="tg-ini" data-c="0">
-    <div class="tbk k-ev" data-to="tg-ori"><span>Início do fluxo</span></div>
+    <div class="tbk k-ev" data-ir="tg-ori"><span>Início do fluxo</span></div>
    </div>
 
    <div class="tbg" id="tg-ori" data-c="1"><p class="tbg-t">Origem da conversa</p>
     <div class="tbk k-set"><span>Salva a primeira mensagem em <code>{{primeira_msg}}</code></span></div>
     <div class="tbk k-if"><ul class="tbk-i">
-     <li data-to="tg-anu"><code>{{primeira_msg}}</code> veio de um anúncio</li>
-     <li class="tbi-else" data-to="tg-bv">Senão</li>
+     <li data-ir="tg-anu"><code>{{primeira_msg}}</code> veio de um anúncio</li>
+     <li class="tbi-else" data-ir="tg-bv">Senão</li>
     </ul></div>
    </div>
 
@@ -728,18 +728,18 @@
     <div class="tbk k-wait"><span>Espera 10 minutos sem resposta</span></div>
     <div class="tbk k-set"><span><code>{{lembretes}} = {{lembretes}} + 1</code></span></div>
     <div class="tbk k-if"><ul class="tbk-i">
-     <li data-to="tg-ina" data-loop="1"><code>{{lembretes}}</code> menor que 3: manda um lembrete e espera de novo</li>
-     <li class="tbi-else" data-to="tg-fim">Senão</li>
+     <li data-ir="tg-ina" data-loop="1"><code>{{lembretes}}</code> menor que 3: manda um lembrete e espera de novo</li>
+     <li class="tbi-else" data-ir="tg-fim">Senão</li>
     </ul></div>
    </div>
 
    <div class="tbg" id="tg-anu" data-c="2"><p class="tbg-t">Veio de anúncio</p>
     <div class="tbk k-set"><span><code>{{origem}} = anúncio</code></span></div>
     <div class="tbk k-if"><ul class="tbk-i">
-     <li data-to="tg-nov">Contém "zero km"</li>
-     <li data-to="tg-sem">Contém "seminovo"</li>
-     <li data-to="tg-ser">Contém "revisão"</li>
-     <li class="tbi-else" data-to="tg-men">Senão</li>
+     <li data-ir="tg-nov">Contém "zero km"</li>
+     <li data-ir="tg-sem">Contém "seminovo"</li>
+     <li data-ir="tg-ser">Contém "revisão"</li>
+     <li class="tbi-else" data-ir="tg-men">Senão</li>
     </ul></div>
    </div>
 
@@ -747,7 +747,7 @@
     <div class="tbk k-txt"><span>Olá! Sou a assistente virtual da Concessionária Modelo.</span></div>
     <div class="tbk k-txt"><span>Para seguir, preciso que você aceite a nossa política de privacidade.</span></div>
     <div class="tbk k-btn"><ul class="tbk-i">
-     <li data-to="tg-men">Aceito</li>
+     <li data-ir="tg-men">Aceito</li>
     </ul></div>
    </div>
 
@@ -760,30 +760,30 @@
     <div class="tbk k-txt"><span>1 Novos · 2 Seminovos · 3 Venda direta · 4 Serviços · 5 Consórcio · 6 Peças</span></div>
     <div class="tbk k-in"><span>Digite sua resposta…</span><code class="tbk-v">{{opcao}}</code></div>
     <div class="tbk k-if"><ul class="tbk-i">
-     <li data-to="tg-nov"><code>{{opcao}}</code> igual a 1</li>
-     <li data-to="tg-sem"><code>{{opcao}}</code> igual a 2</li>
-     <li data-to="tg-vd"><code>{{opcao}}</code> igual a 3</li>
-     <li data-to="tg-ser"><code>{{opcao}}</code> igual a 4</li>
-     <li data-to="tg-con"><code>{{opcao}}</code> igual a 5</li>
-     <li data-to="tg-pec"><code>{{opcao}}</code> igual a 6</li>
-     <li class="tbi-else" data-to="tg-inv">Senão</li>
+     <li data-ir="tg-nov"><code>{{opcao}}</code> igual a 1</li>
+     <li data-ir="tg-sem"><code>{{opcao}}</code> igual a 2</li>
+     <li data-ir="tg-vd"><code>{{opcao}}</code> igual a 3</li>
+     <li data-ir="tg-ser"><code>{{opcao}}</code> igual a 4</li>
+     <li data-ir="tg-con"><code>{{opcao}}</code> igual a 5</li>
+     <li data-ir="tg-pec"><code>{{opcao}}</code> igual a 6</li>
+     <li class="tbi-else" data-ir="tg-inv">Senão</li>
     </ul></div>
    </div>
 
    <div class="tbg" id="tg-inv" data-c="3"><p class="tbg-t">Opção inválida</p>
     <div class="tbk k-set"><span><code>{{tentativas}} = {{tentativas}} + 1</code></span></div>
     <div class="tbk k-if"><ul class="tbk-i">
-     <li data-to="tg-tra"><code>{{tentativas}}</code> igual a 3 ou mais</li>
+     <li data-ir="tg-tra"><code>{{tentativas}}</code> igual a 3 ou mais</li>
      <li class="tbi-else">Senão</li>
     </ul></div>
     <div class="tbk k-txt"><span>Não entendi. Digite só o número do setor, de 1 a 6.</span></div>
-    <div class="tbk k-jump" data-to="tg-men" data-loop="1"><span>Volta para o Menu de setores</span></div>
+    <div class="tbk k-jump" data-ir="tg-men" data-loop="1"><span>Volta para o Menu de setores</span></div>
    </div>
 
    <div class="tbg" id="tg-nov" data-c="4"><p class="tbg-t">Novos</p>
     <div class="tbk k-txt"><span>Qual modelo você procura?</span></div>
     <div class="tbk k-in"><span>Digite sua resposta…</span><code class="tbk-v">{{modelo}}</code></div>
-    <div class="tbk k-set" data-to="tg-hor"><span><code>{{setor}} = novos</code></span></div>
+    <div class="tbk k-set" data-ir="tg-hor"><span><code>{{setor}} = novos</code></span></div>
    </div>
 
    <div class="tbg" id="tg-sem" data-c="4"><p class="tbg-t">Seminovos</p>
@@ -791,19 +791,19 @@
     <div class="tbk k-btn"><ul class="tbk-i"><li>Manual</li><li>Automático</li></ul><code class="tbk-v">{{cambio}}</code></div>
     <div class="tbk k-txt"><span>A partir de qual ano?</span></div>
     <div class="tbk k-num"><span>Número entre 2010 e 2027</span><code class="tbk-v">{{ano}}</code><small>Se vier fora da faixa: "Digite um ano entre 2010 e 2027"</small></div>
-    <div class="tbk k-set" data-to="tg-hor"><span><code>{{setor}} = seminovos</code></span></div>
+    <div class="tbk k-set" data-ir="tg-hor"><span><code>{{setor}} = seminovos</code></span></div>
    </div>
 
    <div class="tbg" id="tg-vd" data-c="4"><p class="tbg-t">Venda direta</p>
     <div class="tbk k-txt"><span>A compra é para empresa ou produtor rural?</span></div>
     <div class="tbk k-btn"><ul class="tbk-i"><li>Empresa</li><li>Produtor rural</li></ul><code class="tbk-v">{{perfil}}</code></div>
-    <div class="tbk k-set" data-to="tg-hor"><span><code>{{setor}} = venda direta</code></span></div>
+    <div class="tbk k-set" data-ir="tg-hor"><span><code>{{setor}} = venda direta</code></span></div>
    </div>
 
    <div class="tbg" id="tg-ser" data-c="4"><p class="tbg-t">Serviços</p>
     <div class="tbk k-btn"><ul class="tbk-i"><li>Revisão</li><li>Pneus</li><li>Funilaria</li></ul><code class="tbk-v">{{servico}}</code></div>
     <div class="tbk k-date"><span>Qual dia você prefere?</span><code class="tbk-v">{{data}}</code></div>
-    <div class="tbk k-set" data-to="tg-hor"><span><code>{{setor}} = serviços</code></span></div>
+    <div class="tbk k-set" data-ir="tg-hor"><span><code>{{setor}} = serviços</code></span></div>
    </div>
 
    <div class="tbg" id="tg-con" data-c="4"><p class="tbg-t">Consórcio</p>
@@ -817,8 +817,8 @@
    <div class="tbg" id="tg-hor" data-c="5"><p class="tbg-t">Horário de atendimento</p>
     <div class="tbk k-code"><span>Calcula o dia da semana e a hora no fuso de Brasília</span><code class="tbk-v">{{aberto}}</code></div>
     <div class="tbk k-if"><ul class="tbk-i">
-     <li data-to="tg-tra"><code>{{aberto}}</code> é verdadeiro</li>
-     <li class="tbi-else" data-to="tg-avi">Senão</li>
+     <li data-ir="tg-tra"><code>{{aberto}}</code> é verdadeiro</li>
+     <li class="tbi-else" data-ir="tg-avi">Senão</li>
     </ul></div>
    </div>
 
