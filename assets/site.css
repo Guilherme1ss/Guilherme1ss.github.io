@@ -7790,19 +7790,6 @@ footer {
     margin-top: 0;
   }
 }
-.aia {
-  margin: 16px 0 0;
-  padding: 12px 14px;
-  border-left: 3px solid var(--accent);
-  background: var(--well);
-  border-radius: 0 8px 8px 0;
-  font-size: 15px;
-  line-height: 1.55;
-  max-width: 40em;
-}
-.aia b {
-  font-weight: 600;
-}
 .when {
   margin: 8px 0 0;
   font-size: 14px;
@@ -9920,12 +9907,26 @@ html.pcon .descent {
   border-color: var(--tb-blue);
   filter: brightness(1.08);
 }
+.tbc-f {
+  padding: 4px 8px;
+}
+.tbc-f svg {
+  display: block;
+}
 .tbc .tbc-on2,
 .tbc.on .tbc-on1 {
   display: none;
 }
 .tbc.on .tbc-on2 {
   display: inline;
+}
+.tbc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* o canvas */
@@ -10182,5 +10183,30 @@ html.tbc-preso body {
     100% {
       opacity: 0;
     }
+  }
+}
+/* página Contato: ícone de link externo no canto de cada cartão */
+.contact a {
+  position: relative;
+  padding-right: 44px;
+}
+.contact .cx {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: var(--soft);
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+.contact a:hover .cx,
+.contact a:focus-visible .cx {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact a:hover .cx,
+  .contact a:focus-visible .cx {
+    transform: none;
   }
 }
