@@ -1485,8 +1485,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Na FIRST LEGO League, temporada Hydro Dynamics, passamos pela etapa regional Nordeste, em Salvador, e competimos no nacional, em Curitiba, em março de 2018. Também competimos na etapa Bahia da Olimpíada Brasileira de Robótica (OBR), na Arena Fonte Nova, em setembro de 2018.",
-            "en": "In the FIRST LEGO League, Hydro Dynamics season, we went through the Northeast regional in Salvador and competed in the national championship in Curitiba, in March 2018. We also competed in the Bahia stage of the Brazilian Robotics Olympiad (OBR), at the Arena Fonte Nova, in September 2018."
+            "pt": "Onde começou. Foi na robótica que comecei a resolver problemas em equipe. Na FIRST LEGO League, passamos pela regional Bahia e chegamos ao nacional, em Curitiba, em 2018. No mesmo ano competimos na OBR, na Arena Fonte Nova.",
+            "en": "Where it started. Robotics is where I started solving problems as a team. In the FIRST LEGO League, we went through the Bahia regional and made it to the national championship in Curitiba, in 2018. That same year we competed in the OBR, at the Arena Fonte Nova."
           },
           "cs": 6,
           "m": 4,
@@ -1522,8 +1522,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Bacharelado interdisciplinar, concluído em 2025. Na iniciação científica, de 2022 a 2024, um grafo de conhecimento semântico para integrar bases de dados de educação, com Java (Apache Jena), SQL, Python e SPARQL.",
-            "en": "Interdisciplinary bachelor's degree, completed in 2025. In undergraduate research, from 2022 to 2024, a semantic knowledge graph to integrate education databases, with Java (Apache Jena), SQL, Python and SPARQL."
+            "pt": "Juntar dados de fontes diferentes. Na iniciação científica, de 2022 a 2024, montei um grafo de conhecimento que integrava bases de educação, com Java, SQL, Python e SPARQL. Juntar fontes diferentes numa estrutura só é o que faço até hoje.",
+            "en": "Bringing together data from different sources. In undergraduate research, from 2022 to 2024, I built a knowledge graph that integrated education databases, with Java, SQL, Python and SPARQL. Bringing different sources into a single structure is what I still do today."
           },
           "cs": 6,
           "m": 4,
@@ -1559,8 +1559,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Bacharelado em engenharia, concluído em 2025, cursado em paralelo com a UFBA.",
-            "en": "Engineering degree, completed in 2025, taken in parallel with UFBA."
+            "pt": "Duas graduações e um emprego. Cursei engenharia junto com a UFBA e concluí as duas em 2025, enquanto já trabalhava na Heineken.",
+            "en": "Two degrees and a job. I studied engineering alongside UFBA and finished both degrees in 2025, while already working at Heineken."
           },
           "cs": 6,
           "m": 4,
@@ -1596,8 +1596,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Monitoramento das entregas em tempo real, rotinas de ETL para os relatórios de desempenho logístico em Power BI e suporte à operação no SAP.",
-            "en": "Real-time delivery monitoring, ETL routines for the logistics performance reports in Power BI and SAP operations support."
+            "pt": "Os dados encontram a operação. No primeiro emprego saí da teoria para a operação: acompanhei entregas em tempo real e montei as rotinas de ETL dos relatórios de logística em Power BI. Foi ali que o Power BI entrou na minha rotina.",
+            "en": "Data meets operations. In my first job I went from theory to operations: I tracked deliveries in real time and built the ETL routines for the logistics reports in Power BI. That's when Power BI became part of my routine."
           },
           "cs": 6,
           "m": 4,
@@ -1633,8 +1633,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Dashboards em Power BI para as lojas da rede, segmentação de clientes (RFM) e cross-sell em Python, e a automação do encarte semanal, que deixou de ser feita à mão. Destaque do mês em setembro de 2025.",
-            "en": "Power BI dashboards for the chain's stores, customer segmentation (RFM) and cross-sell in Python, and the automation of the weekly flyer, which stopped being done by hand. Employee of the month in September 2025."
+            "pt": "Do relatório à automação. No varejo, os dados passaram a falar do cliente: dashboards para as lojas, segmentação RFM e cross-sell em Python. Automatizei o encarte semanal, que deixou de ser feito à mão, e fui destaque do mês em setembro de 2025.",
+            "en": "From report to automation. In retail, data started to speak about the customer: dashboards for the stores, RFM segmentation and cross-sell in Python. I automated the weekly offers flyer, which stopped being made by hand, and was employee of the month in September 2025."
           },
           "cs": 6,
           "m": 4,
@@ -1670,8 +1670,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Modelagem de dados, dashboards e indicadores, com Power BI e SQL.",
-            "en": "Data modeling, dashboards and KPIs, with Power BI and SQL."
+            "pt": "Método para o que eu já fazia. Enquanto montava dashboards no varejo, fiz o MBA para dar método a esse trabalho: modelagem de dados, dashboards e indicadores, com Power BI e SQL. Concluí em janeiro de 2026.",
+            "en": "Method for what I was already doing. While building dashboards in retail, I did the MBA to bring method to that work: data modeling, dashboards and KPIs, with Power BI and SQL. I finished it in January 2026."
           },
           "cs": 6,
           "m": 4,
@@ -1707,8 +1707,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "CRM das concessionárias da rede: árvore de decisão do chatbot de atendimento no WhatsApp, montada do zero no Converx e no Typebot, prompts da IA de ligação na PitchYes, configuração do CRM, auditoria e qualidade dos dados de leads, bases tratadas com SQL, Python e Power Query, e dashboards de taxa de contato, SLA e conversão.",
-            "en": "CRM for the network's dealerships: the decision tree of the WhatsApp customer service chatbot, built from scratch in Converx and Typebot, AI phone-call prompts on PitchYes, CRM setup, lead data auditing and quality, data prepared with SQL, Python and Power Query, and dashboards for contact rate, SLA and conversion."
+            "pt": "O caminho do cliente de ponta a ponta. Levei o CRM para as concessionárias e cuidei do caminho do lead: a árvore do chatbot no WhatsApp, montada do zero no Converx e no Typebot, os prompts da IA de ligação e a qualidade dos dados. Para medir tudo, dashboards de taxa de contato, SLA e conversão.",
+            "en": "The customer's path from end to end. I brought CRM to the dealerships and took care of the lead's path: the WhatsApp chatbot tree, built from scratch in Converx and Typebot, the prompts for the AI phone calls and data quality. To measure it all, dashboards of contact rate, SLA and conversion."
           },
           "cs": 6,
           "m": 4,
@@ -1744,8 +1744,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "A nota do estoque, a esteira de entrada, relatórios automáticos e o app de compra de seminovos.",
-            "en": "The stock score, the intake pipeline, automated reports and the used-car buying app."
+            "pt": "Onde tudo se junta. Hoje junto o que aprendi em cada etapa num problema só, o estoque de seminovos: a nota do estoque, a esteira de entrada, os relatórios automáticos e o app de compra. E os carros, que sempre foram um interesse, viraram trabalho.",
+            "en": "Where it all comes together. Today I bring what I learned at each stage into a single problem, used-car stock: the stock score, the intake pipeline, the automated reports and the buying app. And cars, which were always an interest, became my work."
           },
           "cs": 6,
           "m": 4,
