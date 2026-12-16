@@ -1253,8 +1253,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Transformo a pergunta do gestor em consulta, dashboard e automação, do BigQuery ao e-mail que chega na segunda de manhã.",
-            "en": "I turn a manager's question into a query, a dashboard and an automation, from BigQuery to the email that arrives on Monday morning."
+            "pt": "Como cheguei aqui e como eu trabalho.",
+            "en": "How I got here and how I work."
           },
           "cs": 8,
           "cls": "big"
@@ -1274,8 +1274,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Sou de Salvador. Sou bacharel em Ciência e Tecnologia pela UFBA e em Engenharia da Computação pela UniAmérica, fiz MBA em Business Intelligence e passei por logística, CRM no varejo e CRM em concessionárias até chegar ao planejamento comercial de uma rede de concessionárias. Gosto de pegar uma pergunta do negócio e levar até a resposta pronta para quem decide.",
-            "en": "I'm from Salvador, Brazil. I hold bachelor's degrees in Science and Technology from UFBA and in Computer Engineering from UniAmérica, did an MBA in Business Intelligence and worked in logistics, retail CRM and dealership CRM before reaching commercial planning at a dealership network. I like taking a business question and carrying it all the way to an answer ready for whoever decides."
+            "pt": "Sou de Salvador, bacharel em Ciência e Tecnologia pela UFBA, e trabalho com dados desde 2024. Passei por logística, varejo e CRM até chegar ao estoque de seminovos. Em cada lugar fiz a mesma coisa: peguei a pergunta de quem decide e levei até a resposta, conferida e entregue.",
+            "en": "I'm from Salvador, Brazil, with a bachelor's degree in Science and Technology from UFBA, and I've worked with data since 2024. I went through logistics, retail and CRM before reaching used-car stock. In each place I did the same thing: I took the question from whoever decides and carried it to the answer, checked and delivered."
           },
           "cs": 10
         },
@@ -1385,28 +1385,6 @@
           "v": {
             "pt": "Inglês avançado e espanhol básico.",
             "en": "Advanced English and basic Spanish."
-          },
-          "cs": 8,
-          "m": 3
-        },
-        {
-          "r": 16,
-          "c": 2,
-          "k": "td",
-          "v": {
-            "pt": "Interesses",
-            "en": "Interests"
-          },
-          "cs": 3,
-          "m": 1
-        },
-        {
-          "r": 16,
-          "c": 5,
-          "k": "td",
-          "v": {
-            "pt": "Carros, futebol e finanças pessoais e mercado.",
-            "en": "Cars, football, personal finance and markets."
           },
           "cs": 8,
           "m": 3
@@ -1867,8 +1845,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Seis princípios que sigo em todo dashboard, e onde cada um aparece neste portfólio.",
-            "en": "Six principles I follow in every dashboard, and where each one shows up in this portfolio."
+            "pt": "Sete princípios que sigo em todo dashboard, e onde cada um aparece neste portfólio.",
+            "en": "Seven principles I follow in every dashboard, and where each one shows up in this portfolio."
           },
           "cs": 11
         },
@@ -2205,6 +2183,42 @@
             "pt": "Próximo",
             "en": "Next"
           }
+        },
+        {
+          "r": 41,
+          "c": 2,
+          "k": "num",
+          "v": "7",
+          "m": 1,
+          "cls": "ctr"
+        },
+        {
+          "r": 41,
+          "c": 3,
+          "k": "td",
+          "v": {
+            "pt": "Desenho antes de montar",
+            "en": "Design before building"
+          },
+          "sub": {
+            "pt": "Desenho o dashboard no Figma antes de montar no Power BI.",
+            "en": "I design the dashboard in Figma before building it in Power BI."
+          },
+          "cs": 6,
+          "m": 3,
+          "cls": "b"
+        },
+        {
+          "r": 41,
+          "c": 9,
+          "k": "a",
+          "v": {
+            "pt": "Nota do estoque",
+            "en": "Stock score"
+          },
+          "go": "nota-do-estoque",
+          "cs": 2,
+          "m": 2
         }
       ],
       "rows": {
@@ -2213,7 +2227,6 @@
         "13": "band2",
         "14": "band",
         "15": "band2",
-        "16": "band",
         "19": "thr",
         "20": "band",
         "21": "band2",
@@ -2229,7 +2242,8 @@
         "37": "band",
         "38": "band2",
         "39": "band",
-        "40": "band2"
+        "40": "band2",
+        "41": "band"
       },
       "groups": [],
       "filters": {}
@@ -2267,8 +2281,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Primeiro o estoque de seminovos, que é o meu trabalho hoje. Depois o CRM, o varejo onde comecei e os projetos pessoais. As próximas páginas seguem esta mesma ordem, um projeto por página.",
-            "en": "First the used-car stock, which is my work today. Then CRM, retail where I started, and the personal projects. The next pages follow this same order, one project per page."
+            "pt": "Primeiro o estoque de seminovos, que é o meu trabalho hoje. Depois o CRM, o varejo, onde fiz o primeiro dashboard, e os projetos pessoais. As próximas páginas seguem esta mesma ordem, um projeto por página.",
+            "en": "First the used-car stock, which is my work today. Then CRM, retail, where I made my first dashboard, and the personal projects. The next pages follow this same order, one project per page."
           },
           "cs": 10,
           "cls": "big"
@@ -2933,8 +2947,8 @@
           "c": 2,
           "k": "h2",
           "v": {
-            "pt": "Varejo, onde comecei",
-            "en": "Retail, where I started"
+            "pt": "Varejo, o primeiro dashboard",
+            "en": "Retail, the first dashboard"
           },
           "cs": 11,
           "nm": null
@@ -24246,8 +24260,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Respondo por e-mail, WhatsApp ou LinkedIn.",
-            "en": "I reply by email, WhatsApp or LinkedIn."
+            "pt": "Se o seu time tem uma pergunta que ainda vive em planilhas soltas, eu levo até a resposta. Respondo por e-mail, WhatsApp ou LinkedIn.",
+            "en": "If your team has a question that still lives in scattered spreadsheets, I'll carry it to the answer. I reply by email, WhatsApp or LinkedIn."
           },
           "cs": 9,
           "cls": "big"
