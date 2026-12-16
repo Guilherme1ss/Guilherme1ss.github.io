@@ -34,11 +34,21 @@
       memo.set(el, v);
       return v;
     }
+    /* elemento fixo ou grudado no topo (cabeçalho, avisos) que fica por cima do texto */
+    function onTop(el, memo) {
+      if (!el || el === document.body || el === document.documentElement) return 0;
+      if (memo.has(el)) return memo.get(el);
+      const p = getComputedStyle(el).position,
+        v = p === 'fixed' || p === 'sticky' ? 1 : onTop(el.parentElement, memo);
+      memo.set(el, v);
+      return v;
+    }
     function grab() {
       const { W, H } = vp(),
         list = [],
         els = new Set(),
         memo = new Map(),
+        tops = new Map(),
         rg = document.createRange(),
         tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let n,
@@ -82,6 +92,17 @@
           const cx = r.left + r.width / 2,
             cy = r.top + r.height / 2;
           if (cx < vw.l || cx > vw.r || cy < vw.t || cy > vw.b) continue;
+          /* letra escondida embaixo do cabeçalho fixo também fica de fora */
+          const hit = document.elementFromPoint(cx, cy);
+          if (
+            hit &&
+            hit !== pe &&
+            !pe.contains(hit) &&
+            !hit.contains(pe) &&
+            onTop(hit, tops) &&
+            !onTop(pe, tops)
+          )
+            continue;
           list.push({
             ch: up ? ch.toUpperCase() : ch,
             x: r.left,
@@ -184,9 +205,10 @@
       const t0 = performance.now(),
         SW = 400,
         LIFE = 620,
-        IN0 = 430,
-        TRAV = 460,
         JIT = 80,
+        /* o idioma só troca depois que a frente de saída passou por todo o texto antigo */
+        IN0 = SW + JIT + 40,
+        TRAV = 460,
         K = dpr;
       const put = (x, y, s, c, a) => {
         x |= 0;
