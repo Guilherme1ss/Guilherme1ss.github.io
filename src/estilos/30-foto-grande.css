@@ -92,3 +92,8 @@
     max-height: 300px;
   }
 }
+
+/* Números do Início contando: largura fixa por dígito */
+.stats dt b {
+  font-variant-numeric: tabular-nums;
+}

@@ -14,3 +14,4 @@
 13-encarte-o-dashboard-do-resultado.js
 14-explosao-de-vendas-replica-da.js
 15-ponto-que-pula.js
+16-contador-dos-numeros.js
