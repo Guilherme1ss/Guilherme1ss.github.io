@@ -1,60 +1,11 @@
 /* VOICE trabalho, para recrutadores e gestores que chegam pelo LinkedIn
    IDEA o portfólio é um laboratório de dados: tudo dá para mexer
    PICTURE abertura com o estoque em pontos que se reorganizam; destaques recolhidos; projetos agrupados com página própria; mapa de habilidades com linha do tempo
-   COLOUR fundo branco, tinta quase preta, ardósia nas séries, vermelho só no que pede atenção
+   COLOUR só tema escuro: fundo quase preto, tinta clara, azul nas séries, vermelho só no que pede atenção
    TYPE Inter em tudo (corte display pelo eixo opsz), IBM Plex Mono no código; escala 12-14-16-20-24-32-42-54; espaçamento em múltiplos de 8
    LAYOUT coluna de 1200px; abertura em duas colunas; no celular tudo empilha */
 :root {
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --ink: #121212;
-  --soft: #4a5560;
-  --rule: #dfe3e6;
-  --well: #eef3f5;
-  --panel: #ffffff;
-  --accent: #e3120b;
-  --series: #2e6f8e;
-  --series2: #9cc0d2;
-  --code: #f5f7f8;
-  --ok: #12a46b;
-  --reg: #6bcb9d;
-  --att: #d4a21a;
-  --risk: #e07b39;
-  --crit: #d9434e;
-  --g-dados: #2e6f8e;
-  --g-neg: #b4231a;
-  --g-auto: #12875a;
-  --g-int: #a8700f;
-  --ck: #b4231a;
-  --cs: #2b7a4b;
-  --cn: #9a5b00;
-  --cc: #6f7a83;
-  --cf: #2e6f8e;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #111315;
-    --ink: #f3f4f5;
-    --soft: #b3bac1;
-    --rule: #30363c;
-    --well: #202429;
-    --panel: #1a1d21;
-    --accent: #ff3b2f;
-    --series: #9cc9de;
-    --series2: #3e6577;
-    --code: #0d0f11;
-    --g-dados: #7fb3cc;
-    --g-neg: #ff7a6e;
-    --g-auto: #4cc98f;
-    --g-int: #e3b04b;
-    --ck: #ff8a80;
-    --cs: #8fd3a8;
-    --cn: #f2c27b;
-    --cc: #8b97a1;
-    --cf: #8ec3db;
-  }
-}
-:root[data-theme='dark'] {
+  color-scheme: dark;
   --bg: #111315;
   --ink: #f3f4f5;
   --soft: #b3bac1;
@@ -65,6 +16,11 @@
   --series: #9cc9de;
   --series2: #3e6577;
   --code: #0d0f11;
+  --ok: #12a46b;
+  --reg: #6bcb9d;
+  --att: #d4a21a;
+  --risk: #e07b39;
+  --crit: #d9434e;
   --g-dados: #7fb3cc;
   --g-neg: #ff7a6e;
   --g-auto: #4cc98f;

@@ -295,8 +295,6 @@ if ($('#u-box')) {
   onSize(box, size);
   cap.innerHTML = caption(0);
   size();
-  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', draw);
-  document.addEventListener('tema', draw);
 }
 
 /* cartões: ver mais */

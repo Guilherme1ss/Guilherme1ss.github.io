@@ -256,9 +256,6 @@
 }
 /* v41: fundo animado mais leve, para não competir com o texto */
 #bgfx {
-  opacity: 0.38;
-}
-:root[data-theme='dark'] #bgfx {
   opacity: 0.32;
 }
 
