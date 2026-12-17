@@ -1,0 +1,8 @@
+/* Início: dois números reais (horas poupadas e conversas do chatbot) no lugar dos quatro, cada um com a frase inteira */
+.home .hero .stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 640px;
+}
+.home .hero .stats dd {
+  max-width: 24em;
+}

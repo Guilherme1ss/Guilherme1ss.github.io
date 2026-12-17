@@ -115,7 +115,6 @@
   "Automação das ofertas": "Offers automation",
   "Projetos dessa época:": "Projects from this period:",
   "Pular para o conteúdo": "Skip to content",
-  "rotinas automatizadas": "automated routines",
   "De onde vêm as ofertas": "Where the offers come from",
   "Números da base do CRM": "CRM base numbers",
   "O relatório de leitura": "The reading report",
@@ -126,7 +125,6 @@
   "Relatórios para gestão": "Reports for management",
   "Ver o código no GitHub": "View the code on GitHub",
   "Versão de uma regional": "One regional version",
-  "dashboards em Power BI": "Power BI dashboards",
   "3 abas · abrir a prévia": "3 tabs · open the preview",
   "5 abas · abrir a prévia": "5 tabs · open the preview",
   "72 abas · abrir a prévia": "72 tabs · open the preview",
@@ -218,7 +216,6 @@
   "Resumo semanal em HTML, para o celular": "Weekly HTML summary, for the phone",
   "Veja a conferência e a leitura da nota": "See the cross-check and the score reading",
   "Venda por produto, loja, dia e horário": "Sales by product, store, day and hour",
-  "anos com dados no trabalho, desde 2024": "years working with data, since 2024",
   "A conferência contra a planilha oficial": "The cross-check against the official spreadsheet",
   "O app que busca as imagens dos produtos": "The app that finds the product images",
   "Simule a execução da esteira de entrada": "Simulate a run of the intake pipeline",
@@ -797,5 +794,9 @@
   "Poucos números grandes, cor com significado e um indicador com meta e comparação que resume tudo.": "A few big numbers, color that means something and one indicator, with a target and a comparison, that sums it all up.",
   "Do resumo ao detalhe": "From summary to detail",
   "Estratégico para quem decide, analítico e operacional no detalhe, com cenários e simulações quando o assunto pede.": "Strategic for decision makers, analytical and operational in the detail, with scenarios and simulations when the subject calls for it.",
-  "Habilidades e conhecimentos": "Skills and knowledge"
+  "Habilidades e conhecimentos": "Skills and knowledge",
+  "35h+/mês": "35h+/month",
+  "de trabalho manual eliminadas com automação, com até 80% menos tempo em cada processo": "of manual work cut with automation, up to 80% less time per process",
+  "2 mil": "2,000",
+  "conversas por mês atendidas e encaminhadas pelo chatbot que montei": "conversations a month handled and routed by the chatbot I built"
 }
