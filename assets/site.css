@@ -758,6 +758,10 @@ pre.code .ln {
   position: relative;
   white-space: pre;
 }
+/* linha vazia do código: o espaço invisível mantém a altura da linha */
+pre.code .ln:empty::after {
+  content: '\200b';
+}
 pre.code .ln::before {
   counter-increment: ln;
   content: counter(ln);
