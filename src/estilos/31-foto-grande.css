@@ -1,0 +1,59 @@
+/* Contato: a primeira dobra dividida ao meio, textos de um lado e a foto de estúdio do outro,
+   num círculo preto com só a cabeça saindo por cima */
+.bigph {
+  position: relative;
+  margin: 0;
+  isolation: isolate;
+  justify-self: center;
+}
+.bigph img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: block;
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.cfoto {
+  width: min(100%, 420px);
+  aspect-ratio: 11 / 15;
+}
+.cfoto::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: -1;
+  background: #000;
+}
+.cfoto .pop {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: radial-gradient(ellipse 50% 36.667% at 50% 63.333%, #000 99.4%, transparent 100%),
+    linear-gradient(#000, #000) top / 100% 63.333% no-repeat;
+  mask: radial-gradient(ellipse 50% 36.667% at 50% 63.333%, #000 99.4%, transparent 100%),
+    linear-gradient(#000, #000) top / 100% 63.333% no-repeat;
+}
+.cfoto img {
+  width: 100%;
+}
+.contp .chead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(24px, 4vw, 64px);
+  align-items: center;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+@media (max-width: 760px) {
+  .contp .chead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cfoto {
+    width: min(80%, 300px);
+    margin-top: 24px;
+  }
+}

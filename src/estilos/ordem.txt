@@ -30,3 +30,4 @@
 29-ponto-que-pula.css
 30-contador.css
 32-entrada-da-vitrine.css
+31-foto-grande.css
