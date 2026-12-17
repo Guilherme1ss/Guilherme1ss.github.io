@@ -1,4 +1,4 @@
-/* fundo: rede neural com pulsos de dados, números que chegam e minigráficos ao vivo (números aleatórios, fictícios) */
+/* fundo: rede neural com pulsos de dados, números que chegam e minigráficos ao vivo (números aleatórios) */
 {
   const cv = $('#bgfx'),
     cx = cv && cv.getContext && cv.getContext('2d');
@@ -175,8 +175,7 @@
             const lb = LABS[g.lab] || LABS.vendas;
             cx.fillText(
               (en ? lb[1] : lb[0]) +
-                (lb[2] ? '' : ' ' + Math.round(g.val).toLocaleString(en ? 'en-US' : 'pt-BR')) +
-                (en ? ' · fictional' : lb[2] ? ' · fictícia' : ' · fictício'),
+                (lb[2] ? '' : ' ' + Math.round(g.val).toLocaleString(en ? 'en-US' : 'pt-BR')),
               g.x,
               g.y - 6
             );
