@@ -1,4 +1,6 @@
-/* destaque ao passar o mouse: botão Começar cresce de leve, e os cards da vitrine crescem um pouco mais e escurecem o fundo */
+/* destaque ao passar o mouse: botão Começar cresce de leve, e os cards da vitrine crescem um pouco mais e escurecem o fundo.
+   Sem a regra de "reduzir movimento", de propósito, como a entrada da vitrine.
+   Só em telas com mouse, para o cartão não ficar preso grande depois de um toque no celular. */
 .home .hero .cta .btn.go1 {
   transition:
     transform 0.2s ease,
@@ -12,20 +14,18 @@
     background-color 0.25s,
     border-color 0.2s;
 }
-.oc:not(.still):hover {
-  background: #141619;
-  z-index: 1;
-}
 .ogrid.oca-t {
-  padding: 16px 14px;
-  margin: -16px -14px;
-  scroll-padding-inline: 14px;
+  padding: 22px 18px;
+  margin: -22px -18px;
+  scroll-padding-inline: 18px;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   .home .hero .cta .btn.go1:hover {
-    transform: scale(1.03);
+    transform: scale(1.04);
   }
   .oc:not(.still):hover {
-    transform: scale(1.05);
+    background: #141619;
+    transform: scale(1.06);
+    z-index: 1;
   }
 }
