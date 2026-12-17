@@ -4442,7 +4442,8 @@ if ($('#col-i')) {
     zera();
     const t0 = performance.now();
     const passo = (t) => {
-      const p = Math.min((t - t0) / DUR, 1),
+      /* o primeiro quadro pode trazer uma hora anterior a t0; sem o limite em 0 a conta dava número negativo */
+      const p = Math.min(Math.max(0, (t - t0) / DUR), 1),
         e = 1 - Math.pow(1 - p, 3);
       nums.forEach((n) => (n.b.textContent = Math.round(n.alvo * e) + n.resto));
       if (p < 1) raf = requestAnimationFrame(passo);
@@ -6492,7 +6493,8 @@ if ($('#col-i')) {
 {
   const a = document.querySelector('.bar .hplan'),
     pl = document.querySelector('.ptl'),
-    fx = document.querySelector('.ptfx');
+    fx = document.querySelector('.ptfx'),
+    of = document.createElement('canvas');
   if (a && pl && fx) {
     const rm = matchMedia('(prefers-reduced-motion: reduce)').matches,
       hov = matchMedia('(hover:hover)').matches,
@@ -6671,22 +6673,25 @@ if ($('#col-i')) {
         W = innerWidth,
         H = innerHeight,
         D = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)),
-        g = fx.getContext('2d');
+        g = fx.getContext('2d'),
+        o = of.getContext('2d');
       /* a tela cheia é desenhada numa resolução limitada: com zoom menor a janela tem mais pixels de CSS e o quadro ficava pesado demais */
       const fd = Math.min(Math.min(2, devicePixelRatio || 1), Math.sqrt(1.1e6 / (W * H))),
         GT = 1.6,
         WT = 0.4;
-      /* o canvas fica do tamanho dos seus pixels e é esticado até a tela por um scale explícito: com zoom baixo o navegador às vezes mostrava o canvas no tamanho dos pixels, só num canto */
+      /* o portal é desenhado num canvas pequeno, fora da tela, e copiado esticado para o canvas visível, que tem
+         exatamente o tamanho da janela em pixels de CSS. Assim o navegador não precisa esticar canvas nenhum: no app
+         do Windows com zoom baixo ele mostrava o canvas no tamanho dos seus pixels, só num canto da tela */
       const cw = Math.max(1, Math.round(W * fd)),
         ch = Math.max(1, Math.round(H * fd)),
         sx = cw / W,
         sy = ch / H;
-      fx.width = cw;
-      fx.height = ch;
-      fx.style.setProperty('width', cw + 'px', 'important');
-      fx.style.setProperty('height', ch + 'px', 'important');
-      fx.style.setProperty('transform-origin', '0 0', 'important');
-      fx.style.setProperty('transform', 'scale(' + W / cw + ',' + H / ch + ')', 'important');
+      of.width = cw;
+      of.height = ch;
+      fx.width = Math.max(1, Math.round(W));
+      fx.height = Math.max(1, Math.round(H));
+      for (const k of ['width', 'height', 'transform-origin', 'transform']) fx.style.removeProperty(k);
+      g.imageSmoothingEnabled = true;
       fx.classList.add('go');
       pl.classList.add('go');
       const s0 = performance.now();
@@ -6696,13 +6701,16 @@ if ($('#col-i')) {
           R = 26 + (D * 1.25 - 26) * f * f * f * f,
           w = Math.min(1, f * 1.15);
         if (f > 0.42) pl.classList.add('out');
-        g.setTransform(sx, 0, 0, sy, 0, 0);
-        g.clearRect(0, 0, W, H);
-        portal(g, cx, cy, R, e * 2.2 + (performance.now() - t0) / 1000, w);
+        o.setTransform(sx, 0, 0, sy, 0, 0);
+        o.clearRect(0, 0, W, H);
+        portal(o, cx, cy, R, e * 2.2 + (performance.now() - t0) / 1000, w);
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, fx.width, fx.height);
+        g.drawImage(of, 0, 0, fx.width, fx.height);
         if (f >= 1) {
           const wf = Math.min(1, (e - GT) / WT);
           g.fillStyle = 'rgba(250,252,255,' + wf + ')';
-          g.fillRect(0, 0, W, H);
+          g.fillRect(0, 0, fx.width, fx.height);
           if (wf >= 1) {
             location.href = a.href;
             setTimeout(() => {
@@ -6736,6 +6744,13 @@ if ($('#col-i')) {
       },
       { passive: true }
     );
+    /* ao voltar para o site pelo botão Voltar, a página pode vir da memória do navegador ainda com o portal na tela */
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      going = 0;
+      fx.classList.remove('go');
+      pl.classList.remove('on', 'go', 'out');
+    });
     a.addEventListener('click', (e) => {
       if (rm || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
