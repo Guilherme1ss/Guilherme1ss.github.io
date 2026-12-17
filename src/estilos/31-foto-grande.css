@@ -1,4 +1,4 @@
-/* Foto grande no Início, no Sobre mim e no Contato: um estilo em cada página */
+/* Foto grande só no Início (Sobre mim e Contato ficam sem foto) */
 .bigph {
   position: relative;
   margin: 0;
@@ -15,7 +15,7 @@
   transform: translateX(-50%);
 }
 
-/* Início: círculo atrás e só a cabeça saindo por cima (a imagem cabe inteira na figura) */
+/* Início: círculo preto atrás e só a cabeça saindo por cima (a imagem cabe inteira na figura) */
 .hfoto {
   width: min(100%, 440px);
   aspect-ratio: 11 / 15;
@@ -29,18 +29,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   z-index: -1;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent) 70%);
-}
-.hfoto::after {
-  content: '';
-  position: absolute;
-  left: -5%;
-  right: -5%;
-  bottom: -4%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  z-index: -2;
-  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  background: #000;
 }
 .hfoto .pop {
   position: absolute;
@@ -52,103 +41,6 @@
 }
 .hfoto img {
   width: 100%;
-}
-
-/* Sobre mim: faixa cinza de ponta a ponta, foto em preto e branco e uma palavra gigante na frente */
-.about .ahead {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  gap: 0 clamp(20px, 4vw, 56px);
-  align-items: end;
-  margin-top: calc(-1 * clamp(28px, 4vw, 48px));
-  padding-top: clamp(32px, 5vw, 64px);
-  min-height: clamp(460px, 44vw, 600px);
-  margin-bottom: clamp(28px, 4vw, 48px);
-  background: #a7acab;
-  box-shadow: 0 0 0 100vmax #a7acab;
-  clip-path: inset(0 -100vmax);
-  color: #111315;
-}
-.about .ahead > div {
-  align-self: start;
-  position: relative;
-  z-index: 2;
-}
-.about .ahead h1 {
-  color: #111315;
-}
-.about .ahead .cat {
-  color: #8f0c07;
-}
-.about .ahead .lead {
-  color: #22272b;
-}
-.afoto {
-  align-self: stretch;
-  width: 100%;
-  min-height: 100%;
-}
-.afoto img {
-  bottom: auto;
-  top: 0;
-  width: min(100%, 470px);
-  -webkit-mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-  mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-}
-.about .giga {
-  position: absolute;
-  left: 50%;
-  bottom: -0.02em;
-  z-index: 1;
-  margin: 0;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font: 600 clamp(64px, 11.5vw, 190px) / 1 var(--display);
-  letter-spacing: -0.04em;
-  color: #fff;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Contato: faixa dividida, painel claro com o texto e painel preto em diagonal com a foto */
-.contp .chead {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  gap: 0 clamp(20px, 4vw, 56px);
-  align-items: center;
-  margin-top: calc(-1 * clamp(28px, 4vw, 48px));
-  min-height: clamp(440px, 42vw, 580px);
-  background: #050505;
-  box-shadow: 0 0 0 100vmax #050505;
-  clip-path: inset(0 -100vmax);
-}
-.contp .chead::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -100vmax;
-  right: 44%;
-  z-index: 0;
-  background: color-mix(in srgb, var(--ink) 13%, var(--bg));
-  clip-path: polygon(0 0, 100% 0, calc(100% - clamp(70px, 9vw, 150px)) 100%, 0 100%);
-}
-.contp .chead > div {
-  position: relative;
-  z-index: 1;
-  padding: clamp(28px, 4vw, 48px) 0;
-}
-.cfoto {
-  align-self: stretch;
-  width: 100%;
-  min-height: 100%;
-}
-.cfoto img {
-  width: min(118%, 520px);
-  -webkit-mask: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  mask: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
 
 /* Início: texto e foto lado a lado, os dashboards logo abaixo */
@@ -178,28 +70,3 @@
   }
 }
 
-@media (max-width: 760px) {
-  .about .ahead,
-  .contp .chead {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-  }
-  .afoto,
-  .cfoto {
-    height: 380px;
-  }
-  .about .ahead {
-    padding-bottom: 0;
-  }
-  .about .giga {
-    font-size: 17vw;
-  }
-  .contp .chead::before {
-    right: 0;
-    bottom: 380px;
-    clip-path: none;
-  }
-  .contp .chead > div {
-    padding-bottom: 24px;
-  }
-}
