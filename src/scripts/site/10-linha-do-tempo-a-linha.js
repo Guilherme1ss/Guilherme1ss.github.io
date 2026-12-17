@@ -20,7 +20,7 @@
       'Ciência e Tecnologia': 'bottle',
       'Engenharia da Computação': 'chip',
       'Jovem Aprendiz': 'truck',
-      'Analista de CRM': 'cart',
+      'Assistente de CRM': 'cart',
       'MBA em Business Intelligence': 'grad',
       'Analista de CRM Pleno': 'chat',
       'Analista de Planejamento Comercial': 'bars',

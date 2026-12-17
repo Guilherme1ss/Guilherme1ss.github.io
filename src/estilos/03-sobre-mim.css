@@ -222,6 +222,12 @@
   font-size: 22px;
   line-height: 1.2;
 }
+.stage-i .tsub {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
 .stage-i .meta {
   margin: 2px 0 0;
   color: var(--soft);

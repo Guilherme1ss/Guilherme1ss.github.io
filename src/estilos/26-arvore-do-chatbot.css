@@ -126,12 +126,26 @@
   border-color: var(--tb-blue);
   filter: brightness(1.08);
 }
+.tbc-f {
+  padding: 4px 8px;
+}
+.tbc-f svg {
+  display: block;
+}
 .tbc .tbc-on2,
 .tbc.on .tbc-on1 {
   display: none;
 }
 .tbc.on .tbc-on2 {
   display: inline;
+}
+.tbc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* o canvas */

@@ -20,7 +20,7 @@ def inicio(projetos, nav):
     cartoes = "".join(cartao_vitrine(p) for p in projetos)
     vitrine = (
         '<section class="page sec" id="vitrine" aria-labelledby="h-vit"><div class="sech"><h2 id="h-vit">Os projetos, de relance</h2>'
-        f'<p class="dl">Uma prévia dos {projeto.TOTAL}. Clique para abrir, ou siga em ordem depois do Sobre mim.</p></div>'
+        f'<p class="dl">Clique para abrir, ou siga em ordem depois do Sobre mim.</p></div>'
         '<div class="oca" id="oca"><div class="ogrid oca-t" id="oca-t" tabindex="0" role="group" aria-roledescription="carrossel" '
         f'aria-label="Prévia dos projetos, passam sozinhos">{cartoes}</div>'
         f'<div class="oca-ctl"><button type="button" class="oca-b" id="oca-pv" aria-label="Projeto anterior">{SETA_ESQ}</button>'
@@ -46,10 +46,10 @@ def linha_do_tempo(capitulos, por_id, nav):
         etapas = ""
         for e in c["etapas"]:
             rotulo = f'<h4 class="tsl">{e["rotulo"]}</h4>' if e.get("rotulo") else ""
-            etapas += f'<div class="tstep">{rotulo}<div class="tgrid">' + "".join(cartao_linha(por_id[i]) for i in e["projetos"]) + "</div></div>"
+            etapas += f'<div class="tstep" data-n="{min(len(e["projetos"]), 3)}">{rotulo}<div class="tgrid">' + "".join(cartao_linha(por_id[i]) for i in e["projetos"]) + "</div></div>"
         itens.append(
             f'<li class="tch rv"><span class="tdot" aria-hidden="true"></span><p class="tyr">{c["periodo"]}<span>{c["onde"]}</span></p>'
-            f'<h2>{c["titulo"]}</h2><p class="tstory">{c["texto"]}</p>{etapas}</li>'
+            f'<h2>{c["titulo"]}</h2><p class="tstory">{c["texto"]}</p><div class="tsteps">{etapas}</div></li>'
         )
     return (
         '<div data-route="projetos" class="page allp" hidden>\n'

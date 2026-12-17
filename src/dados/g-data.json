@@ -247,7 +247,8 @@
       "auto",
       0,
       [
-        "chatbot"
+        "chatbot",
+        "encarte_auto"
       ]
     ],
     [
