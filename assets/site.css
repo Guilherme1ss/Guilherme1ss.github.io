@@ -10286,3 +10286,9 @@ html.tbc-preso body {
     display: block;
   }
 }
+/* Início no celular: a janela com os 3 dashboards sai, e depois dos números vem direto a seção dos projetos */
+@media (max-width: 640px) {
+  .home .hero .hshow {
+    display: none;
+  }
+}
