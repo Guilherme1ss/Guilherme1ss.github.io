@@ -25,7 +25,8 @@
     zera();
     const t0 = performance.now();
     const passo = (t) => {
-      const p = Math.min((t - t0) / DUR, 1),
+      /* o primeiro quadro pode trazer uma hora anterior a t0; sem o limite em 0 a conta dava número negativo */
+      const p = Math.min(Math.max(0, (t - t0) / DUR), 1),
         e = 1 - Math.pow(1 - p, 3);
       nums.forEach((n) => (n.b.textContent = Math.round(n.alvo * e) + n.resto));
       if (p < 1) raf = requestAnimationFrame(passo);
