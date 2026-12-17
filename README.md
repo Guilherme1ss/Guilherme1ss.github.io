@@ -95,6 +95,8 @@ Lembre: números sempre inventados e sinalizados como tal; nada de nomes reais d
 - `{{nome}}` nos arquivos `modelo.html`: lugar onde o build põe uma parte gerada.
 - `<!--DADOS:nome-->`: vira o `<script>` com o conteúdo de `src/dados/nome.json`.
 - `<!--NAVEGACAO-->` em `conteudo/paginas/`: vira os links Anterior e Próximo.
+
+Os links Anterior e Próximo seguem a ordem Início → Sobre mim → Projetos → cada projeto → Contato (`corpo_index` em `src/build.py`). Duas exceções: o Próximo da página Projetos leva direto ao Contato, e o Anterior do Contato volta para Projetos.
 - `@pasta/arquivo` num `ordem.txt`: inclui `src/scripts/pasta/arquivo` naquele ponto.
 - `@fonte:arquivo.woff2` no CSS: aponta para `src/fontes/`.
 
