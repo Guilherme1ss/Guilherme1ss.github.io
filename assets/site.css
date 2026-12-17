@@ -10272,17 +10272,18 @@ html.tbc-preso body {
   background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 6%, var(--bg)), color-mix(in srgb, var(--ink) 16%, var(--bg)));
 }
 .afoto img {
-  width: 96%;
+  width: 122%;
+  left: 52%;
   filter: grayscale(1) contrast(1.06);
 }
 .afoto .pword {
   position: absolute;
   left: 50%;
-  bottom: 9%;
+  bottom: 12%;
   z-index: 1;
   transform: translateX(-50%) rotate(-4deg);
   white-space: nowrap;
-  font: 800 clamp(64px, 8vw, 112px) / 0.9 var(--display);
+  font: 800 clamp(56px, 7vw, 96px) / 0.9 var(--display);
   letter-spacing: -0.05em;
   text-transform: uppercase;
   color: var(--accent);
@@ -10303,7 +10304,7 @@ html.tbc-preso body {
   z-index: -1;
 }
 .cfoto::before {
-  background: var(--ink);
+  background: radial-gradient(circle at 62% 30%, #4a515c, #1c1f24 55%, #0e1012);
   clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%, 0 52%);
 }
 .cfoto::after {
@@ -10311,8 +10312,8 @@ html.tbc-preso body {
   clip-path: polygon(26% 0, 31% 0, 0 46%, 0 38.5%);
 }
 .cfoto img {
-  left: 56%;
-  width: 92%;
+  left: 58%;
+  width: 88%;
 }
 
 /* Início: texto e foto lado a lado, os dashboards logo abaixo */
