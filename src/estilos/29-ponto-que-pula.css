@@ -9,3 +9,8 @@
 .home .hero h1.vivo .hw {
   cursor: pointer;
 }
+/* os espaços entre as palavras separadas não podem sumir quando o Início volta a aparecer */
+.home .hero h1 .hpt,
+.home .hero h1 .hl {
+  white-space: pre-wrap;
+}
