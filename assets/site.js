@@ -4384,7 +4384,9 @@ if ($('#col-i')) {
   });
   if (h1.offsetParent !== null) armado = true;
 })();
-/* Números do Início: contam a partir do 0 toda vez que o Início abre (pedido do Guilherme em 17/12/2026) */
+/* Números do Início: contam a partir do 0 toda vez que o Início abre, mas só quando aparecem
+   de fato na tela. Se em 5 segundos ainda não foram vistos, contam sozinhos (pedidos do
+   Guilherme em 17/12/2026). */
 (() => {
   const dl = $('.home .stats');
   if (!dl) return;
@@ -4395,9 +4397,12 @@ if ($('#col-i')) {
     })
     .filter(Boolean);
   if (!nums.length) return;
-  const DUR = 1400;
+  const DUR = 1400,
+    ESPERA = 5000;
   let raf = 0,
+    timer = 0,
     armado = false,
+    forcado = false,
     visivel = false;
   const fim = () => nums.forEach((n) => (n.b.textContent = n.alvo + n.resto));
   const zera = () => nums.forEach((n) => (n.b.textContent = '0' + n.resto));
@@ -4414,39 +4419,88 @@ if ($('#col-i')) {
     raf = requestAnimationFrame(passo);
   };
   const go = () => {
-    if (document.hidden || !visivel) {
-      armado = true;
-      zera();
-      return;
-    }
-    armado = false;
+    if (!armado || document.hidden || !(visivel || forcado)) return;
+    armado = forcado = false;
+    clearTimeout(timer);
     conta();
   };
-  new IntersectionObserver((es) => {
-    visivel = es[es.length - 1].isIntersecting;
-    if (visivel && armado) go();
-  }).observe(dl);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && armado) go();
-  });
+  /* o Início abriu: zera, espera os números aparecerem e marca o prazo de 5 segundos */
+  const arma = () => {
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    armado = true;
+    forcado = false;
+    zera();
+    timer = setTimeout(() => {
+      forcado = true;
+      go();
+    }, ESPERA);
+    go();
+  };
+  const desarma = () => {
+    armado = forcado = false;
+    clearTimeout(timer);
+    cancelAnimationFrame(raf);
+    fim();
+  };
+  new IntersectionObserver(
+    (es) => {
+      visivel = es[es.length - 1].intersectionRatio >= 0.5;
+      go();
+    },
+    { threshold: [0, 0.5] }
+  ).observe(dl);
+  document.addEventListener('visibilitychange', go);
   addEventListener('pageshow', (e) => {
-    if (e.persisted) go();
+    if (e.persisted && dl.offsetParent !== null) arma();
   });
   let rota = dl.offsetParent !== null ? '' : '-';
   document.addEventListener('route', (e) => {
     const antes = rota;
     rota = e.detail;
-    if (rota === '' && antes !== '') go();
-    else if (rota !== '') {
-      armado = false;
-      cancelAnimationFrame(raf);
-      fim();
-    }
+    if (rota === '' && antes !== '') arma();
+    else if (rota !== '') desarma();
   });
-  if (dl.offsetParent !== null) {
+  if (dl.offsetParent !== null) arma();
+})();
+/* Início: a seção "Os projetos, de relance" entra com fade-in quando aparece na tela, toda vez
+   que o Início abre ou recarrega. Roda mesmo com "reduzir movimento" ligado no sistema (pedido
+   do Guilherme, 17/12/2026). O estilo fica em estilos/32-entrada-da-vitrine.css. */
+(() => {
+  const sec = $('.home #vitrine');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  let armado = false,
+    visivel = false;
+  const go = () => {
+    if (!armado || document.hidden || !visivel) return;
+    armado = false;
+    sec.classList.add('vit-in');
+  };
+  const arma = () => {
+    sec.classList.remove('vit-in');
+    sec.classList.add('vit-fora');
     armado = true;
-    zera();
-  }
+    requestAnimationFrame(() => requestAnimationFrame(go));
+  };
+  new IntersectionObserver(
+    (es) => {
+      visivel = es[es.length - 1].intersectionRatio >= 0.12;
+      go();
+    },
+    { threshold: [0, 0.12] }
+  ).observe(sec);
+  document.addEventListener('visibilitychange', go);
+  addEventListener('pageshow', (e) => {
+    if (e.persisted && sec.offsetParent !== null) arma();
+  });
+  let rota = sec.offsetParent !== null ? '' : '-';
+  document.addEventListener('route', (e) => {
+    const antes = rota;
+    rota = e.detail;
+    if (rota === '' && antes !== '') arma();
+    else if (rota !== '') armado = false;
+  });
+  if (sec.offsetParent !== null) arma();
 })();
 }/* v21: visualizador das páginas do PDF; v26: zoom na página em foco e anexos dos e-mails */
 {

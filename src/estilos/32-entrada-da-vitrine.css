@@ -1,0 +1,13 @@
+/* Início: fade-in da seção "Os projetos, de relance" quando ela aparece na tela
+   (scripts/site/17-entrada-da-vitrine.js). Sem a regra de "reduzir movimento", de propósito. */
+.home #vitrine.vit-fora {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.home #vitrine.vit-fora.vit-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s ease-out,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
