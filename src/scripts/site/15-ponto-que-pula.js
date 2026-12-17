@@ -31,11 +31,13 @@
     if (split) G.set(split.words, { clearProps: 'transform' });
   };
   const render = () => {
+    const tocando = !!intro;
     reset();
     if (split) split.revert();
     hpt.textContent = tr(pt[0]);
     hl.textContent = tr(pt[1]);
     split = vivo ? S.create([hpt, hl], { type: 'words', wordsClass: 'hw', tag: 'span' }) : null;
+    if (tocando) go();
   };
 
   /* lugar de pouso em cima de cada palavra, medido a partir do lugar do ponto */
@@ -62,7 +64,7 @@
   };
   const pulo = (tl, a, b, at, f, w) => {
     const dist = Math.hypot(b.x - a.x, b.y - a.y),
-      dur = 0.42 + (Math.min(dist, 600) / 600) * 0.3,
+      dur = 0.3 + (Math.min(dist, 600) / 600) * 0.22,
       alto = Math.min(a.y, b.y) - (f * 0.5 + Math.min(dist * 0.14, f * 0.7));
     tl.to(dot, { x: b.x, duration: dur, ease: 'none' }, at)
       .to(ball, { y: alto, duration: dur / 2, ease: 'power2.out' }, at)
@@ -82,10 +84,10 @@
     pts.push({ x: 0, y: 0 });
     G.set(dot, { x: pts[0].x });
     G.set(ball, { y: pts[0].y - f * 1.6, opacity: 0, transformOrigin: '50% 85%' });
-    const tl = (intro = G.timeline({ delay: 0.45, onComplete: () => (intro = null) }));
+    const tl = (intro = G.timeline({ delay: 0.35, onComplete: () => (intro = null) }));
     tl.to(ball, { opacity: 1, duration: 0.3, ease: 'none' }, 0)
-      .to(ball, { y: pts[0].y, duration: 0.65, ease: 'power2.in' }, 0);
-    let at = pouso(tl, 0.65, f, ws[0]);
+      .to(ball, { y: pts[0].y, duration: 0.5, ease: 'power2.in' }, 0);
+    let at = pouso(tl, 0.5, f, ws[0]);
     for (let i = 1; i < pts.length; i++) at = pulo(tl, pts[i - 1], pts[i], at, f, ws[i]);
     tl.to(ball, { scaleX: 1.12, scaleY: 0.9, duration: 0.12, ease: 'sine.inOut', yoyo: true, repeat: 1 }, at + 0.3);
   };
@@ -128,13 +130,38 @@
     if (w && !w.contains(e.relatedTarget) && !hop)
       G.to(w, { y: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
   });
-  const go = () => document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(play)));
+  /* roda quando o título aparece de fato na tela: ao carregar ou recarregar, ao voltar para o
+     Início, ao voltar pelo histórico e quando a aba ou a prévia fica visível */
+  let armado = false,
+    visivel = false;
+  const go = () => {
+    if (!vivo) return;
+    if (document.hidden || !visivel) {
+      armado = true;
+      return;
+    }
+    armado = false;
+    document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(play)));
+  };
+  new IntersectionObserver((es) => {
+    visivel = es[es.length - 1].isIntersecting;
+    if (visivel && armado) go();
+  }).observe(h1);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && armado) go();
+  });
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) go();
+  });
   let rota = h1.offsetParent !== null ? '' : '-';
   document.addEventListener('route', (e) => {
     const antes = rota;
     rota = e.detail;
     if (rota === '' && antes !== '') go();
-    else if (rota !== '') reset();
+    else if (rota !== '') {
+      armado = false;
+      reset();
+    }
   });
-  if (h1.offsetParent !== null) go();
+  if (h1.offsetParent !== null) armado = true;
 })();
