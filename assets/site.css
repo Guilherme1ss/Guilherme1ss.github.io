@@ -10164,3 +10164,9 @@ html.tbc-preso body {
     opacity: 0.85;
   }
 }
+/* setas e pontinhos do carrossel mais abaixo, para o card em destaque não encostar neles */
+@media (hover: hover) {
+  .oca-ctl {
+    margin-top: 52px;
+  }
+}
