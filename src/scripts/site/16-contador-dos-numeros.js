@@ -6,8 +6,9 @@
   if (!dl) return;
   const nums = $$('dt b', dl)
     .map((b) => {
-      const m = b.textContent.trim().match(/^(\d+)(.*)$/);
-      return m ? { b, alvo: +m[1], resto: m[2] } : null;
+      /* aceita um prefixo (como o "~" de "~2.000") e o separador de milhar do idioma */
+      const m = b.textContent.trim().match(/^(\D*?)(\d{1,3}(?:([.,])\d{3})+|\d+)(.*)$/);
+      return m ? { b, alvo: +m[2].replace(/[.,]/g, ''), pre: m[1], sep: m[3] || '', resto: m[4] } : null;
     })
     .filter(Boolean);
   if (!nums.length) return;
@@ -18,8 +19,9 @@
     armado = false,
     forcado = false,
     visivel = false;
-  const fim = () => nums.forEach((n) => (n.b.textContent = n.alvo + n.resto));
-  const zera = () => nums.forEach((n) => (n.b.textContent = '0' + n.resto));
+  const txt = (n, v) => n.pre + (n.sep ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, n.sep) : v) + n.resto;
+  const fim = () => nums.forEach((n) => (n.b.textContent = txt(n, n.alvo)));
+  const zera = () => nums.forEach((n) => (n.b.textContent = txt(n, 0)));
   const conta = () => {
     cancelAnimationFrame(raf);
     zera();
@@ -28,7 +30,7 @@
       /* o primeiro quadro pode trazer uma hora anterior a t0; sem o limite em 0 a conta dava número negativo */
       const p = Math.min(Math.max(0, (t - t0) / DUR), 1),
         e = 1 - Math.pow(1 - p, 3);
-      nums.forEach((n) => (n.b.textContent = Math.round(n.alvo * e) + n.resto));
+      nums.forEach((n) => (n.b.textContent = txt(n, Math.round(n.alvo * e))));
       if (p < 1) raf = requestAnimationFrame(passo);
     };
     raf = requestAnimationFrame(passo);
