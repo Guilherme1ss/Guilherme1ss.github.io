@@ -10116,7 +10116,7 @@ html.tbc-preso body {
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 /* Contato: a primeira dobra dividida ao meio, textos de um lado e a foto de estúdio do outro,
-   num círculo preto com só a cabeça saindo por cima */
+   num círculo em degradê de cinza (grafite em cima, quase preto embaixo) com só a cabeça saindo por cima */
 .bigph {
   position: relative;
   margin: 0;
@@ -10145,7 +10145,7 @@ html.tbc-preso body {
   aspect-ratio: 1;
   border-radius: 50%;
   z-index: -1;
-  background: #000;
+  background: linear-gradient(#454c54, #1a1d21);
 }
 .cfoto .pop {
   position: absolute;
