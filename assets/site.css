@@ -10192,3 +10192,18 @@ html.tbc-preso body {
     transform: none;
   }
 }
+.home .hero h1 .hdot,
+.home .hero h1 .hdot > span,
+.home .hero h1 .hw {
+  display: inline-block;
+}
+.home .hero h1 .hw {
+  transform-origin: 50% 100%;
+}
+.home .hero h1.vivo .hw {
+  cursor: pointer;
+}
+/* Números do Início contando: largura fixa por dígito */
+.stats dt b {
+  font-variant-numeric: tabular-nums;
+}

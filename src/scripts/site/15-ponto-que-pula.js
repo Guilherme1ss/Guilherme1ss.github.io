@@ -1,0 +1,167 @@
+/* Início: o ponto final do título pula palavra por palavra até o lugar dele toda vez que o
+   Início abre, e cada palavra reage quando é tocada. Roda mesmo com "reduzir movimento" ligado
+   no sistema (pedido do Guilherme, 17/12/2026). Usa GSAP e SplitText (assets/bibliotecas).
+   O título tem data-noi18n: a tradução dele é feita aqui, porque o SplitText separa as palavras. */
+(() => {
+  const h1 = $('#h-home'),
+    hpt = h1 && $('.hpt', h1),
+    hl = h1 && $('.hl', h1),
+    dot = h1 && $('.hdot', h1),
+    ball = dot && dot.firstElementChild;
+  if (!hpt || !hl || !ball) return;
+  const G = window.gsap,
+    S = window.SplitText,
+    vivo = !!(G && S),
+    pt = [hpt.textContent, hl.textContent],
+    en = () => document.documentElement.lang === 'en',
+    tr = (s) => (en() && (window.__I18N || {})[s]) || s;
+  if (vivo) {
+    G.registerPlugin(S);
+    h1.classList.add('vivo');
+  }
+  let split = null,
+    intro = null,
+    hop = null;
+
+  const reset = () => {
+    [intro, hop].forEach((t) => t && t.kill());
+    intro = hop = null;
+    if (!vivo) return;
+    G.set([dot, ball], { clearProps: 'transform,opacity' });
+    if (split) G.set(split.words, { clearProps: 'transform' });
+  };
+  const render = () => {
+    const tocando = !!intro;
+    reset();
+    if (split) split.revert();
+    hpt.textContent = tr(pt[0]);
+    hl.textContent = tr(pt[1]);
+    split = vivo ? S.create([hpt, hl], { type: 'words', wordsClass: 'hw', tag: 'span' }) : null;
+    if (tocando) go();
+  };
+
+  /* lugar de pouso em cima de cada palavra, medido a partir do lugar do ponto */
+  const fs = () => parseFloat(getComputedStyle(h1).fontSize);
+  const base = () => {
+    const r = dot.getBoundingClientRect();
+    return { cx: r.left + r.width / 2, top: r.top };
+  };
+  const spot = (w, b0, f) => {
+    const r = w.getBoundingClientRect(),
+      alta = /[A-ZÀ-Ýbdfhiklt0-9áàâãéêíóôõú]/.test(w.textContent);
+    return { x: r.left + r.width / 2 - b0.cx, y: r.top - b0.top - f * (alta ? 0.74 : 0.56) };
+  };
+
+  /* um pulo de a até b a partir de "at" na linha do tempo; devolve o momento do pouso */
+  const pouso = (tl, at, f, w) => {
+    tl.to(ball, { scaleX: 1.32, scaleY: 0.72, duration: 0.07, ease: 'power1.out' }, at).to(
+      ball,
+      { scaleX: 1, scaleY: 1, duration: 0.24, ease: 'power2.out' },
+      at + 0.07
+    );
+    if (w) tl.to(w, { y: f * 0.06, duration: 0.09, ease: 'power1.out', yoyo: true, repeat: 1 }, at);
+    return at;
+  };
+  const pulo = (tl, a, b, at, f, w) => {
+    const dist = Math.hypot(b.x - a.x, b.y - a.y),
+      dur = 0.3 + (Math.min(dist, 600) / 600) * 0.22,
+      alto = Math.min(a.y, b.y) - (f * 0.5 + Math.min(dist * 0.14, f * 0.7));
+    tl.to(dot, { x: b.x, duration: dur, ease: 'none' }, at)
+      .to(ball, { y: alto, duration: dur / 2, ease: 'power2.out' }, at)
+      .to(ball, { y: b.y, duration: dur / 2, ease: 'power2.in' }, at + dur / 2)
+      .to(ball, { scaleX: 0.9, scaleY: 1.12, duration: dur * 0.22, ease: 'power1.in' }, at + dur * 0.78);
+    return pouso(tl, at + dur, f, w);
+  };
+
+  const play = () => {
+    if (!vivo || h1.offsetParent === null || !split) return;
+    reset();
+    const ws = split.words,
+      f = fs(),
+      b0 = base();
+    if (ws.length < 2) return;
+    const pts = ws.map((w) => spot(w, b0, f));
+    pts.push({ x: 0, y: 0 });
+    G.set(dot, { x: pts[0].x });
+    G.set(ball, { y: pts[0].y - f * 1.6, opacity: 0, transformOrigin: '50% 85%' });
+    const tl = (intro = G.timeline({ delay: 0.35, onComplete: () => (intro = null) }));
+    tl.to(ball, { opacity: 1, duration: 0.3, ease: 'none' }, 0)
+      .to(ball, { y: pts[0].y, duration: 0.5, ease: 'power2.in' }, 0);
+    let at = pouso(tl, 0.5, f, ws[0]);
+    for (let i = 1; i < pts.length; i++) at = pulo(tl, pts[i - 1], pts[i], at, f, ws[i]);
+    tl.to(ball, { scaleX: 1.12, scaleY: 0.9, duration: 0.12, ease: 'sine.inOut', yoyo: true, repeat: 1 }, at + 0.3);
+  };
+
+  /* toque numa palavra: o ponto vai até ela, a palavra pula, e o ponto volta para o lugar */
+  const toque = (w) => {
+    if (intro) intro.progress(1);
+    if (hop) hop.progress(1);
+    const f = fs(),
+      b0 = base(),
+      p = spot(w, b0, f),
+      casa = { x: 0, y: 0 },
+      tl = (hop = G.timeline({ onComplete: () => (hop = null) }));
+    G.set(ball, { transformOrigin: '50% 85%' });
+    const at = pulo(tl, casa, p, 0, f, null);
+    tl.to(w, { y: -f * 0.2, duration: 0.2, ease: 'power2.out' }, at + 0.04)
+      .to(w, { y: 0, duration: 0.55, ease: 'bounce.out' }, at + 0.24)
+      .to(w, { rotation: -4, duration: 0.1, ease: 'sine.out', yoyo: true, repeat: 1 }, at + 0.04);
+    pulo(tl, p, casa, at + 0.12, f, null);
+  };
+
+  render();
+  document.addEventListener('idioma', render);
+  if (!vivo) return;
+  addEventListener('resize', () => {
+    if (intro) intro.progress(1);
+    if (hop) hop.progress(1);
+  });
+  h1.addEventListener('click', (e) => {
+    const w = e.target.closest('.hw'),
+      sel = getSelection();
+    if (w && (!sel || sel.isCollapsed)) toque(w);
+  });
+  h1.addEventListener('pointerover', (e) => {
+    const w = e.pointerType === 'mouse' && e.target.closest('.hw');
+    if (w && !intro && !hop) G.to(w, { y: -fs() * 0.05, duration: 0.2, ease: 'power2.out', overwrite: 'auto' });
+  });
+  h1.addEventListener('pointerout', (e) => {
+    const w = e.pointerType === 'mouse' && e.target.closest('.hw');
+    if (w && !w.contains(e.relatedTarget) && !hop)
+      G.to(w, { y: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+  });
+  /* roda quando o título aparece de fato na tela: ao carregar ou recarregar, ao voltar para o
+     Início, ao voltar pelo histórico e quando a aba ou a prévia fica visível */
+  let armado = false,
+    visivel = false;
+  const go = () => {
+    if (!vivo) return;
+    if (document.hidden || !visivel) {
+      armado = true;
+      return;
+    }
+    armado = false;
+    document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(play)));
+  };
+  new IntersectionObserver((es) => {
+    visivel = es[es.length - 1].isIntersecting;
+    if (visivel && armado) go();
+  }).observe(h1);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && armado) go();
+  });
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) go();
+  });
+  let rota = h1.offsetParent !== null ? '' : '-';
+  document.addEventListener('route', (e) => {
+    const antes = rota;
+    rota = e.detail;
+    if (rota === '' && antes !== '') go();
+    else if (rota !== '') {
+      armado = false;
+      reset();
+    }
+  });
+  if (h1.offsetParent !== null) armado = true;
+})();

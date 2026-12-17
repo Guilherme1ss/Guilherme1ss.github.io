@@ -139,10 +139,12 @@ def index(um_arquivo):
     capitulos = ler_json("conteudo", "linha_do_tempo.json")
     if um_arquivo:
         estilos = f"<style>{css(True)}</style>"
-        scripts = f"<script>{js_powerbi()}</script>\n<script>{js_site()}</script>"
+        libs = "".join(f"<script>{ler('bibliotecas', n)}</script>\n" for n in BIBLIOTECAS)
+        scripts = libs + f"<script>{js_powerbi()}</script>\n<script>{js_site()}</script>"
     else:
         estilos = '<link rel="stylesheet" href="assets/site.css">'
-        scripts = '<script src="assets/powerbi.js"></script>\n<script src="assets/site.js"></script>'
+        libs = "".join(f'<script src="assets/bibliotecas/{n}"></script>\n' for n in BIBLIOTECAS)
+        scripts = libs + '<script src="assets/powerbi.js"></script>\n<script src="assets/site.js"></script>'
     return preencher(
         ler("modelo.html"), titulo=site["titulo"], icones=ICONES, estilos=estilos, tema=ler("scripts", "tema.js"),
         corpo=corpo_index(site, projetos, capitulos),
@@ -173,6 +175,10 @@ def planilha(um_arquivo):
 
 # ---------- saída ----------
 
+# GSAP e SplitText (gsap.com), copiados do pacote gsap 3.15.1 do npm. Licença gratuita da GSAP.
+BIBLIOTECAS = ["gsap.min.js", "SplitText.min.js"]
+
+
 def gerar(um_arquivo=False):
     """Devolve {caminho relativo à raiz: conteúdo (str ou bytes)}."""
     saida = {
@@ -187,6 +193,8 @@ def gerar(um_arquivo=False):
         saida["assets/powerbi.js"] = js_powerbi()
         saida["assets/planilha.css"] = ler("planilha", "estilo.css")
         saida["assets/planilha.js"] = ler("planilha", "app.js")
+        for nome in BIBLIOTECAS:
+            saida["assets/bibliotecas/" + nome] = ler("bibliotecas", nome)
         for nome in sorted(os.listdir(caminho("fontes"))):
             saida["assets/fontes/" + nome] = open(caminho("fontes", nome), "rb").read()
     return saida

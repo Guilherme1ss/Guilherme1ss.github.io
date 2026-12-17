@@ -1,0 +1,11 @@
+.home .hero h1 .hdot,
+.home .hero h1 .hdot > span,
+.home .hero h1 .hw {
+  display: inline-block;
+}
+.home .hero h1 .hw {
+  transform-origin: 50% 100%;
+}
+.home .hero h1.vivo .hw {
+  cursor: pointer;
+}

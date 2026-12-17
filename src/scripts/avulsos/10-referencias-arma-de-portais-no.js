@@ -15,9 +15,11 @@
     const mix = (x, y, f) => x.map((v, i) => Math.round(v + (y[i] - v) * f)),
       rgb = (c, al) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + al + ')';
     function rim(g, cx, cy, R, t) {
+      /* mais pontos quando o portal cresce, para a borda não ficar em pedaços numa tela grande */
+      const n = Math.round(Math.min(360, Math.max(90, R / 5)));
       g.beginPath();
-      for (let i = 0; i <= 90; i++) {
-        const q = (i / 90) * TAU,
+      for (let i = 0; i <= n; i++) {
+        const q = (i / n) * TAU,
           r =
             R *
             (1 +
@@ -58,7 +60,7 @@
       g.globalCompositeOperation = 'lighter';
       g.lineCap = g.lineJoin = 'round';
       const N = 6,
-        S = 40,
+        S = Math.round(Math.min(160, Math.max(40, R / 6))),
         sg = g.createRadialGradient(cx, cy, 0, cx, cy, R);
       sg.addColorStop(0, rgb(CORE, 0.9));
       sg.addColorStop(0.55, rgb(mix(CORE, OUT, 0.5), 0.55));
@@ -89,10 +91,18 @@
       rim(g, cx, cy, R, t);
       g.strokeStyle = rgb(mix([215, 255, 190], [240, 248, 255], w), 0.9);
       g.lineWidth = Math.max(1, R * 0.045);
-      g.shadowColor = rgb(OUT, 1);
-      g.shadowBlur = Math.min(R * 0.2, 22);
-      g.stroke();
-      g.shadowBlur = 0;
+      /* sombra só no portal pequeno; no grande ela custa caro e trava a animação, então o brilho vem de um traço largo e transparente */
+      if (R < 90) {
+        g.shadowColor = rgb(OUT, 1);
+        g.shadowBlur = Math.min(R * 0.2, 22);
+        g.stroke();
+        g.shadowBlur = 0;
+      } else {
+        g.stroke();
+        g.strokeStyle = rgb(OUT, 0.35);
+        g.lineWidth = Math.max(6, R * 0.03);
+        g.stroke();
+      }
       for (const p of sp) {
         p.r += p.v;
         p.a += p.s;
@@ -172,13 +182,21 @@
         H = innerHeight,
         D = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)),
         g = fx.getContext('2d');
-      const fd = 1,
+      /* a tela cheia é desenhada numa resolução limitada: com zoom menor a janela tem mais pixels de CSS e o quadro ficava pesado demais */
+      const fd = Math.min(Math.min(2, devicePixelRatio || 1), Math.sqrt(1.1e6 / (W * H))),
         GT = 1.6,
         WT = 0.4;
-      fx.width = W;
-      fx.height = H;
-      fx.style.width = W + 'px';
-      fx.style.height = H + 'px';
+      /* o canvas fica do tamanho dos seus pixels e é esticado até a tela por um scale explícito: com zoom baixo o navegador às vezes mostrava o canvas no tamanho dos pixels, só num canto */
+      const cw = Math.max(1, Math.round(W * fd)),
+        ch = Math.max(1, Math.round(H * fd)),
+        sx = cw / W,
+        sy = ch / H;
+      fx.width = cw;
+      fx.height = ch;
+      fx.style.setProperty('width', cw + 'px', 'important');
+      fx.style.setProperty('height', ch + 'px', 'important');
+      fx.style.setProperty('transform-origin', '0 0', 'important');
+      fx.style.setProperty('transform', 'scale(' + W / cw + ',' + H / ch + ')', 'important');
       fx.classList.add('go');
       pl.classList.add('go');
       const s0 = performance.now();
@@ -188,7 +206,7 @@
           R = 26 + (D * 1.25 - 26) * f * f * f * f,
           w = Math.min(1, f * 1.15);
         if (f > 0.42) pl.classList.add('out');
-        g.setTransform(fd, 0, 0, fd, 0, 0);
+        g.setTransform(sx, 0, 0, sy, 0, 0);
         g.clearRect(0, 0, W, H);
         portal(g, cx, cy, R, e * 2.2 + (performance.now() - t0) / 1000, w);
         if (f >= 1) {
@@ -216,7 +234,10 @@
     a.addEventListener('focus', show);
     a.addEventListener('blur', hide);
     addEventListener('resize', () => {
-      if (pl.classList.contains('on') && !going) place();
+      if (pl.classList.contains('on') && !going) {
+        fit();
+        place();
+      }
     });
     addEventListener(
       'scroll',

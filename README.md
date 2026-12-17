@@ -41,6 +41,7 @@ src/
 ├── i18n/                 en.json (português → inglês) e iguais.txt (o que não muda em inglês)
 ├── planilha/             a versão em modo planilha (modelo, CSS, JS e dados)
 ├── erro404/              a página 404 (modelo, CSS e JS)
+├── bibliotecas/          GSAP e SplitText (gsap.com, pacote gsap 3.15.1), para o ponto que pula no título do Início
 └── fontes/               fonte Selawik (woff2)
 ```
 
