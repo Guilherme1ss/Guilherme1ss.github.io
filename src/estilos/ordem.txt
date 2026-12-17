@@ -31,3 +31,4 @@
 30-contador.css
 32-entrada-da-vitrine.css
 31-foto-grande.css
+33-destaque-no-hover.css
