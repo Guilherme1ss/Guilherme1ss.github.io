@@ -355,7 +355,6 @@
   "O site já acabou... ou não?": "The site is over... or is it?",
   "Quase lá...": "Almost there...",
   "Silêncio, vai começar.": "Quiet, it's about to start.",
-  "Com grandes bases de dados vêm grandes responsabilidades. Por isso, todos os números aqui são inventados.": "With great databases comes great responsibility. That's why every number here is made up.",
   "Abrir portal para a dimensão planilha": "Open portal to the spreadsheet dimension",
   "Para a melhor experiência, abra este site no computador.": "For the best experience, open this site on a computer.",
   "Fechar aviso": "Close notice",
@@ -798,5 +797,6 @@
   "35h+/mês": "35h+/month",
   "de trabalho manual eliminadas com automação, com até 80% menos tempo em cada processo": "of manual work cut with automation, up to 80% less time per process",
   "2 mil": "2,000",
-  "conversas por mês atendidas e encaminhadas pelo chatbot que montei": "conversations a month handled and routed by the chatbot I built"
+  "conversas por mês atendidas e encaminhadas pelo chatbot que montei": "conversations a month handled and routed by the chatbot I built",
+  "Com grandes bases de dados vêm grandes responsabilidades. Por isso, os números internos dos relatórios e dashboards são inventados.": "With great databases comes great responsibility. That's why the numbers inside the reports and dashboards are made up."
 }
