@@ -51,36 +51,45 @@
     linear-gradient(#000, #000) top / 100% 60% no-repeat;
 }
 .hfoto img {
-  width: 108%;
+  width: 100%;
 }
 
-/* Sobre mim: foto em preto e branco num painel, com uma palavra grande na frente */
+/* Sobre mim: janela em arco, colorida, com um contorno deslocado e uma grade de pontos */
 .afoto {
-  width: min(100%, 420px);
+  width: min(100%, 400px);
   aspect-ratio: 4 / 5;
+}
+.afoto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--accent);
+  border-radius: 999px 999px 24px 24px;
+  transform: translate(18px, 18px);
+}
+.afoto::after {
+  content: '';
+  position: absolute;
+  left: -34px;
+  top: 30%;
+  width: 96px;
+  height: 120px;
+  z-index: -2;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 38%, transparent) 1.6px, transparent 2.2px) 0 0 / 14px 14px;
+}
+.afoto .arco {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border-radius: 22px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 6%, var(--bg)), color-mix(in srgb, var(--ink) 16%, var(--bg)));
+  border-radius: 999px 999px 24px 24px;
+  background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--accent) 34%, var(--bg)), color-mix(in srgb, var(--accent) 12%, var(--bg)) 70%);
 }
 .afoto img {
-  top: 6%;
+  top: 11%;
   bottom: auto;
-  width: 122%;
-  left: 52%;
-  filter: grayscale(1) contrast(1.06);
-}
-.afoto .pword {
-  position: absolute;
-  left: 50%;
-  bottom: 12%;
-  z-index: 1;
-  transform: translateX(-50%) rotate(-4deg);
-  white-space: nowrap;
-  font: 800 clamp(56px, 7vw, 96px) / 0.9 var(--display);
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
-  color: var(--accent);
-  pointer-events: none;
+  width: 118%;
+  left: 51%;
 }
 
 /* Contato: painel em diagonal com uma faixa de cor */
@@ -105,8 +114,8 @@
   clip-path: polygon(26% 0, 31% 0, 0 46%, 0 38.5%);
 }
 .cfoto img {
-  left: 58%;
-  width: 88%;
+  left: 56%;
+  width: 104%;
 }
 
 /* Início: texto e foto lado a lado, os dashboards logo abaixo */
