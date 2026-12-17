@@ -1,4 +1,6 @@
-/* Números do Início: contam a partir do 0 toda vez que o Início abre (pedido do Guilherme em 17/12/2026) */
+/* Números do Início: contam a partir do 0 toda vez que o Início abre, mas só quando aparecem
+   de fato na tela e a página terminou de carregar. Se em 5 segundos (contados a partir do fim
+   do carregamento) ainda não foram vistos, contam sozinhos (pedidos do Guilherme em 17/12/2026). */
 (() => {
   const dl = $('.home .stats');
   if (!dl) return;
@@ -9,9 +11,12 @@
     })
     .filter(Boolean);
   if (!nums.length) return;
-  const DUR = 1400;
+  const DUR = 1400,
+    ESPERA = 5000;
   let raf = 0,
+    timer = 0,
     armado = false,
+    forcado = false,
     visivel = false;
   const fim = () => nums.forEach((n) => (n.b.textContent = n.alvo + n.resto));
   const zera = () => nums.forEach((n) => (n.b.textContent = '0' + n.resto));
@@ -28,37 +33,55 @@
     raf = requestAnimationFrame(passo);
   };
   const go = () => {
-    if (document.hidden || !visivel) {
-      armado = true;
-      zera();
-      return;
-    }
-    armado = false;
+    if (!PRONTO || !armado || document.hidden || !(visivel || forcado)) return;
+    armado = forcado = false;
+    clearTimeout(timer);
     conta();
   };
-  new IntersectionObserver((es) => {
-    visivel = es[es.length - 1].isIntersecting;
-    if (visivel && armado) go();
-  }).observe(dl);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && armado) go();
+  /* prazo de 5 segundos, que só começa a correr com a página carregada */
+  const inicia = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      forcado = true;
+      go();
+    }, ESPERA);
+    go();
+  };
+  /* o Início abriu: zera e espera a página carregar e os números aparecerem */
+  const arma = () => {
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    armado = true;
+    forcado = false;
+    zera();
+    if (PRONTO) inicia();
+  };
+  pronto.then(() => {
+    if (armado) inicia();
   });
+  const desarma = () => {
+    armado = forcado = false;
+    clearTimeout(timer);
+    cancelAnimationFrame(raf);
+    fim();
+  };
+  new IntersectionObserver(
+    (es) => {
+      visivel = es[es.length - 1].intersectionRatio >= 0.5;
+      go();
+    },
+    { threshold: [0, 0.5] }
+  ).observe(dl);
+  document.addEventListener('visibilitychange', go);
   addEventListener('pageshow', (e) => {
-    if (e.persisted) go();
+    if (e.persisted && dl.offsetParent !== null) arma();
   });
   let rota = dl.offsetParent !== null ? '' : '-';
   document.addEventListener('route', (e) => {
     const antes = rota;
     rota = e.detail;
-    if (rota === '' && antes !== '') go();
-    else if (rota !== '') {
-      armado = false;
-      cancelAnimationFrame(raf);
-      fim();
-    }
+    if (rota === '' && antes !== '') arma();
+    else if (rota !== '') desarma();
   });
-  if (dl.offsetParent !== null) {
-    armado = true;
-    zera();
-  }
+  if (dl.offsetParent !== null) arma();
 })();

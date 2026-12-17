@@ -15,3 +15,4 @@
 14-explosao-de-vendas-replica-da.js
 15-ponto-que-pula.js
 16-contador-dos-numeros.js
+17-entrada-da-vitrine.js

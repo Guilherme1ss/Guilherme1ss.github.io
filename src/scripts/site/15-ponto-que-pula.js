@@ -130,8 +130,10 @@
     if (w && !w.contains(e.relatedTarget) && !hop)
       G.to(w, { y: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
   });
-  /* roda quando o título aparece de fato na tela: ao carregar ou recarregar, ao voltar para o
-     Início, ao voltar pelo histórico e quando a aba ou a prévia fica visível */
+  /* roda quando o título aparece de fato na tela e a página terminou de carregar: ao carregar
+     ou recarregar, ao voltar para o Início, ao voltar pelo histórico e quando a aba ou a prévia
+     fica visível. Enquanto espera o carregamento, o ponto fica escondido para não aparecer parado
+     e depois sumir. */
   let armado = false,
     visivel = false;
   const go = () => {
@@ -141,7 +143,7 @@
       return;
     }
     armado = false;
-    document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(play)));
+    pronto.then(() => requestAnimationFrame(() => requestAnimationFrame(play)));
   };
   new IntersectionObserver((es) => {
     visivel = es[es.length - 1].isIntersecting;
@@ -163,5 +165,8 @@
       reset();
     }
   });
-  if (h1.offsetParent !== null) armado = true;
+  if (h1.offsetParent !== null) {
+    armado = true;
+    if (split && split.words.length >= 2) G.set(ball, { opacity: 0 });
+  }
 })();

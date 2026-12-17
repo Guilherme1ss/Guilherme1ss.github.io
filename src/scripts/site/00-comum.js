@@ -25,6 +25,28 @@ const rng = (s) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
+/* Página pronta: carregou por inteiro (evento load), as fontes estão prontas e as imagens do
+   topo do Início já foram decodificadas. As animações do Início só começam depois disso
+   (pedido do Guilherme, 17/12/2026). Se fontes ou imagens travarem, segue 3 s depois do load. */
+let PRONTO = false;
+const pronto = (
+  document.readyState === 'complete'
+    ? Promise.resolve()
+    : new Promise((ok) => addEventListener('load', ok, { once: true }))
+)
+  .then(() =>
+    Promise.race([
+      Promise.all([
+        document.fonts ? document.fonts.ready : 0,
+        ...$$('.home .hero img').map((i) => (i.decode ? i.decode().catch(() => 0) : 0)),
+      ]),
+      new Promise((ok) => setTimeout(ok, 3000)),
+    ])
+  )
+  .then(() => {
+    PRONTO = true;
+  });
+
 /* rotas */
 const SECS = {
   casos: 'projetos',
