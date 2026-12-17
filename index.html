@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=067d5afdba">
+<link rel="stylesheet" href="assets/site.css?v=33eeb66f8e">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
   <section class="story"><div class="rv"><h2>O problema</h2><p>O estoque de seminovos é o maior capital parado da operação. Giro, idade, margem e participação de mercado viviam em relatórios separados, e ninguém conseguia dizer de uma vez se o estoque estava saudável e onde agir primeiro.</p></div><div class="rv"><h2>O que eu construí</h2><p>Um dashboard em Power BI, lido direto do BigQuery, que dá a cada família de veículo uma nota de 0 a 100 e junta as notas numa nota do estoque inteiro. São sete telas de análise e duas de detalhe, com layout desenhado no Figma.</p></div></section><section class="blk live rv"><h2>O dashboard, ao vivo</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><p class="dl">A estrutura é a do dashboard real. Todos os números são inventados. Clique numa barra, linha ou célula para filtrar a página, dê dois cliques para abrir o detalhe carro a carro e passe o mouse para ver os números. Enquanto você não mexe, a demonstração navega sozinha.</p><div class="pbhost" data-rep="saude"><p class="pbload">Carregando o dashboard…</p></div><p class="pbcta"><a class="btn ghost" href="#/painel/saude">Abrir em tela cheia</a><span class="dl">No celular, gire a tela para ver melhor.</span></p></section><section class="blk rv"><h2>Monte a nota você mesmo</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><div class="demo split" id="calc" data-i18n-own>
   <div><p class="dl" id="calc-t">Mova a nota de cada pilar e veja a nota e a faixa mudarem.</p><div class="ctrls" id="calc-s"></div></div>
   <div class="res"><div class="big" id="calc-v">0</div><div class="cls" id="calc-c">&nbsp;</div><div class="stack" id="calc-b"></div><div class="legend" id="calc-k"></div><div class="bands" id="calc-f"></div></div>
-</div></section><section class="blk rv"><h2>Como funciona</h2><ul class="how"><li>Quatro pilares com peso: liquidez 35%, capital 30%, mercado 20% e rentabilidade 15%.</li><li>Cada família ganha uma nota, e a nota geral pondera as notas pelo valor em estoque.</li><li>Cinco faixas, de Crítico a Saudável, definem a cor e o alerta de cada visual.</li><li>Qualquer número abre até o carro, pelo chassi, com dois cliques.</li></ul></section><section class="blk change rv"><h2>O que muda</h2><p>Em vez de números soltos, o gestor começa a semana com uma lista: as famílias que mais puxam a nota para baixo, a ação sugerida para cada uma e os carros que explicam o problema.</p></section><section class="blk rv"><h2>O código</h2><p class="dl">Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.</p><div class="viewer"><div class="vbar"><div class="tabs" role="tablist" aria-label="Arquivos"><button type="button" role="tab" id="ct-saude-0" aria-controls="cp-saude-0" aria-selected="true" tabindex="0">medidas.dax</button><button type="button" role="tab" id="ct-saude-1" aria-controls="cp-saude-1" aria-selected="false" tabindex="-1">estoque_familia.sql</button></div><button type="button" class="copy">Copiar</button></div><div class="cpane long" role="tabpanel" id="cp-saude-0" aria-labelledby="ct-saude-0"><pre class="code"><code><span class="ln">Carros em Estoque =</span>
+</div></section><section class="blk rv"><h2>Como funciona</h2><ul class="how"><li>Quatro pilares com peso: liquidez 35%, capital 30%, mercado 20% e rentabilidade 15%.</li><li>Cada família ganha uma nota, e a nota geral pondera as notas pelo valor em estoque.</li><li>Cinco faixas, de Crítico a Saudável, definem a cor e o alerta de cada visual.</li><li>Qualquer número abre até o carro, pelo chassi, com dois cliques.</li></ul></section><section class="blk change rv"><h2>O que muda</h2><p>Em vez de números soltos, o gestor começa a semana com uma lista: as famílias que mais puxam a nota para baixo, a ação sugerida para cada uma e os carros que explicam o problema.</p></section><section class="blk rv"><h2>O código</h2><p class="dl">Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.</p><div class="viewer"><div class="vbar"><div class="tabs" role="tablist" aria-label="Arquivos"><button type="button" role="tab" id="ct-saude-0" aria-controls="cp-saude-0" aria-selected="true" tabindex="0">medidas.dax</button><button type="button" role="tab" id="ct-saude-1" aria-controls="cp-saude-1" aria-selected="false" tabindex="-1">impacto.dax</button><button type="button" role="tab" id="ct-saude-2" aria-controls="cp-saude-2" aria-selected="false" tabindex="-1">estoque_familia.sql</button></div><button type="button" class="copy">Copiar</button></div><div class="cpane long" role="tabpanel" id="cp-saude-0" aria-labelledby="ct-saude-0"><pre class="code"><code><span class="ln">Carros em Estoque =</span>
 <span class="ln"><span class="f">CALCULATE</span> (</span>
 <span class="ln">    <span class="f">DISTINCTCOUNT</span> ( Estoque[Chassi] ),</span>
 <span class="ln">    Estoque[Situacao] <span class="k">IN</span> { <span class="s">&quot;Disponível&quot;</span>, <span class="s">&quot;Em preparação&quot;</span> }</span>
@@ -119,7 +119,63 @@
 <span class="ln">        I &gt;= <span class="n">30</span>, <span class="s">&quot;Risco&quot;</span>,</span>
 <span class="ln">        <span class="s">&quot;Crítico&quot;</span></span>
 <span class="ln">    )</span>
-</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 68 linhas</button></div><div class="cpane long" role="tabpanel" id="cp-saude-1" aria-labelledby="ct-saude-1" hidden><pre class="code"><code><span class="ln"><span class="k">WITH</span> posicao <span class="k">AS</span> (</span>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 68 linhas</button></div><div class="cpane long" role="tabpanel" id="cp-saude-1" aria-labelledby="ct-saude-1" hidden><pre class="code"><code><span class="ln">Índice da Seleção =</span>
+<span class="ln"><span class="f">CALCULATE</span> ( [Índice Geral], <span class="f">ALLSELECTED</span> ( Familia ) )</span>
+<span class="ln"></span>
+<span class="ln">% na Seleção =</span>
+<span class="ln"><span class="f">DIVIDE</span> ( [Valor em Estoque], <span class="f">CALCULATE</span> ( [Valor em Estoque], <span class="f">ALLSELECTED</span> ( Familia ) ) )</span>
+<span class="ln"></span>
+<span class="ln">Impacto no Índice =</span>
+<span class="ln"><span class="f">IF</span> (</span>
+<span class="ln">    <span class="k">NOT</span> <span class="f">ISBLANK</span> ( [Valor em Estoque] ),</span>
+<span class="ln">    [% na Seleção] * ( [Índice da Família] - [Índice da Seleção] )</span>
+<span class="ln">)</span>
+<span class="ln"></span>
+<span class="ln">% em Risco ou Crítico =</span>
+<span class="ln"><span class="f">DIVIDE</span> (</span>
+<span class="ln">    <span class="f">CALCULATE</span> ( [Valor em Estoque], Classe[Classe] <span class="k">IN</span> { <span class="s">&quot;Risco&quot;</span>, <span class="s">&quot;Crítico&quot;</span> } ),</span>
+<span class="ln">    [Valor em Estoque]</span>
+<span class="ln">)</span>
+<span class="ln"></span>
+<span class="ln">Semana Anterior =</span>
+<span class="ln"><span class="k">VAR</span> Ano = <span class="f">YEAR</span> ( <span class="f">TODAY</span> () )</span>
+<span class="ln"><span class="k">VAR</span> Semana = <span class="f">WEEKNUM</span> ( <span class="f">TODAY</span> (), <span class="n">2</span> )</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">IF</span> ( Semana &lt;&gt; <span class="n">1</span>, Ano * <span class="n">100</span> + Semana - <span class="n">1</span>, ( Ano - <span class="n">1</span> ) * <span class="n">100</span> + <span class="f">WEEKNUM</span> ( <span class="f">DATE</span> ( Ano - <span class="n">1</span>, <span class="n">12</span>, <span class="n">31</span> ), <span class="n">2</span> ) )</span>
+<span class="ln"></span>
+<span class="ln">Índice Semana Anterior =</span>
+<span class="ln"><span class="k">VAR</span> S = [Semana Anterior]</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( FotoSemanal[Indice] ), <span class="f">REMOVEFILTERS</span> (), FotoSemanal[Semana] = S )</span>
+<span class="ln"></span>
+<span class="ln">Δ Índice =</span>
+<span class="ln"><span class="k">VAR</span> Antes = [Índice Semana Anterior]</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">IF</span> (</span>
+<span class="ln">        <span class="k">NOT</span> <span class="f">ISBLANK</span> ( Antes ) &amp;&amp; <span class="k">NOT</span> <span class="f">ISBLANK</span> ( [Valor em Estoque] ),</span>
+<span class="ln">        <span class="f">ROUND</span> ( [Índice Geral], <span class="n">1</span> ) - <span class="f">ROUND</span> ( Antes, <span class="n">1</span> )</span>
+<span class="ln">    )</span>
+<span class="ln"></span>
+<span class="ln">Δ Índice Texto =</span>
+<span class="ln"><span class="k">VAR</span> D = [Δ Índice]</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">IF</span> (</span>
+<span class="ln">        <span class="f">ISBLANK</span> ( D ),</span>
+<span class="ln">        <span class="s">&quot;— vs semana anterior&quot;</span>,</span>
+<span class="ln">        <span class="f">IF</span> ( D &gt;= <span class="n">0</span>, <span class="s">&quot;▲ +&quot;</span>, <span class="s">&quot;▼ −&quot;</span> ) &amp; <span class="f">FORMAT</span> ( <span class="f">ABS</span> ( D ), <span class="s">&quot;0.0&quot;</span> ) &amp; <span class="s">&quot; vs semana anterior&quot;</span></span>
+<span class="ln">    )</span>
+<span class="ln"></span>
+<span class="ln">Cor da Classe =</span>
+<span class="ln"><span class="f">SWITCH</span> (</span>
+<span class="ln">    <span class="f">SELECTEDVALUE</span> ( Classe[Classe] ),</span>
+<span class="ln">    <span class="s">&quot;Saudável&quot;</span>, <span class="s">&quot;#12A46B&quot;</span>,</span>
+<span class="ln">    <span class="s">&quot;Regular&quot;</span>, <span class="s">&quot;#6BCB9D&quot;</span>,</span>
+<span class="ln">    <span class="s">&quot;Atenção&quot;</span>, <span class="s">&quot;#D4A21A&quot;</span>,</span>
+<span class="ln">    <span class="s">&quot;Risco&quot;</span>, <span class="s">&quot;#E88A91&quot;</span>,</span>
+<span class="ln">    <span class="s">&quot;Crítico&quot;</span>, <span class="s">&quot;#D9434E&quot;</span>,</span>
+<span class="ln">    <span class="s">&quot;#8C8C8C&quot;</span></span>
+<span class="ln">)</span>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 56 linhas</button></div><div class="cpane long" role="tabpanel" id="cp-saude-2" aria-labelledby="ct-saude-2" hidden><pre class="code"><code><span class="ln"><span class="k">WITH</span> posicao <span class="k">AS</span> (</span>
 <span class="ln">  <span class="k">SELECT</span></span>
 <span class="ln">    chassi,</span>
 <span class="ln">    familia,</span>
@@ -175,7 +231,7 @@
   <div class="stage" role="tabpanel" aria-live="polite"><p class="note" id="cs-n"></p><div id="cs-b"></div></div>
   <div class="nav"><button type="button" id="cs-p">Voltar</button><button type="button" id="cs-x">Avançar</button></div>
   <template id="cs-sql"><pre class="code"><code><span class="ln"><span class="k">SELECT</span></span><span class="ln">  praca,</span><span class="ln">  <span class="f">COUNT</span>(*) <span class="k">AS</span> carros,</span><span class="ln">  <span class="f">COUNTIF</span>(idade_dias &gt; <span class="n">60</span>) <span class="k">AS</span> carros_60,</span><span class="ln">  <span class="f">ROUND</span>(<span class="f">SAFE_DIVIDE</span>(<span class="f">COUNTIF</span>(idade_dias &gt; <span class="n">60</span>), <span class="f">COUNT</span>(*)) * <span class="n">100</span>, <span class="n">1</span>) <span class="k">AS</span> pct_60</span><span class="ln"><span class="k">FROM</span> posicao_estoque</span><span class="ln"><span class="k">WHERE</span> dt_posicao = <span class="f">DATE_SUB</span>(<span class="f">CURRENT_DATE</span>(), <span class="k">INTERVAL</span> <span class="n">1</span> <span class="k">DAY</span>)</span><span class="ln"><span class="k">GROUP BY</span> praca</span><span class="ln"><span class="k">ORDER BY</span> pct_60 <span class="k">DESC</span></span></code></pre></template>
-</section></div><section class="blk rv"><h2>Como funciona</h2><ul class="how"><li>A posição diária vira faixas de idade por praça e loja, com a variação de sete dias.</li><li>Um mapa de calor cruza praça e semana para mostrar onde o problema cresce.</li><li>Um duplo clique numa loja abre a lista de placas.</li><li>Uma versão em Excel atende quem não usa Power BI.</li></ul></section><section class="blk change rv"><h2>O que muda</h2><p>O gestor de cada praça vê no mesmo dia onde passou do limite e abre a lista de placas para agir, sem esperar o fechamento do mês.</p></section><section class="blk rv"><h2>O código</h2><p class="dl">Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.</p><div class="viewer"><div class="vbar"><div class="tabs" role="tablist" aria-label="Arquivos"><button type="button" role="tab" id="ct-aging-0" aria-controls="cp-aging-0" aria-selected="true" tabindex="0">aging_faixas.sql</button></div><button type="button" class="copy">Copiar</button></div><div class="cpane long" role="tabpanel" id="cp-aging-0" aria-labelledby="ct-aging-0"><pre class="code"><code><span class="ln"><span class="k">WITH</span> base <span class="k">AS</span> (</span>
+</section></div><section class="blk rv"><h2>Como funciona</h2><ul class="how"><li>A posição diária vira faixas de idade por praça e loja, com a variação de sete dias.</li><li>Um mapa de calor cruza praça e semana para mostrar onde o problema cresce.</li><li>Um duplo clique numa loja abre a lista de placas.</li><li>Uma versão em Excel atende quem não usa Power BI.</li></ul></section><section class="blk change rv"><h2>O que muda</h2><p>O gestor de cada praça vê no mesmo dia onde passou do limite e abre a lista de placas para agir, sem esperar o fechamento do mês.</p></section><section class="blk rv"><h2>O código</h2><p class="dl">Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.</p><div class="viewer"><div class="vbar"><div class="tabs" role="tablist" aria-label="Arquivos"><button type="button" role="tab" id="ct-aging-0" aria-controls="cp-aging-0" aria-selected="true" tabindex="0">aging_faixas.sql</button><button type="button" role="tab" id="ct-aging-1" aria-controls="cp-aging-1" aria-selected="false" tabindex="-1">medidas.dax</button></div><button type="button" class="copy">Copiar</button></div><div class="cpane long" role="tabpanel" id="cp-aging-0" aria-labelledby="ct-aging-0"><pre class="code"><code><span class="ln"><span class="k">WITH</span> base <span class="k">AS</span> (</span>
 <span class="ln">  <span class="k">SELECT</span></span>
 <span class="ln">    dt_posicao,</span>
 <span class="ln">    regional,</span>
@@ -215,31 +271,164 @@
 <span class="ln">  carros - <span class="f">LAG</span>(carros, <span class="n">7</span>) <span class="k">OVER</span> (<span class="k">PARTITION BY</span> regional, faixa <span class="k">ORDER BY</span> dt_posicao) <span class="k">AS</span> variacao_7d</span>
 <span class="ln"><span class="k">FROM</span> por_dia</span>
 <span class="ln"><span class="k">ORDER BY</span> dt_posicao <span class="k">DESC</span>, regional, faixa</span>
-</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 40 linhas</button></div></div></section>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 40 linhas</button></div><div class="cpane long" role="tabpanel" id="cp-aging-1" aria-labelledby="ct-aging-1" hidden><pre class="code"><code><span class="ln"><span class="f">Carros</span> (média dos dias) =</span>
+<span class="ln"><span class="f">AVERAGEX</span> ( <span class="f">VALUES</span> ( Aging[Data] ), <span class="f">CALCULATE</span> ( <span class="f">COUNTROWS</span> ( Aging ) ) )</span>
+<span class="ln"></span>
+<span class="ln">R$ Parado =</span>
+<span class="ln"><span class="f">AVERAGEX</span> ( <span class="f">VALUES</span> ( Aging[Data] ), <span class="f">CALCULATE</span> ( <span class="f">SUM</span> ( Aging[Valor] ) ) )</span>
+<span class="ln"></span>
+<span class="ln">Aging Médio =</span>
+<span class="ln"><span class="f">AVERAGEX</span> (</span>
+<span class="ln">    <span class="f">VALUES</span> ( Aging[Data] ),</span>
+<span class="ln">    <span class="f">CALCULATE</span> ( <span class="f">DIVIDE</span> ( <span class="f">SUMX</span> ( Aging, Aging[Valor] * Aging[Dias] ), <span class="f">SUM</span> ( Aging[Valor] ) ) )</span>
+<span class="ln">)</span>
+<span class="ln"></span>
+<span class="ln">% do R$ na Faixa =</span>
+<span class="ln"><span class="f">DIVIDE</span> ( [R$ Parado], <span class="f">CALCULATE</span> ( [R$ Parado], <span class="f">ALLSELECTED</span> ( Aging[Faixa], Aging[OrdemFaixa] ) ) )</span>
+<span class="ln"></span>
+<span class="ln">% dos Carros Acima de <span class="n">60</span> Dias =</span>
+<span class="ln"><span class="f">AVERAGEX</span> (</span>
+<span class="ln">    <span class="f">VALUES</span> ( Aging[Data] ),</span>
+<span class="ln">    <span class="k">VAR</span> Total = <span class="f">CALCULATE</span> ( <span class="f">COUNTROWS</span> ( Aging ), <span class="f">REMOVEFILTERS</span> ( Aging[Faixa], Aging[OrdemFaixa] ) )</span>
+<span class="ln">    <span class="k">VAR</span> Acima = <span class="f">CALCULATE</span> ( <span class="f">COUNTROWS</span> ( Aging ), <span class="f">REMOVEFILTERS</span> ( Aging[Faixa], Aging[OrdemFaixa] ), Aging[Dias] &gt; <span class="n">60</span> )</span>
+<span class="ln">    <span class="k">RETURN</span> <span class="f">DIVIDE</span> ( Acima + <span class="n">0</span>, Total )</span>
+<span class="ln">)</span>
+<span class="ln"></span>
+<span class="ln">% <span class="n">60</span>+ no Último Dia =</span>
+<span class="ln"><span class="k">VAR</span> D = <span class="f">MAX</span> ( Aging[Data] )</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">CALCULATE</span> ( [% dos Carros Acima de <span class="n">60</span> Dias], Aging[Data] = D )</span>
+<span class="ln"></span>
+<span class="ln">% <span class="n">60</span>+ uma Semana Antes =</span>
+<span class="ln"><span class="k">VAR</span> D = <span class="f">MAX</span> ( Aging[Data] )</span>
+<span class="ln"><span class="k">VAR</span> Antes = <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( Aging[Data] ), <span class="f">REMOVEFILTERS</span> ( Aging[Data], Aging[Semana] ), Aging[Data] &lt;= D - <span class="n">7</span> )</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">IF</span> (</span>
+<span class="ln">        <span class="k">NOT</span> <span class="f">ISBLANK</span> ( Antes ),</span>
+<span class="ln">        <span class="f">CALCULATE</span> ( [% dos Carros Acima de <span class="n">60</span> Dias], <span class="f">REMOVEFILTERS</span> ( Aging[Data], Aging[Semana] ), Aging[Data] = Antes )</span>
+<span class="ln">    )</span>
+<span class="ln"></span>
+<span class="ln">Comparação <span class="n">60</span>+ =</span>
+<span class="ln"><span class="k">VAR</span> Hoje = [% <span class="n">60</span>+ no Último Dia]</span>
+<span class="ln"><span class="k">VAR</span> Antes = [% <span class="n">60</span>+ uma Semana Antes]</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">IF</span> (</span>
+<span class="ln">        <span class="f">ISBLANK</span> ( Hoje ) || <span class="f">ISBLANK</span> ( Antes ),</span>
+<span class="ln">        <span class="s">&quot;— vs semana anterior&quot;</span>,</span>
+<span class="ln">        <span class="f">IF</span> ( Hoje - Antes &gt;= <span class="n">0</span>, <span class="s">&quot;▲ &quot;</span>, <span class="s">&quot;▼ &quot;</span> )</span>
+<span class="ln">            &amp; <span class="f">FORMAT</span> ( <span class="f">ABS</span> ( Hoje - Antes ) * <span class="n">100</span>, <span class="s">&quot;0.0&quot;</span>, <span class="s">&quot;pt-BR&quot;</span> ) &amp; <span class="s">&quot; p.p. vs semana anterior&quot;</span></span>
+<span class="ln">    )</span>
+<span class="ln"></span>
+<span class="ln">Cor da Comparação <span class="n">60</span>+ =</span>
+<span class="ln"><span class="k">VAR</span> Hoje = [% <span class="n">60</span>+ no Último Dia]</span>
+<span class="ln"><span class="k">VAR</span> Antes = [% <span class="n">60</span>+ uma Semana Antes]</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">SWITCH</span> (</span>
+<span class="ln">        <span class="k">TRUE</span> (),</span>
+<span class="ln">        <span class="f">ISBLANK</span> ( Hoje ) || <span class="f">ISBLANK</span> ( Antes ), <span class="s">&quot;#9A9A9A&quot;</span>,</span>
+<span class="ln">        <span class="f">ABS</span> ( <span class="f">DIVIDE</span> ( Hoje - Antes, Antes ) ) &lt; <span class="n">0.01</span>, <span class="s">&quot;#D4A21A&quot;</span>,</span>
+<span class="ln">        Hoje &gt; Antes, <span class="s">&quot;#D9434E&quot;</span>,</span>
+<span class="ln">        <span class="s">&quot;#0E8A5A&quot;</span></span>
+<span class="ln">    )</span>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 59 linhas</button></div></div></section>
   
 <p class="flagend"><svg class="flg" viewBox="0 0 24 24" aria-hidden="true"><path class="flp" d="M5 21V3"/><rect x="6.0" y="4" width="3.5" height="3" class="fk"/><rect x="9.5" y="4" width="3.5" height="3"/><rect x="13.0" y="4" width="3.5" height="3" class="fk"/><rect x="16.5" y="4" width="3.5" height="3"/><rect x="6.0" y="7" width="3.5" height="3"/><rect x="9.5" y="7" width="3.5" height="3" class="fk"/><rect x="13.0" y="7" width="3.5" height="3"/><rect x="16.5" y="7" width="3.5" height="3" class="fk"/><rect x="6.0" y="10" width="3.5" height="3" class="fk"/><rect x="9.5" y="10" width="3.5" height="3"/><rect x="13.0" y="10" width="3.5" height="3" class="fk"/><rect x="16.5" y="10" width="3.5" height="3"/></svg><span>Bandeirada! Você chegou ao fim deste projeto.</span></p><nav class="pg" aria-label="Sequência do portfólio"><a class="pgp" href="#/p/saude"><span>Anterior</span>Nota do estoque, de 0 a 100</a><a class="pgn" href="#/p/esteira"><span>Próximo</span>Esteira de entrada: dashboard diário e relatório semanal</a></nav>
 </article><article class="ppage page" data-route="p/esteira" hidden aria-labelledby="h-esteira">
   <p class="crumb step"><span>Estoque de seminovos</span><span aria-hidden="true">·</span><span>Projeto 3 de 14</span></p>
   <header class="phead"><p class="cat">Dashboards</p><h1 id="h-esteira" tabindex="-1">Esteira de entrada: dashboard diário e relatório semanal</h1><p class="lead">Os seminovos comprados que ainda não chegaram ao pátio: um dashboard diário para acompanhar a fila e um relatório por e-mail toda semana, geral e por regional.</p><p class="tools">Power BI, Power Query, BigQuery, Python, pandas, PDF e e-mail</p><p class="when"><span>Quando</span>Nov. a dez. 2026 · Planejamento comercial</p>
   <ul class="facts"><li>Dashboard completo para explorar, com dados inventados</li><li>Versão geral e uma por regional</li><li>Nada sai sem passar pela validação</li></ul><p class="princ"><span>Princípios de design</span>A visão geral mostra num relance quantos carros estão na fila e quantos passaram de 30 dias, e a página de carros críticos mostra só as exceções. O relatório abre com a manchete da semana, antes dos gráficos.</p><p class="cta"><a class="btn" href="#/painel/esteira">Explorar o dashboard completo</a></p></header>
-  <section class="story"><div class="rv"><h2>O problema</h2><p>Os seminovos comprados podiam passar dias na fila antes de chegar ao pátio sem ninguém ver quais estavam atrasados. Avisar cada regional era trabalho manual, com o risco de mandar a placa errada para a pessoa errada.</p></div><div class="rv"><h2>O que eu construí</h2><p>Duas peças sobre a mesma fila. Um dashboard em Power BI acompanha cada carro da compra até o pátio. Uma rotina em Python consulta o BigQuery, valida os dados e escreve o relatório em PDF, geral e por regional, com cada e-mail pronto para conferir e enviar.</p></div></section><section class="part rv" id="pt-fila"><p class="pk">Parte 1 de 2</p><h2>O dashboard diário da fila</h2><p class="plead">Os seminovos comprados que ainda não chegaram ao pátio, num dashboard diário: quantos são, há quanto tempo esperam e em que loja estão.</p></section><section class="blk live rv"><h2>O dashboard, ao vivo</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><p class="dl">A estrutura é a do dashboard real. Todos os números são inventados. Clique numa barra, linha ou célula para filtrar a página, dê dois cliques para abrir o detalhe carro a carro e passe o mouse para ver os números. Enquanto você não mexe, a demonstração navega sozinha.</p><div class="pbhost" data-rep="esteira"><p class="pbload">Carregando o dashboard…</p></div><p class="pbcta"><a class="btn ghost" href="#/painel/esteira">Abrir em tela cheia</a><span class="dl">No celular, gire a tela para ver melhor.</span></p></section><section class="blk rv"><h2>Como funciona</h2><ul class="how"><li>A visão geral mostra quantos carros estão na fila e quantos passaram de 30 dias.</li><li>A página de lojas compara a espera entre as lojas.</li><li>O fluxo mostra quantos carros entram e saem da fila por dia.</li><li>A página de carros críticos lista as placas que esperam há mais tempo.</li></ul></section><section class="blk change rv"><h2>O que muda</h2><p>A fila deixou de ser invisível: cada loja vê no mesmo dia quais carros estão atrasados, e a mesma fila alimenta o relatório que sai por e-mail.</p></section><section class="blk rv"><h2>O código</h2><p class="dl">Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.</p><div class="viewer"><div class="vbar"><div class="tabs" role="tablist" aria-label="Arquivos"><button type="button" role="tab" id="ct-fila-0" aria-controls="cp-fila-0" aria-selected="true" tabindex="0">fila_entrada.pq</button></div><button type="button" class="copy">Copiar</button></div><div class="cpane" role="tabpanel" id="cp-fila-0" aria-labelledby="ct-fila-0"><pre class="code"><code><span class="ln"><span class="k">let</span></span>
-<span class="ln">    Fonte = <span class="f">Excel.CurrentWorkbook</span>(){[Name = <span class="s">&quot;Fila&quot;</span>]}[Content],</span>
-<span class="ln">    Tipos = <span class="f">Table.TransformColumnTypes</span>(Fonte, {</span>
-<span class="ln">        {<span class="s">&quot;Placa&quot;</span>, <span class="k">type</span> text}, {<span class="s">&quot;Loja&quot;</span>, <span class="k">type</span> text},</span>
-<span class="ln">        {<span class="s">&quot;DataCompra&quot;</span>, <span class="k">type</span> date}, {<span class="s">&quot;DataPatio&quot;</span>, <span class="k">type</span> date}, {<span class="s">&quot;Custo&quot;</span>, Currency.Type}</span>
+  <section class="story"><div class="rv"><h2>O problema</h2><p>Os seminovos comprados podiam passar dias na fila antes de chegar ao pátio sem ninguém ver quais estavam atrasados. Avisar cada regional era trabalho manual, com o risco de mandar a placa errada para a pessoa errada.</p></div><div class="rv"><h2>O que eu construí</h2><p>Duas peças sobre a mesma fila. Um dashboard em Power BI acompanha cada carro da compra até o pátio. Uma rotina em Python consulta o BigQuery, valida os dados e escreve o relatório em PDF, geral e por regional, com cada e-mail pronto para conferir e enviar.</p></div></section><section class="part rv" id="pt-fila"><p class="pk">Parte 1 de 2</p><h2>O dashboard diário da fila</h2><p class="plead">Os seminovos comprados que ainda não chegaram ao pátio, num dashboard diário: quantos são, há quanto tempo esperam e em que loja estão.</p></section><section class="blk live rv"><h2>O dashboard, ao vivo</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><p class="dl">A estrutura é a do dashboard real. Todos os números são inventados. Clique numa barra, linha ou célula para filtrar a página, dê dois cliques para abrir o detalhe carro a carro e passe o mouse para ver os números. Enquanto você não mexe, a demonstração navega sozinha.</p><div class="pbhost" data-rep="esteira"><p class="pbload">Carregando o dashboard…</p></div><p class="pbcta"><a class="btn ghost" href="#/painel/esteira">Abrir em tela cheia</a><span class="dl">No celular, gire a tela para ver melhor.</span></p></section><section class="blk rv"><h2>Como funciona</h2><ul class="how"><li>A visão geral mostra quantos carros estão na fila e quantos passaram de 30 dias.</li><li>A página de lojas compara a espera entre as lojas.</li><li>O fluxo mostra quantos carros entram e saem da fila por dia.</li><li>A página de carros críticos lista as placas que esperam há mais tempo.</li></ul></section><section class="blk change rv"><h2>O que muda</h2><p>A fila deixou de ser invisível: cada loja vê no mesmo dia quais carros estão atrasados, e a mesma fila alimenta o relatório que sai por e-mail.</p></section><section class="blk rv"><h2>O código</h2><p class="dl">Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.</p><div class="viewer"><div class="vbar"><div class="tabs" role="tablist" aria-label="Arquivos"><button type="button" role="tab" id="ct-fila-0" aria-controls="cp-fila-0" aria-selected="true" tabindex="0">fila_entrada.pq <span class="tlang">Power Query (M)</span></button><button type="button" role="tab" id="ct-fila-1" aria-controls="cp-fila-1" aria-selected="false" tabindex="-1">medidas.dax</button></div><button type="button" class="copy">Copiar</button></div><div class="cpane long" role="tabpanel" id="cp-fila-0" aria-labelledby="ct-fila-0"><pre class="code"><code><span class="ln"><span class="k">let</span></span>
+<span class="ln">    Sql = &quot;</span>
+<span class="ln">        SELECT posicao, chassi, placa, marca, modelo, loja, dias, custo</span>
+<span class="ln">        FROM `projeto.estoque.fila_entrada`</span>
+<span class="ln">        WHERE posicao &gt;= <span class="f">DATE_SUB</span>(<span class="f">CURRENT_DATE</span>(), INTERVAL <span class="n">60</span> DAY)</span>
+<span class="ln">    &quot;,</span>
+<span class="ln">    Projeto = <span class="f">GoogleBigQuery.Database</span>([BillingProject = <span class="s">&quot;projeto&quot;</span>]){[Name = <span class="s">&quot;projeto&quot;</span>]}[Data],</span>
+<span class="ln">    Fonte = <span class="f">Value.NativeQuery</span>(Projeto, Sql, <span class="k">null</span>, [EnableFolding = false]),</span>
+<span class="ln">    Tipado = <span class="f">Table.TransformColumnTypes</span>(Fonte, {</span>
+<span class="ln">        {<span class="s">&quot;posicao&quot;</span>, <span class="k">type</span> date}, {<span class="s">&quot;chassi&quot;</span>, <span class="k">type</span> text}, {<span class="s">&quot;placa&quot;</span>, <span class="k">type</span> text},</span>
+<span class="ln">        {<span class="s">&quot;marca&quot;</span>, <span class="k">type</span> text}, {<span class="s">&quot;modelo&quot;</span>, <span class="k">type</span> text}, {<span class="s">&quot;loja&quot;</span>, <span class="k">type</span> text},</span>
+<span class="ln">        {<span class="s">&quot;dias&quot;</span>, Int64.Type}, {<span class="s">&quot;custo&quot;</span>, Currency.Type}</span>
 <span class="ln">    }),</span>
-<span class="ln">    Hoje = <span class="f">Date.From</span>(<span class="f">DateTime.LocalNow</span>()),</span>
-<span class="ln">    Espera = <span class="f">Table.AddColumn</span>(Tipos, <span class="s">&quot;DiasEsperando&quot;</span>, <span class="k">each</span></span>
-<span class="ln">        <span class="k">if</span> [DataPatio] = <span class="k">null</span> <span class="k">then</span> <span class="f">Duration.Days</span>(Hoje - [DataCompra])</span>
-<span class="ln">        <span class="k">else</span> <span class="f">Duration.Days</span>([DataPatio] - [DataCompra]), Int64.Type),</span>
-<span class="ln">    Situacao = <span class="f">Table.AddColumn</span>(Espera, <span class="s">&quot;Situacao&quot;</span>, <span class="k">each</span></span>
-<span class="ln">        <span class="k">if</span> [DataPatio] &lt;&gt; <span class="k">null</span> <span class="k">then</span> <span class="s">&quot;No pátio&quot;</span></span>
-<span class="ln">        <span class="k">else</span> <span class="k">if</span> [DiasEsperando] &gt; <span class="n">15</span> <span class="k">then</span> <span class="s">&quot;Atrasado&quot;</span></span>
-<span class="ln">        <span class="k">else</span> <span class="s">&quot;A caminho&quot;</span>, <span class="k">type</span> text),</span>
-<span class="ln">    Ordenado = <span class="f">Table.Sort</span>(Situacao, {{<span class="s">&quot;DiasEsperando&quot;</span>, Order.Descending}})</span>
+<span class="ln">    Limpo = <span class="f">Table.TransformColumns</span>(Tipado, {</span>
+<span class="ln">        {<span class="s">&quot;placa&quot;</span>, <span class="k">each</span> <span class="f">Text.Upper</span>(<span class="f">Text.Trim</span>(_)), <span class="k">type</span> text},</span>
+<span class="ln">        {<span class="s">&quot;marca&quot;</span>, <span class="k">each</span> <span class="f">Text.Upper</span>(<span class="f">Text.Trim</span>(_)), <span class="k">type</span> text},</span>
+<span class="ln">        {<span class="s">&quot;loja&quot;</span>, <span class="k">each</span> <span class="f">Text.Upper</span>(<span class="f">Text.Trim</span>(_)), <span class="k">type</span> text}</span>
+<span class="ln">    }),</span>
+<span class="ln">    MarcaPadrao = <span class="f">Table.ReplaceValue</span>(Limpo, <span class="k">each</span> [marca],</span>
+<span class="ln">        <span class="k">each</span> <span class="k">if</span> <span class="f">List.Contains</span>({<span class="s">&quot;GM - CHEVROLET&quot;</span>, <span class="s">&quot;GM&quot;</span>}, [marca]) <span class="k">then</span> <span class="s">&quot;CHEVROLET&quot;</span></span>
+<span class="ln">             <span class="k">else</span> <span class="k">if</span> <span class="f">List.Contains</span>({<span class="s">&quot;VW - VOLKSWAGEN&quot;</span>, <span class="s">&quot;VW&quot;</span>}, [marca]) <span class="k">then</span> <span class="s">&quot;VOLKSWAGEN&quot;</span></span>
+<span class="ln">             <span class="k">else</span> <span class="k">if</span> [marca] = <span class="k">null</span> <span class="k">then</span> <span class="s">&quot;NÃO INFORMADO&quot;</span></span>
+<span class="ln">             <span class="k">else</span> [marca],</span>
+<span class="ln">        Replacer.ReplaceValue, {<span class="s">&quot;marca&quot;</span>}),</span>
+<span class="ln">    Faixa = <span class="f">Table.AddColumn</span>(MarcaPadrao, <span class="s">&quot;faixa&quot;</span>, <span class="k">each</span></span>
+<span class="ln">        <span class="k">if</span> [dias] &lt;= <span class="n">7</span> <span class="k">then</span> <span class="s">&quot;0-7&quot;</span></span>
+<span class="ln">        <span class="k">else</span> <span class="k">if</span> [dias] &lt;= <span class="n">15</span> <span class="k">then</span> <span class="s">&quot;8-15&quot;</span></span>
+<span class="ln">        <span class="k">else</span> <span class="k">if</span> [dias] &lt;= <span class="n">30</span> <span class="k">then</span> <span class="s">&quot;16-30&quot;</span></span>
+<span class="ln">        <span class="k">else</span> <span class="k">if</span> [dias] &lt;= <span class="n">60</span> <span class="k">then</span> <span class="s">&quot;31-60&quot;</span></span>
+<span class="ln">        <span class="k">else</span> <span class="s">&quot;60+&quot;</span>, <span class="k">type</span> text),</span>
+<span class="ln">    Veiculo = <span class="f">Table.AddColumn</span>(Faixa, <span class="s">&quot;veiculo&quot;</span>, <span class="k">each</span></span>
+<span class="ln">        [marca] &amp; <span class="s">&quot; &quot;</span> &amp; <span class="f">Text.Combine</span>(<span class="f">List.FirstN</span>(<span class="f">Text.Split</span>([modelo], <span class="s">&quot; &quot;</span>), <span class="n">3</span>), <span class="s">&quot; &quot;</span>), <span class="k">type</span> text)</span>
 <span class="ln"><span class="k">in</span></span>
-<span class="ln">    Ordenado</span>
-</code></pre></div></div></section><section class="part rv" id="pt-relatorios"><p class="pk">Parte 2 de 2</p><h2>O relatório semanal por e-mail</h2><p class="plead">Toda semana, um relatório por e-mail sobre os seminovos comprados que ainda não chegaram ao pátio: uma versão geral e uma por regional, com manchete, gráficos e as placas que pedem decisão, escrito a partir dos dados e conferido antes de sair.</p></section><section class="blk live rv"><h2>O relatório de verdade</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><p class="dl">Gerados pelo próprio código do relatório, com lojas, placas e valores inventados. Clique numa página para vê-la em destaque e baixar o PDF. Arraste para o lado para ver as outras.</p><div class="tabs" role="tablist" aria-label="Telas"><button type="button" role="tab" id="t-pdf-relatorios-0" aria-controls="p-pdf-relatorios-0" aria-selected="true" tabindex="0">Versão geral</button><button type="button" role="tab" id="t-pdf-relatorios-1" aria-controls="p-pdf-relatorios-1" aria-selected="false" tabindex="-1">Versão de uma regional</button></div><div role="tabpanel" id="p-pdf-relatorios-0" aria-labelledby="t-pdf-relatorios-0"><div class="pdfv" tabindex="0" aria-label="Páginas da versão geral" data-lab="Versão geral" data-pdf="relatorios/relatorio-fila-de-entrada-geral.pdf" data-fn="relatorio-fila-de-entrada-geral.pdf"><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 1 da versão geral" data-hi="img/21d07e6a3fbf.jpg"><img loading="lazy" alt="Página 1 da versão geral" src="img/6c61731069a9.jpg"></button><figcaption>Página 1 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 2 da versão geral" data-hi="img/359deb70bd43.jpg"><img loading="lazy" alt="Página 2 da versão geral" src="img/7ad64826611e.jpg"></button><figcaption>Página 2 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 3 da versão geral" data-hi="img/b0d2aa28ff7f.jpg"><img loading="lazy" alt="Página 3 da versão geral" src="img/e850ad8c57d4.jpg"></button><figcaption>Página 3 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 4 da versão geral" data-hi="img/a5f3453a5566.jpg"><img loading="lazy" alt="Página 4 da versão geral" src="img/985d6d7bd736.jpg"></button><figcaption>Página 4 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 5 da versão geral" data-hi="img/e1a30b1fed5d.jpg"><img loading="lazy" alt="Página 5 da versão geral" src="img/001cf4d0f172.jpg"></button><figcaption>Página 5 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 6 da versão geral" data-hi="img/7fecb51d4b89.jpg"><img loading="lazy" alt="Página 6 da versão geral" src="img/ae33c9cd768f.jpg"></button><figcaption>Página 6 de 6</figcaption></figure></div></div><div role="tabpanel" id="p-pdf-relatorios-1" aria-labelledby="t-pdf-relatorios-1" hidden><div class="pdfv" tabindex="0" aria-label="Páginas da versão de uma regional" data-lab="Versão de uma regional" data-pdf="relatorios/relatorio-fila-de-entrada-regional.pdf" data-fn="relatorio-fila-de-entrada-regional.pdf"><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 1 da versão de uma regional" data-hi="img/2aec76514f56.jpg"><img loading="lazy" alt="Página 1 da versão de uma regional" src="img/480b08e433e9.jpg"></button><figcaption>Página 1 de 5</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 2 da versão de uma regional" data-hi="img/76f3bee45f9f.jpg"><img loading="lazy" alt="Página 2 da versão de uma regional" src="img/49b0be30efae.jpg"></button><figcaption>Página 2 de 5</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 3 da versão de uma regional" data-hi="img/e1e391edc75c.jpg"><img loading="lazy" alt="Página 3 da versão de uma regional" src="img/ef997f85ab6a.jpg"></button><figcaption>Página 3 de 5</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 4 da versão de uma regional" data-hi="img/791343e72844.jpg"><img loading="lazy" alt="Página 4 da versão de uma regional" src="img/8b776511153c.jpg"></button><figcaption>Página 4 de 5</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 5 da versão de uma regional" data-hi="img/847534a42468.jpg"><img loading="lazy" alt="Página 5 da versão de uma regional" src="img/c787fe42c220.jpg"></button><figcaption>Página 5 de 5</figcaption></figure></div></div></section><section class="blk rv"><h2>Simule a execução da esteira de entrada</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><div class="demo" id="rep">
+<span class="ln">    Veiculo</span>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 34 linhas</button></div><div class="cpane long" role="tabpanel" id="cp-fila-1" aria-labelledby="ct-fila-1" hidden><pre class="code"><code><span class="ln">Veículos na Fila =</span>
+<span class="ln"><span class="f">DISTINCTCOUNT</span> ( Fila[Placa] )</span>
+<span class="ln"></span>
+<span class="ln">Dias Médios =</span>
+<span class="ln"><span class="f">AVERAGE</span> ( Fila[Dias] )</span>
+<span class="ln"></span>
+<span class="ln">% Acima de <span class="n">30</span> Dias =</span>
+<span class="ln"><span class="f">DIVIDE</span> ( <span class="f">CALCULATE</span> ( [Veículos na Fila], Fila[Dias] &gt; <span class="n">30</span> ), [Veículos na Fila] )</span>
+<span class="ln"></span>
+<span class="ln">Data Anterior =</span>
+<span class="ln"><span class="k">VAR</span> Atual = <span class="f">MAX</span> ( Calendario[Data] )</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( Calendario[Data] ), <span class="f">REMOVEFILTERS</span> ( Calendario ), Calendario[Data] &lt; Atual )</span>
+<span class="ln"></span>
+<span class="ln">Δ Veículos =</span>
+<span class="ln"><span class="k">VAR</span> Anterior = [Data Anterior]</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    [Veículos na Fila]</span>
+<span class="ln">        - <span class="f">CALCULATE</span> ( [Veículos na Fila], <span class="f">REMOVEFILTERS</span> ( Calendario ), Calendario[Data] = Anterior )</span>
+<span class="ln"></span>
+<span class="ln">Entraram =</span>
+<span class="ln"><span class="k">VAR</span> D0 = <span class="f">MAX</span> ( Calendario[Data] )</span>
+<span class="ln"><span class="k">VAR</span> D1 = [Data Anterior]</span>
+<span class="ln"><span class="k">VAR</span> Hoje = <span class="f">CALCULATETABLE</span> ( <span class="f">VALUES</span> ( Fila[Placa] ), <span class="f">REMOVEFILTERS</span> ( Calendario ), Calendario[Data] = D0 )</span>
+<span class="ln"><span class="k">VAR</span> Ontem = <span class="f">CALCULATETABLE</span> ( <span class="f">VALUES</span> ( Fila[Placa] ), <span class="f">REMOVEFILTERS</span> ( Calendario ), Calendario[Data] = D1 )</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">COUNTROWS</span> ( <span class="f">EXCEPT</span> ( Hoje, Ontem ) ) + <span class="n">0</span></span>
+<span class="ln"></span>
+<span class="ln">Saíram =</span>
+<span class="ln"><span class="k">VAR</span> D0 = <span class="f">MAX</span> ( Calendario[Data] )</span>
+<span class="ln"><span class="k">VAR</span> D1 = [Data Anterior]</span>
+<span class="ln"><span class="k">VAR</span> Hoje = <span class="f">CALCULATETABLE</span> ( <span class="f">VALUES</span> ( Fila[Placa] ), <span class="f">REMOVEFILTERS</span> ( Calendario ), Calendario[Data] = D0 )</span>
+<span class="ln"><span class="k">VAR</span> Ontem = <span class="f">CALCULATETABLE</span> ( <span class="f">VALUES</span> ( Fila[Placa] ), <span class="f">REMOVEFILTERS</span> ( Calendario ), Calendario[Data] = D1 )</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">COUNTROWS</span> ( <span class="f">EXCEPT</span> ( Ontem, Hoje ) ) + <span class="n">0</span></span>
+<span class="ln"></span>
+<span class="ln">Veículos na Data =</span>
+<span class="ln"><span class="k">VAR</span> D = <span class="f">MAX</span> ( Serie[Data] )</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">CALCULATE</span> ( [Veículos na Fila], <span class="f">REMOVEFILTERS</span> ( Calendario ), Fila[Data] = D )</span>
+<span class="ln"></span>
+<span class="ln">Data do Pico =</span>
+<span class="ln"><span class="f">MAXX</span> ( <span class="f">TOPN</span> ( <span class="n">1</span>, <span class="f">ALL</span> ( Serie[Data] ), [Veículos na Data], DESC ), Serie[Data] )</span>
+<span class="ln"></span>
+<span class="ln">Rank da Placa =</span>
+<span class="ln"><span class="f">RANKX</span> (</span>
+<span class="ln">    <span class="f">ALLSELECTED</span> ( Fila[Placa] ),</span>
+<span class="ln">    <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( Fila[Dias] ) + <span class="f">MAX</span> ( Fila[Custo] ) / <span class="n">1000000000</span> ),</span>
+<span class="ln">    ,</span>
+<span class="ln">    DESC,</span>
+<span class="ln">    DENSE</span>
+<span class="ln">)</span>
+<span class="ln"></span>
+<span class="ln">Cor dos Dias Médios =</span>
+<span class="ln"><span class="k">VAR</span> D = [Dias Médios]</span>
+<span class="ln"><span class="k">RETURN</span></span>
+<span class="ln">    <span class="f">SWITCH</span> ( <span class="k">TRUE</span> (), <span class="f">ISBLANK</span> ( D ), <span class="f">BLANK</span> (), D &lt;= <span class="n">15</span>, <span class="s">&quot;#DFF3EA&quot;</span>, D &lt;= <span class="n">30</span>, <span class="s">&quot;#FBF0CF&quot;</span>, <span class="s">&quot;#F8DADC&quot;</span> )</span>
+</code></pre><button type="button" class="more" aria-expanded="false">Mostrar o arquivo inteiro, 57 linhas</button></div></div></section><section class="part rv" id="pt-relatorios"><p class="pk">Parte 2 de 2</p><h2>O relatório semanal por e-mail</h2><p class="plead">Toda semana, um relatório por e-mail sobre os seminovos comprados que ainda não chegaram ao pátio: uma versão geral e uma por regional, com manchete, gráficos e as placas que pedem decisão, escrito a partir dos dados e conferido antes de sair.</p></section><section class="blk live rv"><h2>O relatório de verdade</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><p class="dl">Gerados pelo próprio código do relatório, com lojas, placas e valores inventados. Clique numa página para vê-la em destaque e baixar o PDF. Arraste para o lado para ver as outras.</p><div class="tabs" role="tablist" aria-label="Telas"><button type="button" role="tab" id="t-pdf-relatorios-0" aria-controls="p-pdf-relatorios-0" aria-selected="true" tabindex="0">Versão geral</button><button type="button" role="tab" id="t-pdf-relatorios-1" aria-controls="p-pdf-relatorios-1" aria-selected="false" tabindex="-1">Versão de uma regional</button></div><div role="tabpanel" id="p-pdf-relatorios-0" aria-labelledby="t-pdf-relatorios-0"><div class="pdfv" tabindex="0" aria-label="Páginas da versão geral" data-lab="Versão geral" data-pdf="relatorios/relatorio-fila-de-entrada-geral.pdf" data-fn="relatorio-fila-de-entrada-geral.pdf"><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 1 da versão geral" data-hi="img/21d07e6a3fbf.jpg"><img loading="lazy" alt="Página 1 da versão geral" src="img/6c61731069a9.jpg"></button><figcaption>Página 1 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 2 da versão geral" data-hi="img/359deb70bd43.jpg"><img loading="lazy" alt="Página 2 da versão geral" src="img/7ad64826611e.jpg"></button><figcaption>Página 2 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 3 da versão geral" data-hi="img/b0d2aa28ff7f.jpg"><img loading="lazy" alt="Página 3 da versão geral" src="img/e850ad8c57d4.jpg"></button><figcaption>Página 3 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 4 da versão geral" data-hi="img/a5f3453a5566.jpg"><img loading="lazy" alt="Página 4 da versão geral" src="img/985d6d7bd736.jpg"></button><figcaption>Página 4 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 5 da versão geral" data-hi="img/e1a30b1fed5d.jpg"><img loading="lazy" alt="Página 5 da versão geral" src="img/001cf4d0f172.jpg"></button><figcaption>Página 5 de 6</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 6 da versão geral" data-hi="img/7fecb51d4b89.jpg"><img loading="lazy" alt="Página 6 da versão geral" src="img/ae33c9cd768f.jpg"></button><figcaption>Página 6 de 6</figcaption></figure></div></div><div role="tabpanel" id="p-pdf-relatorios-1" aria-labelledby="t-pdf-relatorios-1" hidden><div class="pdfv" tabindex="0" aria-label="Páginas da versão de uma regional" data-lab="Versão de uma regional" data-pdf="relatorios/relatorio-fila-de-entrada-regional.pdf" data-fn="relatorio-fila-de-entrada-regional.pdf"><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 1 da versão de uma regional" data-hi="img/2aec76514f56.jpg"><img loading="lazy" alt="Página 1 da versão de uma regional" src="img/480b08e433e9.jpg"></button><figcaption>Página 1 de 5</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 2 da versão de uma regional" data-hi="img/76f3bee45f9f.jpg"><img loading="lazy" alt="Página 2 da versão de uma regional" src="img/49b0be30efae.jpg"></button><figcaption>Página 2 de 5</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 3 da versão de uma regional" data-hi="img/e1e391edc75c.jpg"><img loading="lazy" alt="Página 3 da versão de uma regional" src="img/ef997f85ab6a.jpg"></button><figcaption>Página 3 de 5</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 4 da versão de uma regional" data-hi="img/791343e72844.jpg"><img loading="lazy" alt="Página 4 da versão de uma regional" src="img/8b776511153c.jpg"></button><figcaption>Página 4 de 5</figcaption></figure><figure><button type="button" class="pgbtn" aria-label="Ampliar a página 5 da versão de uma regional" data-hi="img/847534a42468.jpg"><img loading="lazy" alt="Página 5 da versão de uma regional" src="img/c787fe42c220.jpg"></button><figcaption>Página 5 de 5</figcaption></figure></div></div></section><section class="blk rv"><h2>Simule a execução da esteira de entrada</h2><p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p><div class="demo" id="rep">
   <div class="row msctl"><label class="inl" for="ms-s">Cenário</label><select id="ms-s"><option value="0">Tudo certo</option><option value="1">Dados do dia incompletos</option><option value="2">Documento com erro</option></select>
   <label class="inl" for="ms-h">Horário</label><select id="ms-h"><option value="9">9h</option><option value="15">15h</option></select>
   <button type="button" class="act" id="ms-go">Simular a execução</button><button type="button" class="ghostbtn" id="ms-skip" hidden>Pular animação</button></div>
@@ -4339,7 +4528,7 @@ $('#btnDesc').onclick=()=>setDesc(document.body.classList.contains('nodesc'));
 <script src="assets/bibliotecas/gsap.min.js?v=b2cff38588"></script>
 <script src="assets/bibliotecas/SplitText.min.js?v=ac0878d9c0"></script>
 <script src="assets/powerbi.js?v=ad3b1c62ae"></script>
-<script src="assets/site.js?v=fb08fc2057"></script>
+<script src="assets/site.js?v=53a95e8a69"></script>
 
 </body>
 </html>

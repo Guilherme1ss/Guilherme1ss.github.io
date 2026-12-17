@@ -12,6 +12,8 @@ PALAVRAS = {
 FUNCAO = r"\b([A-Za-z_][A-Za-z0-9_.]*)(?=\s*\()"
 # extensão do arquivo -> regras de destaque (.txt usa as regras de JS: comentários com //)
 LINGUAGEM = {".sql": "sql", ".py": "py", ".dax": "dax", ".m": "m", ".pq": "m", ".js": "js", ".mjs": "js", ".tsx": "js", ".txt": "js"}
+# rótulo ao lado do nome, para extensões que não dizem a linguagem sozinhas
+ROTULO = {"m": "Power Query (M)"}
 LINHAS_CURTO = 24  # acima disso o arquivo abre recolhido, com o botão "Mostrar o arquivo inteiro"
 
 
@@ -55,11 +57,13 @@ def visualizador(pid, arquivos):
     """arquivos: lista de (nome exibido, texto do arquivo)."""
     abas, paineis = [], []
     for i, (nome, fonte) in enumerate(arquivos):
-        n, corpo = destacar(linguagem(nome), fonte)
+        lang = linguagem(nome)
+        n, corpo = destacar(lang, fonte)
+        rotulo = f' <span class="tlang">{ROTULO[lang]}</span>' if lang in ROTULO else ""
         primeiro = i == 0
         abas.append(
             f'<button type="button" role="tab" id="ct-{pid}-{i}" aria-controls="cp-{pid}-{i}" '
-            f'aria-selected="{str(primeiro).lower()}" tabindex="{0 if primeiro else -1}">{nome}</button>'
+            f'aria-selected="{str(primeiro).lower()}" tabindex="{0 if primeiro else -1}">{nome}{rotulo}</button>'
         )
         longo = n > LINHAS_CURTO
         paineis.append(

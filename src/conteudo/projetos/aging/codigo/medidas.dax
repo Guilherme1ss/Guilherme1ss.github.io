@@ -1,0 +1,59 @@
+Carros (média dos dias) =
+AVERAGEX ( VALUES ( Aging[Data] ), CALCULATE ( COUNTROWS ( Aging ) ) )
+
+R$ Parado =
+AVERAGEX ( VALUES ( Aging[Data] ), CALCULATE ( SUM ( Aging[Valor] ) ) )
+
+Aging Médio =
+AVERAGEX (
+    VALUES ( Aging[Data] ),
+    CALCULATE ( DIVIDE ( SUMX ( Aging, Aging[Valor] * Aging[Dias] ), SUM ( Aging[Valor] ) ) )
+)
+
+% do R$ na Faixa =
+DIVIDE ( [R$ Parado], CALCULATE ( [R$ Parado], ALLSELECTED ( Aging[Faixa], Aging[OrdemFaixa] ) ) )
+
+% dos Carros Acima de 60 Dias =
+AVERAGEX (
+    VALUES ( Aging[Data] ),
+    VAR Total = CALCULATE ( COUNTROWS ( Aging ), REMOVEFILTERS ( Aging[Faixa], Aging[OrdemFaixa] ) )
+    VAR Acima = CALCULATE ( COUNTROWS ( Aging ), REMOVEFILTERS ( Aging[Faixa], Aging[OrdemFaixa] ), Aging[Dias] > 60 )
+    RETURN DIVIDE ( Acima + 0, Total )
+)
+
+% 60+ no Último Dia =
+VAR D = MAX ( Aging[Data] )
+RETURN
+    CALCULATE ( [% dos Carros Acima de 60 Dias], Aging[Data] = D )
+
+% 60+ uma Semana Antes =
+VAR D = MAX ( Aging[Data] )
+VAR Antes = CALCULATE ( MAX ( Aging[Data] ), REMOVEFILTERS ( Aging[Data], Aging[Semana] ), Aging[Data] <= D - 7 )
+RETURN
+    IF (
+        NOT ISBLANK ( Antes ),
+        CALCULATE ( [% dos Carros Acima de 60 Dias], REMOVEFILTERS ( Aging[Data], Aging[Semana] ), Aging[Data] = Antes )
+    )
+
+Comparação 60+ =
+VAR Hoje = [% 60+ no Último Dia]
+VAR Antes = [% 60+ uma Semana Antes]
+RETURN
+    IF (
+        ISBLANK ( Hoje ) || ISBLANK ( Antes ),
+        "— vs semana anterior",
+        IF ( Hoje - Antes >= 0, "▲ ", "▼ " )
+            & FORMAT ( ABS ( Hoje - Antes ) * 100, "0.0", "pt-BR" ) & " p.p. vs semana anterior"
+    )
+
+Cor da Comparação 60+ =
+VAR Hoje = [% 60+ no Último Dia]
+VAR Antes = [% 60+ uma Semana Antes]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Hoje ) || ISBLANK ( Antes ), "#9A9A9A",
+        ABS ( DIVIDE ( Hoje - Antes, Antes ) ) < 0.01, "#D4A21A",
+        Hoje > Antes, "#D9434E",
+        "#0E8A5A"
+    )

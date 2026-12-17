@@ -1,0 +1,56 @@
+Índice da Seleção =
+CALCULATE ( [Índice Geral], ALLSELECTED ( Familia ) )
+
+% na Seleção =
+DIVIDE ( [Valor em Estoque], CALCULATE ( [Valor em Estoque], ALLSELECTED ( Familia ) ) )
+
+Impacto no Índice =
+IF (
+    NOT ISBLANK ( [Valor em Estoque] ),
+    [% na Seleção] * ( [Índice da Família] - [Índice da Seleção] )
+)
+
+% em Risco ou Crítico =
+DIVIDE (
+    CALCULATE ( [Valor em Estoque], Classe[Classe] IN { "Risco", "Crítico" } ),
+    [Valor em Estoque]
+)
+
+Semana Anterior =
+VAR Ano = YEAR ( TODAY () )
+VAR Semana = WEEKNUM ( TODAY (), 2 )
+RETURN
+    IF ( Semana <> 1, Ano * 100 + Semana - 1, ( Ano - 1 ) * 100 + WEEKNUM ( DATE ( Ano - 1, 12, 31 ), 2 ) )
+
+Índice Semana Anterior =
+VAR S = [Semana Anterior]
+RETURN
+    CALCULATE ( MAX ( FotoSemanal[Indice] ), REMOVEFILTERS (), FotoSemanal[Semana] = S )
+
+Δ Índice =
+VAR Antes = [Índice Semana Anterior]
+RETURN
+    IF (
+        NOT ISBLANK ( Antes ) && NOT ISBLANK ( [Valor em Estoque] ),
+        ROUND ( [Índice Geral], 1 ) - ROUND ( Antes, 1 )
+    )
+
+Δ Índice Texto =
+VAR D = [Δ Índice]
+RETURN
+    IF (
+        ISBLANK ( D ),
+        "— vs semana anterior",
+        IF ( D >= 0, "▲ +", "▼ −" ) & FORMAT ( ABS ( D ), "0.0" ) & " vs semana anterior"
+    )
+
+Cor da Classe =
+SWITCH (
+    SELECTEDVALUE ( Classe[Classe] ),
+    "Saudável", "#12A46B",
+    "Regular", "#6BCB9D",
+    "Atenção", "#D4A21A",
+    "Risco", "#E88A91",
+    "Crítico", "#D9434E",
+    "#8C8C8C"
+)

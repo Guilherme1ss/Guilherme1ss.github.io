@@ -3596,6 +3596,39 @@
           "m": 2
         },
         {
+          "r": 21,
+          "c": 5,
+          "k": "chart",
+          "v": {
+            "pt": "Nota do estoque por semana",
+            "en": "Stock score by week"
+          },
+          "cs": 8,
+          "rs": 15,
+          "chart": "line",
+          "a": [
+            "w0",
+            "w1",
+            "w2",
+            "w3",
+            "w4",
+            "w5",
+            "w6",
+            "w7",
+            "w8",
+            "w9",
+            "w10",
+            "w11"
+          ],
+          "m": 4,
+          "mh": 240,
+          "mr": 35.5,
+          "f": {
+            "pt": "=SÉRIE(\"Nota\";{s0:s11};{w0:w11};1)",
+            "en": "=SERIES(\"Score\",{s0:s11},{w0:w11},1)"
+          }
+        },
+        {
           "r": 22,
           "c": 2,
           "k": "td",
@@ -3908,39 +3941,6 @@
           "f": {
             "pt": "={w11}-{w10}",
             "en": "={w11}-{w10}"
-          }
-        },
-        {
-          "r": 21,
-          "c": 5,
-          "k": "chart",
-          "v": {
-            "pt": "Nota do estoque por semana",
-            "en": "Stock score by week"
-          },
-          "cs": 8,
-          "rs": 15,
-          "chart": "line",
-          "a": [
-            "w0",
-            "w1",
-            "w2",
-            "w3",
-            "w4",
-            "w5",
-            "w6",
-            "w7",
-            "w8",
-            "w9",
-            "w10",
-            "w11"
-          ],
-          "m": 4,
-          "mh": 240,
-          "mr": 35.5,
-          "f": {
-            "pt": "=SÉRIE(\"Nota\";{s0:s11};{w0:w11};1)",
-            "en": "=SERIES(\"Score\",{s0:s11},{w0:w11},1)"
           }
         },
         {
@@ -5236,7 +5236,7 @@
           "r": 129,
           "c": 2,
           "k": "h3",
-          "v": "estoque_familia.sql",
+          "v": "impacto.dax",
           "cs": 6,
           "m": 3
         },
@@ -5250,10 +5250,550 @@
           },
           "cs": 2,
           "m": 1,
-          "code": "WITH posicao AS (\n  SELECT\n    chassi,\n    familia,\n    regional,\n    loja,\n    custo_aquisicao,\n    DATE_DIFF(dt_posicao, dt_chegada, DAY) AS idade_dias\n  FROM posicao_estoque\n  WHERE dt_posicao = (SELECT MAX(dt_posicao) FROM posicao_estoque)\n    AND tipo = 'seminovo'\n    AND situacao NOT IN ('Vendido', 'Em trânsito', 'Bloqueado')\n),\nvendas_90 AS (\n  SELECT\n    familia,\n    COUNT(*) AS vendas_90d,\n    AVG(margem_venda) AS margem_media\n  FROM vendas\n  WHERE dt_venda >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY)\n    AND tipo = 'seminovo'\n    AND canal != 'repasse'\n  GROUP BY familia\n)\nSELECT\n  p.familia,\n  COUNT(*) AS carros,\n  SUM(p.custo_aquisicao) AS valor_em_estoque,\n  AVG(p.idade_dias) AS dias_medios,\n  COUNTIF(p.idade_dias > 60) AS carros_60,\n  COALESCE(v.vendas_90d, 0) AS vendas_90d,\n  v.margem_media,\n  SAFE_DIVIDE(COUNT(*), COALESCE(v.vendas_90d, 0) / 90) AS dias_de_cobertura\nFROM posicao AS p\nLEFT JOIN vendas_90 AS v USING (familia)\nGROUP BY p.familia, v.vendas_90d, v.margem_media\nORDER BY valor_em_estoque DESC"
+          "code": "Índice da Seleção =\nCALCULATE ( [Índice Geral], ALLSELECTED ( Familia ) )\n\n% na Seleção =\nDIVIDE ( [Valor em Estoque], CALCULATE ( [Valor em Estoque], ALLSELECTED ( Familia ) ) )\n\nImpacto no Índice =\nIF (\n    NOT ISBLANK ( [Valor em Estoque] ),\n    [% na Seleção] * ( [Índice da Família] - [Índice da Seleção] )\n)\n\n% em Risco ou Crítico =\nDIVIDE (\n    CALCULATE ( [Valor em Estoque], Classe[Classe] IN { \"Risco\", \"Crítico\" } ),\n    [Valor em Estoque]\n)\n\nSemana Anterior =\nVAR Ano = YEAR ( TODAY () )\nVAR Semana = WEEKNUM ( TODAY (), 2 )\nRETURN\n    IF ( Semana <> 1, Ano * 100 + Semana - 1, ( Ano - 1 ) * 100 + WEEKNUM ( DATE ( Ano - 1, 12, 31 ), 2 ) )\n\nÍndice Semana Anterior =\nVAR S = [Semana Anterior]\nRETURN\n    CALCULATE ( MAX ( FotoSemanal[Indice] ), REMOVEFILTERS (), FotoSemanal[Semana] = S )\n\nΔ Índice =\nVAR Antes = [Índice Semana Anterior]\nRETURN\n    IF (\n        NOT ISBLANK ( Antes ) && NOT ISBLANK ( [Valor em Estoque] ),\n        ROUND ( [Índice Geral], 1 ) - ROUND ( Antes, 1 )\n    )\n\nΔ Índice Texto =\nVAR D = [Δ Índice]\nRETURN\n    IF (\n        ISBLANK ( D ),\n        \"— vs semana anterior\",\n        IF ( D >= 0, \"▲ +\", \"▼ −\" ) & FORMAT ( ABS ( D ), \"0.0\" ) & \" vs semana anterior\"\n    )\n\nCor da Classe =\nSWITCH (\n    SELECTEDVALUE ( Classe[Classe] ),\n    \"Saudável\", \"#12A46B\",\n    \"Regular\", \"#6BCB9D\",\n    \"Atenção\", \"#D4A21A\",\n    \"Risco\", \"#E88A91\",\n    \"Crítico\", \"#D9434E\",\n    \"#8C8C8C\"\n)"
         },
         {
           "r": 130,
+          "c": 2,
+          "k": "code",
+          "v": "Índice da Seleção =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 131,
+          "c": 2,
+          "k": "code",
+          "v": "CALCULATE ( [Índice Geral], ALLSELECTED ( Familia ) )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 132,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 133,
+          "c": 2,
+          "k": "code",
+          "v": "% na Seleção =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 134,
+          "c": 2,
+          "k": "code",
+          "v": "DIVIDE ( [Valor em Estoque], CALCULATE ( [Valor em Estoque], ALLSELECTED ( Familia ) ) )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 135,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 136,
+          "c": 2,
+          "k": "code",
+          "v": "Impacto no Índice =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 137,
+          "c": 2,
+          "k": "code",
+          "v": "IF (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 138,
+          "c": 2,
+          "k": "code",
+          "v": "    NOT ISBLANK ( [Valor em Estoque] ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 139,
+          "c": 2,
+          "k": "code",
+          "v": "    [% na Seleção] * ( [Índice da Família] - [Índice da Seleção] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 140,
+          "c": 2,
+          "k": "code",
+          "v": ")",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 141,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 142,
+          "c": 2,
+          "k": "code",
+          "v": "% em Risco ou Crítico =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 143,
+          "c": 2,
+          "k": "code",
+          "v": "DIVIDE (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 144,
+          "c": 2,
+          "k": "code",
+          "v": "    CALCULATE ( [Valor em Estoque], Classe[Classe] IN { \"Risco\", \"Crítico\" } ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 145,
+          "c": 2,
+          "k": "code",
+          "v": "    [Valor em Estoque]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 146,
+          "c": 2,
+          "k": "code",
+          "v": ")",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 147,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 148,
+          "c": 2,
+          "k": "code",
+          "v": "Semana Anterior =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 149,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Ano = YEAR ( TODAY () )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 150,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Semana = WEEKNUM ( TODAY (), 2 )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 151,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 152,
+          "c": 2,
+          "k": "code",
+          "v": "    IF ( Semana <> 1, Ano * 100 + Semana - 1, ( Ano - 1 ) * 100 + WEEKNUM ( DATE ( Ano - 1, 12, 31 ), 2 ) )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 153,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 154,
+          "c": 2,
+          "k": "code",
+          "v": "Índice Semana Anterior =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 155,
+          "c": 2,
+          "k": "code",
+          "v": "VAR S = [Semana Anterior]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 156,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 157,
+          "c": 2,
+          "k": "code",
+          "v": "    CALCULATE ( MAX ( FotoSemanal[Indice] ), REMOVEFILTERS (), FotoSemanal[Semana] = S )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 158,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 159,
+          "c": 2,
+          "k": "code",
+          "v": "Δ Índice =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 160,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Antes = [Índice Semana Anterior]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 161,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 162,
+          "c": 2,
+          "k": "code",
+          "v": "    IF (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 163,
+          "c": 2,
+          "k": "code",
+          "v": "        NOT ISBLANK ( Antes ) && NOT ISBLANK ( [Valor em Estoque] ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 164,
+          "c": 2,
+          "k": "code",
+          "v": "        ROUND ( [Índice Geral], 1 ) - ROUND ( Antes, 1 )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 165,
+          "c": 2,
+          "k": "code",
+          "v": "    )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 166,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 167,
+          "c": 2,
+          "k": "code",
+          "v": "Δ Índice Texto =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 168,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D = [Δ Índice]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 169,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 170,
+          "c": 2,
+          "k": "code",
+          "v": "    IF (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 171,
+          "c": 2,
+          "k": "code",
+          "v": "        ISBLANK ( D ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 172,
+          "c": 2,
+          "k": "code",
+          "v": "        \"— vs semana anterior\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 173,
+          "c": 2,
+          "k": "code",
+          "v": "        IF ( D >= 0, \"▲ +\", \"▼ −\" ) & FORMAT ( ABS ( D ), \"0.0\" ) & \" vs semana anterior\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 174,
+          "c": 2,
+          "k": "code",
+          "v": "    )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 175,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 176,
+          "c": 2,
+          "k": "code",
+          "v": "Cor da Classe =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 177,
+          "c": 2,
+          "k": "code",
+          "v": "SWITCH (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 178,
+          "c": 2,
+          "k": "code",
+          "v": "    SELECTEDVALUE ( Classe[Classe] ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 179,
+          "c": 2,
+          "k": "code",
+          "v": "    \"Saudável\", \"#12A46B\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 180,
+          "c": 2,
+          "k": "code",
+          "v": "    \"Regular\", \"#6BCB9D\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 181,
+          "c": 2,
+          "k": "code",
+          "v": "    \"Atenção\", \"#D4A21A\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 182,
+          "c": 2,
+          "k": "code",
+          "v": "    \"Risco\", \"#E88A91\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 183,
+          "c": 2,
+          "k": "code",
+          "v": "    \"Crítico\", \"#D9434E\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 184,
+          "c": 2,
+          "k": "code",
+          "v": "    \"#8C8C8C\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 185,
+          "c": 2,
+          "k": "code",
+          "v": ")",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 186,
+          "c": 2,
+          "k": "grp",
+          "v": {
+            "pt": "Mostrar o arquivo inteiro, 56 linhas",
+            "en": "Show the whole file, 56 lines"
+          },
+          "alt": {
+            "pt": "Mostrar menos",
+            "en": "Show less"
+          },
+          "cs": 11,
+          "m": 4,
+          "g": 1
+        },
+        {
+          "r": 188,
+          "c": 2,
+          "k": "h3",
+          "v": "estoque_familia.sql",
+          "cs": 6,
+          "m": 3
+        },
+        {
+          "r": 188,
+          "c": 11,
+          "k": "copy",
+          "v": {
+            "pt": "Copiar",
+            "en": "Copy"
+          },
+          "cs": 2,
+          "m": 1,
+          "code": "WITH posicao AS (\n  SELECT\n    chassi,\n    familia,\n    regional,\n    loja,\n    custo_aquisicao,\n    DATE_DIFF(dt_posicao, dt_chegada, DAY) AS idade_dias\n  FROM posicao_estoque\n  WHERE dt_posicao = (SELECT MAX(dt_posicao) FROM posicao_estoque)\n    AND tipo = 'seminovo'\n    AND situacao NOT IN ('Vendido', 'Em trânsito', 'Bloqueado')\n),\nvendas_90 AS (\n  SELECT\n    familia,\n    COUNT(*) AS vendas_90d,\n    AVG(margem_venda) AS margem_media\n  FROM vendas\n  WHERE dt_venda >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY)\n    AND tipo = 'seminovo'\n    AND canal != 'repasse'\n  GROUP BY familia\n)\nSELECT\n  p.familia,\n  COUNT(*) AS carros,\n  SUM(p.custo_aquisicao) AS valor_em_estoque,\n  AVG(p.idade_dias) AS dias_medios,\n  COUNTIF(p.idade_dias > 60) AS carros_60,\n  COALESCE(v.vendas_90d, 0) AS vendas_90d,\n  v.margem_media,\n  SAFE_DIVIDE(COUNT(*), COALESCE(v.vendas_90d, 0) / 90) AS dias_de_cobertura\nFROM posicao AS p\nLEFT JOIN vendas_90 AS v USING (familia)\nGROUP BY p.familia, v.vendas_90d, v.margem_media\nORDER BY valor_em_estoque DESC"
+        },
+        {
+          "r": 189,
           "c": 2,
           "k": "code",
           "v": "WITH posicao AS (",
@@ -5262,7 +5802,7 @@
           "lang": "sql"
         },
         {
-          "r": 131,
+          "r": 190,
           "c": 2,
           "k": "code",
           "v": "  SELECT",
@@ -5271,7 +5811,7 @@
           "lang": "sql"
         },
         {
-          "r": 132,
+          "r": 191,
           "c": 2,
           "k": "code",
           "v": "    chassi,",
@@ -5280,7 +5820,7 @@
           "lang": "sql"
         },
         {
-          "r": 133,
+          "r": 192,
           "c": 2,
           "k": "code",
           "v": "    familia,",
@@ -5289,7 +5829,7 @@
           "lang": "sql"
         },
         {
-          "r": 134,
+          "r": 193,
           "c": 2,
           "k": "code",
           "v": "    regional,",
@@ -5298,7 +5838,7 @@
           "lang": "sql"
         },
         {
-          "r": 135,
+          "r": 194,
           "c": 2,
           "k": "code",
           "v": "    loja,",
@@ -5307,7 +5847,7 @@
           "lang": "sql"
         },
         {
-          "r": 136,
+          "r": 195,
           "c": 2,
           "k": "code",
           "v": "    custo_aquisicao,",
@@ -5316,7 +5856,7 @@
           "lang": "sql"
         },
         {
-          "r": 137,
+          "r": 196,
           "c": 2,
           "k": "code",
           "v": "    DATE_DIFF(dt_posicao, dt_chegada, DAY) AS idade_dias",
@@ -5325,7 +5865,7 @@
           "lang": "sql"
         },
         {
-          "r": 138,
+          "r": 197,
           "c": 2,
           "k": "code",
           "v": "  FROM posicao_estoque",
@@ -5334,7 +5874,7 @@
           "lang": "sql"
         },
         {
-          "r": 139,
+          "r": 198,
           "c": 2,
           "k": "code",
           "v": "  WHERE dt_posicao = (SELECT MAX(dt_posicao) FROM posicao_estoque)",
@@ -5343,7 +5883,7 @@
           "lang": "sql"
         },
         {
-          "r": 140,
+          "r": 199,
           "c": 2,
           "k": "code",
           "v": "    AND tipo = 'seminovo'",
@@ -5352,7 +5892,7 @@
           "lang": "sql"
         },
         {
-          "r": 141,
+          "r": 200,
           "c": 2,
           "k": "code",
           "v": "    AND situacao NOT IN ('Vendido', 'Em trânsito', 'Bloqueado')",
@@ -5361,7 +5901,7 @@
           "lang": "sql"
         },
         {
-          "r": 142,
+          "r": 201,
           "c": 2,
           "k": "code",
           "v": "),",
@@ -5370,7 +5910,7 @@
           "lang": "sql"
         },
         {
-          "r": 143,
+          "r": 202,
           "c": 2,
           "k": "code",
           "v": "vendas_90 AS (",
@@ -5379,7 +5919,7 @@
           "lang": "sql"
         },
         {
-          "r": 144,
+          "r": 203,
           "c": 2,
           "k": "code",
           "v": "  SELECT",
@@ -5388,7 +5928,7 @@
           "lang": "sql"
         },
         {
-          "r": 145,
+          "r": 204,
           "c": 2,
           "k": "code",
           "v": "    familia,",
@@ -5397,7 +5937,7 @@
           "lang": "sql"
         },
         {
-          "r": 146,
+          "r": 205,
           "c": 2,
           "k": "code",
           "v": "    COUNT(*) AS vendas_90d,",
@@ -5406,7 +5946,7 @@
           "lang": "sql"
         },
         {
-          "r": 147,
+          "r": 206,
           "c": 2,
           "k": "code",
           "v": "    AVG(margem_venda) AS margem_media",
@@ -5415,7 +5955,7 @@
           "lang": "sql"
         },
         {
-          "r": 148,
+          "r": 207,
           "c": 2,
           "k": "code",
           "v": "  FROM vendas",
@@ -5424,7 +5964,7 @@
           "lang": "sql"
         },
         {
-          "r": 149,
+          "r": 208,
           "c": 2,
           "k": "code",
           "v": "  WHERE dt_venda >= DATE_SUB(CURRENT_DATE(), INTERVAL 90 DAY)",
@@ -5433,7 +5973,7 @@
           "lang": "sql"
         },
         {
-          "r": 150,
+          "r": 209,
           "c": 2,
           "k": "code",
           "v": "    AND tipo = 'seminovo'",
@@ -5442,7 +5982,7 @@
           "lang": "sql"
         },
         {
-          "r": 151,
+          "r": 210,
           "c": 2,
           "k": "code",
           "v": "    AND canal != 'repasse'",
@@ -5451,7 +5991,7 @@
           "lang": "sql"
         },
         {
-          "r": 152,
+          "r": 211,
           "c": 2,
           "k": "code",
           "v": "  GROUP BY familia",
@@ -5460,7 +6000,7 @@
           "lang": "sql"
         },
         {
-          "r": 153,
+          "r": 212,
           "c": 2,
           "k": "code",
           "v": ")",
@@ -5469,7 +6009,7 @@
           "lang": "sql"
         },
         {
-          "r": 154,
+          "r": 213,
           "c": 2,
           "k": "code",
           "v": "SELECT",
@@ -5478,7 +6018,7 @@
           "lang": "sql"
         },
         {
-          "r": 155,
+          "r": 214,
           "c": 2,
           "k": "code",
           "v": "  p.familia,",
@@ -5487,7 +6027,7 @@
           "lang": "sql"
         },
         {
-          "r": 156,
+          "r": 215,
           "c": 2,
           "k": "code",
           "v": "  COUNT(*) AS carros,",
@@ -5496,7 +6036,7 @@
           "lang": "sql"
         },
         {
-          "r": 157,
+          "r": 216,
           "c": 2,
           "k": "code",
           "v": "  SUM(p.custo_aquisicao) AS valor_em_estoque,",
@@ -5505,7 +6045,7 @@
           "lang": "sql"
         },
         {
-          "r": 158,
+          "r": 217,
           "c": 2,
           "k": "code",
           "v": "  AVG(p.idade_dias) AS dias_medios,",
@@ -5514,7 +6054,7 @@
           "lang": "sql"
         },
         {
-          "r": 159,
+          "r": 218,
           "c": 2,
           "k": "code",
           "v": "  COUNTIF(p.idade_dias > 60) AS carros_60,",
@@ -5523,7 +6063,7 @@
           "lang": "sql"
         },
         {
-          "r": 160,
+          "r": 219,
           "c": 2,
           "k": "code",
           "v": "  COALESCE(v.vendas_90d, 0) AS vendas_90d,",
@@ -5532,7 +6072,7 @@
           "lang": "sql"
         },
         {
-          "r": 161,
+          "r": 220,
           "c": 2,
           "k": "code",
           "v": "  v.margem_media,",
@@ -5541,7 +6081,7 @@
           "lang": "sql"
         },
         {
-          "r": 162,
+          "r": 221,
           "c": 2,
           "k": "code",
           "v": "  SAFE_DIVIDE(COUNT(*), COALESCE(v.vendas_90d, 0) / 90) AS dias_de_cobertura",
@@ -5550,7 +6090,7 @@
           "lang": "sql"
         },
         {
-          "r": 163,
+          "r": 222,
           "c": 2,
           "k": "code",
           "v": "FROM posicao AS p",
@@ -5559,7 +6099,7 @@
           "lang": "sql"
         },
         {
-          "r": 164,
+          "r": 223,
           "c": 2,
           "k": "code",
           "v": "LEFT JOIN vendas_90 AS v USING (familia)",
@@ -5568,7 +6108,7 @@
           "lang": "sql"
         },
         {
-          "r": 165,
+          "r": 224,
           "c": 2,
           "k": "code",
           "v": "GROUP BY p.familia, v.vendas_90d, v.margem_media",
@@ -5577,7 +6117,7 @@
           "lang": "sql"
         },
         {
-          "r": 166,
+          "r": 225,
           "c": 2,
           "k": "code",
           "v": "ORDER BY valor_em_estoque DESC",
@@ -5586,7 +6126,7 @@
           "lang": "sql"
         },
         {
-          "r": 167,
+          "r": 226,
           "c": 2,
           "k": "grp",
           "v": {
@@ -5599,10 +6139,10 @@
           },
           "cs": 11,
           "m": 4,
-          "g": 1
+          "g": 2
         },
         {
-          "r": 170,
+          "r": 229,
           "c": 2,
           "k": "a",
           "v": {
@@ -5617,7 +6157,7 @@
           }
         },
         {
-          "r": 170,
+          "r": 229,
           "c": 8,
           "k": "a",
           "v": {
@@ -5744,7 +6284,63 @@
         "163": "cd",
         "164": "cd",
         "165": "cd",
-        "166": "cd"
+        "166": "cd",
+        "167": "cd",
+        "168": "cd",
+        "169": "cd",
+        "170": "cd",
+        "171": "cd",
+        "172": "cd",
+        "173": "cd",
+        "174": "cd",
+        "175": "cd",
+        "176": "cd",
+        "177": "cd",
+        "178": "cd",
+        "179": "cd",
+        "180": "cd",
+        "181": "cd",
+        "182": "cd",
+        "183": "cd",
+        "184": "cd",
+        "185": "cd",
+        "189": "cd",
+        "190": "cd",
+        "191": "cd",
+        "192": "cd",
+        "193": "cd",
+        "194": "cd",
+        "195": "cd",
+        "196": "cd",
+        "197": "cd",
+        "198": "cd",
+        "199": "cd",
+        "200": "cd",
+        "201": "cd",
+        "202": "cd",
+        "203": "cd",
+        "204": "cd",
+        "205": "cd",
+        "206": "cd",
+        "207": "cd",
+        "208": "cd",
+        "209": "cd",
+        "210": "cd",
+        "211": "cd",
+        "212": "cd",
+        "213": "cd",
+        "214": "cd",
+        "215": "cd",
+        "216": "cd",
+        "217": "cd",
+        "218": "cd",
+        "219": "cd",
+        "220": "cd",
+        "221": "cd",
+        "222": "cd",
+        "223": "cd",
+        "224": "cd",
+        "225": "cd"
       },
       "groups": [
         {
@@ -5754,8 +6350,13 @@
         },
         {
           "from": 142,
-          "to": 166,
-          "sum": 167
+          "to": 185,
+          "sum": 186
+        },
+        {
+          "from": 201,
+          "to": 225,
+          "sum": 226
         }
       ],
       "filters": {}
@@ -6608,7 +7209,574 @@
           "g": 0
         },
         {
+          "r": 76,
+          "c": 2,
+          "k": "h3",
+          "v": "medidas.dax",
+          "cs": 6,
+          "m": 3
+        },
+        {
+          "r": 76,
+          "c": 11,
+          "k": "copy",
+          "v": {
+            "pt": "Copiar",
+            "en": "Copy"
+          },
+          "cs": 2,
+          "m": 1,
+          "code": "Carros (média dos dias) =\nAVERAGEX ( VALUES ( Aging[Data] ), CALCULATE ( COUNTROWS ( Aging ) ) )\n\nR$ Parado =\nAVERAGEX ( VALUES ( Aging[Data] ), CALCULATE ( SUM ( Aging[Valor] ) ) )\n\nAging Médio =\nAVERAGEX (\n    VALUES ( Aging[Data] ),\n    CALCULATE ( DIVIDE ( SUMX ( Aging, Aging[Valor] * Aging[Dias] ), SUM ( Aging[Valor] ) ) )\n)\n\n% do R$ na Faixa =\nDIVIDE ( [R$ Parado], CALCULATE ( [R$ Parado], ALLSELECTED ( Aging[Faixa], Aging[OrdemFaixa] ) ) )\n\n% dos Carros Acima de 60 Dias =\nAVERAGEX (\n    VALUES ( Aging[Data] ),\n    VAR Total = CALCULATE ( COUNTROWS ( Aging ), REMOVEFILTERS ( Aging[Faixa], Aging[OrdemFaixa] ) )\n    VAR Acima = CALCULATE ( COUNTROWS ( Aging ), REMOVEFILTERS ( Aging[Faixa], Aging[OrdemFaixa] ), Aging[Dias] > 60 )\n    RETURN DIVIDE ( Acima + 0, Total )\n)\n\n% 60+ no Último Dia =\nVAR D = MAX ( Aging[Data] )\nRETURN\n    CALCULATE ( [% dos Carros Acima de 60 Dias], Aging[Data] = D )\n\n% 60+ uma Semana Antes =\nVAR D = MAX ( Aging[Data] )\nVAR Antes = CALCULATE ( MAX ( Aging[Data] ), REMOVEFILTERS ( Aging[Data], Aging[Semana] ), Aging[Data] <= D - 7 )\nRETURN\n    IF (\n        NOT ISBLANK ( Antes ),\n        CALCULATE ( [% dos Carros Acima de 60 Dias], REMOVEFILTERS ( Aging[Data], Aging[Semana] ), Aging[Data] = Antes )\n    )\n\nComparação 60+ =\nVAR Hoje = [% 60+ no Último Dia]\nVAR Antes = [% 60+ uma Semana Antes]\nRETURN\n    IF (\n        ISBLANK ( Hoje ) || ISBLANK ( Antes ),\n        \"— vs semana anterior\",\n        IF ( Hoje - Antes >= 0, \"▲ \", \"▼ \" )\n            & FORMAT ( ABS ( Hoje - Antes ) * 100, \"0.0\", \"pt-BR\" ) & \" p.p. vs semana anterior\"\n    )\n\nCor da Comparação 60+ =\nVAR Hoje = [% 60+ no Último Dia]\nVAR Antes = [% 60+ uma Semana Antes]\nRETURN\n    SWITCH (\n        TRUE (),\n        ISBLANK ( Hoje ) || ISBLANK ( Antes ), \"#9A9A9A\",\n        ABS ( DIVIDE ( Hoje - Antes, Antes ) ) < 0.01, \"#D4A21A\",\n        Hoje > Antes, \"#D9434E\",\n        \"#0E8A5A\"\n    )"
+        },
+        {
           "r": 77,
+          "c": 2,
+          "k": "code",
+          "v": "Carros (média dos dias) =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 78,
+          "c": 2,
+          "k": "code",
+          "v": "AVERAGEX ( VALUES ( Aging[Data] ), CALCULATE ( COUNTROWS ( Aging ) ) )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 79,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 80,
+          "c": 2,
+          "k": "code",
+          "v": "R$ Parado =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 81,
+          "c": 2,
+          "k": "code",
+          "v": "AVERAGEX ( VALUES ( Aging[Data] ), CALCULATE ( SUM ( Aging[Valor] ) ) )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 82,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 83,
+          "c": 2,
+          "k": "code",
+          "v": "Aging Médio =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 84,
+          "c": 2,
+          "k": "code",
+          "v": "AVERAGEX (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 85,
+          "c": 2,
+          "k": "code",
+          "v": "    VALUES ( Aging[Data] ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 86,
+          "c": 2,
+          "k": "code",
+          "v": "    CALCULATE ( DIVIDE ( SUMX ( Aging, Aging[Valor] * Aging[Dias] ), SUM ( Aging[Valor] ) ) )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 87,
+          "c": 2,
+          "k": "code",
+          "v": ")",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 88,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 89,
+          "c": 2,
+          "k": "code",
+          "v": "% do R$ na Faixa =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 90,
+          "c": 2,
+          "k": "code",
+          "v": "DIVIDE ( [R$ Parado], CALCULATE ( [R$ Parado], ALLSELECTED ( Aging[Faixa], Aging[OrdemFaixa] ) ) )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 91,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 92,
+          "c": 2,
+          "k": "code",
+          "v": "% dos Carros Acima de 60 Dias =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 93,
+          "c": 2,
+          "k": "code",
+          "v": "AVERAGEX (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 94,
+          "c": 2,
+          "k": "code",
+          "v": "    VALUES ( Aging[Data] ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 95,
+          "c": 2,
+          "k": "code",
+          "v": "    VAR Total = CALCULATE ( COUNTROWS ( Aging ), REMOVEFILTERS ( Aging[Faixa], Aging[OrdemFaixa] ) )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 96,
+          "c": 2,
+          "k": "code",
+          "v": "    VAR Acima = CALCULATE ( COUNTROWS ( Aging ), REMOVEFILTERS ( Aging[Faixa], Aging[OrdemFaixa] ), Aging[Dias] > 60 )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 97,
+          "c": 2,
+          "k": "code",
+          "v": "    RETURN DIVIDE ( Acima + 0, Total )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 98,
+          "c": 2,
+          "k": "code",
+          "v": ")",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 99,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 100,
+          "c": 2,
+          "k": "code",
+          "v": "% 60+ no Último Dia =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 101,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D = MAX ( Aging[Data] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 102,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 103,
+          "c": 2,
+          "k": "code",
+          "v": "    CALCULATE ( [% dos Carros Acima de 60 Dias], Aging[Data] = D )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 104,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 105,
+          "c": 2,
+          "k": "code",
+          "v": "% 60+ uma Semana Antes =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 106,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D = MAX ( Aging[Data] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 107,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Antes = CALCULATE ( MAX ( Aging[Data] ), REMOVEFILTERS ( Aging[Data], Aging[Semana] ), Aging[Data] <= D - 7 )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 108,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 109,
+          "c": 2,
+          "k": "code",
+          "v": "    IF (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 110,
+          "c": 2,
+          "k": "code",
+          "v": "        NOT ISBLANK ( Antes ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 111,
+          "c": 2,
+          "k": "code",
+          "v": "        CALCULATE ( [% dos Carros Acima de 60 Dias], REMOVEFILTERS ( Aging[Data], Aging[Semana] ), Aging[Data] = Antes )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 112,
+          "c": 2,
+          "k": "code",
+          "v": "    )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 113,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 114,
+          "c": 2,
+          "k": "code",
+          "v": "Comparação 60+ =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 115,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Hoje = [% 60+ no Último Dia]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 116,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Antes = [% 60+ uma Semana Antes]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 117,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 118,
+          "c": 2,
+          "k": "code",
+          "v": "    IF (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 119,
+          "c": 2,
+          "k": "code",
+          "v": "        ISBLANK ( Hoje ) || ISBLANK ( Antes ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 120,
+          "c": 2,
+          "k": "code",
+          "v": "        \"— vs semana anterior\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 121,
+          "c": 2,
+          "k": "code",
+          "v": "        IF ( Hoje - Antes >= 0, \"▲ \", \"▼ \" )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 122,
+          "c": 2,
+          "k": "code",
+          "v": "            & FORMAT ( ABS ( Hoje - Antes ) * 100, \"0.0\", \"pt-BR\" ) & \" p.p. vs semana anterior\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 123,
+          "c": 2,
+          "k": "code",
+          "v": "    )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 124,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 125,
+          "c": 2,
+          "k": "code",
+          "v": "Cor da Comparação 60+ =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 126,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Hoje = [% 60+ no Último Dia]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 127,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Antes = [% 60+ uma Semana Antes]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 128,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 129,
+          "c": 2,
+          "k": "code",
+          "v": "    SWITCH (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 130,
+          "c": 2,
+          "k": "code",
+          "v": "        TRUE (),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 131,
+          "c": 2,
+          "k": "code",
+          "v": "        ISBLANK ( Hoje ) || ISBLANK ( Antes ), \"#9A9A9A\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 132,
+          "c": 2,
+          "k": "code",
+          "v": "        ABS ( DIVIDE ( Hoje - Antes, Antes ) ) < 0.01, \"#D4A21A\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 133,
+          "c": 2,
+          "k": "code",
+          "v": "        Hoje > Antes, \"#D9434E\",",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 134,
+          "c": 2,
+          "k": "code",
+          "v": "        \"#0E8A5A\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 135,
+          "c": 2,
+          "k": "code",
+          "v": "    )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 136,
+          "c": 2,
+          "k": "grp",
+          "v": {
+            "pt": "Mostrar o arquivo inteiro, 59 linhas",
+            "en": "Show the whole file, 59 lines"
+          },
+          "alt": {
+            "pt": "Mostrar menos",
+            "en": "Show less"
+          },
+          "cs": 11,
+          "m": 4,
+          "g": 1
+        },
+        {
+          "r": 139,
           "c": 2,
           "k": "a",
           "v": {
@@ -6623,7 +7791,7 @@
           }
         },
         {
-          "r": 77,
+          "r": 139,
           "c": 8,
           "k": "a",
           "v": {
@@ -6679,13 +7847,77 @@
         "70": "cd",
         "71": "cd",
         "72": "cd",
-        "73": "cd"
+        "73": "cd",
+        "77": "cd",
+        "78": "cd",
+        "79": "cd",
+        "80": "cd",
+        "81": "cd",
+        "82": "cd",
+        "83": "cd",
+        "84": "cd",
+        "85": "cd",
+        "86": "cd",
+        "87": "cd",
+        "88": "cd",
+        "89": "cd",
+        "90": "cd",
+        "91": "cd",
+        "92": "cd",
+        "93": "cd",
+        "94": "cd",
+        "95": "cd",
+        "96": "cd",
+        "97": "cd",
+        "98": "cd",
+        "99": "cd",
+        "100": "cd",
+        "101": "cd",
+        "102": "cd",
+        "103": "cd",
+        "104": "cd",
+        "105": "cd",
+        "106": "cd",
+        "107": "cd",
+        "108": "cd",
+        "109": "cd",
+        "110": "cd",
+        "111": "cd",
+        "112": "cd",
+        "113": "cd",
+        "114": "cd",
+        "115": "cd",
+        "116": "cd",
+        "117": "cd",
+        "118": "cd",
+        "119": "cd",
+        "120": "cd",
+        "121": "cd",
+        "122": "cd",
+        "123": "cd",
+        "124": "cd",
+        "125": "cd",
+        "126": "cd",
+        "127": "cd",
+        "128": "cd",
+        "129": "cd",
+        "130": "cd",
+        "131": "cd",
+        "132": "cd",
+        "133": "cd",
+        "134": "cd",
+        "135": "cd"
       },
       "groups": [
         {
           "from": 46,
           "to": 73,
           "sum": 74
+        },
+        {
+          "from": 89,
+          "to": 135,
+          "sum": 136
         }
       ],
       "filters": {}
@@ -7209,7 +8441,7 @@
           "r": 39,
           "c": 2,
           "k": "h3",
-          "v": "fila_entrada.pq",
+          "v": "fila_entrada.pq · Power Query (M)",
           "cs": 6,
           "m": 3
         },
@@ -7223,7 +8455,7 @@
           },
           "cs": 2,
           "m": 1,
-          "code": "let\n    Fonte = Excel.CurrentWorkbook(){[Name = \"Fila\"]}[Content],\n    Tipos = Table.TransformColumnTypes(Fonte, {\n        {\"Placa\", type text}, {\"Loja\", type text},\n        {\"DataCompra\", type date}, {\"DataPatio\", type date}, {\"Custo\", Currency.Type}\n    }),\n    Hoje = Date.From(DateTime.LocalNow()),\n    Espera = Table.AddColumn(Tipos, \"DiasEsperando\", each\n        if [DataPatio] = null then Duration.Days(Hoje - [DataCompra])\n        else Duration.Days([DataPatio] - [DataCompra]), Int64.Type),\n    Situacao = Table.AddColumn(Espera, \"Situacao\", each\n        if [DataPatio] <> null then \"No pátio\"\n        else if [DiasEsperando] > 15 then \"Atrasado\"\n        else \"A caminho\", type text),\n    Ordenado = Table.Sort(Situacao, {{\"DiasEsperando\", Order.Descending}})\nin\n    Ordenado"
+          "code": "let\n    Sql = \"\n        SELECT posicao, chassi, placa, marca, modelo, loja, dias, custo\n        FROM `projeto.estoque.fila_entrada`\n        WHERE posicao >= DATE_SUB(CURRENT_DATE(), INTERVAL 60 DAY)\n    \",\n    Projeto = GoogleBigQuery.Database([BillingProject = \"projeto\"]){[Name = \"projeto\"]}[Data],\n    Fonte = Value.NativeQuery(Projeto, Sql, null, [EnableFolding = false]),\n    Tipado = Table.TransformColumnTypes(Fonte, {\n        {\"posicao\", type date}, {\"chassi\", type text}, {\"placa\", type text},\n        {\"marca\", type text}, {\"modelo\", type text}, {\"loja\", type text},\n        {\"dias\", Int64.Type}, {\"custo\", Currency.Type}\n    }),\n    Limpo = Table.TransformColumns(Tipado, {\n        {\"placa\", each Text.Upper(Text.Trim(_)), type text},\n        {\"marca\", each Text.Upper(Text.Trim(_)), type text},\n        {\"loja\", each Text.Upper(Text.Trim(_)), type text}\n    }),\n    MarcaPadrao = Table.ReplaceValue(Limpo, each [marca],\n        each if List.Contains({\"GM - CHEVROLET\", \"GM\"}, [marca]) then \"CHEVROLET\"\n             else if List.Contains({\"VW - VOLKSWAGEN\", \"VW\"}, [marca]) then \"VOLKSWAGEN\"\n             else if [marca] = null then \"NÃO INFORMADO\"\n             else [marca],\n        Replacer.ReplaceValue, {\"marca\"}),\n    Faixa = Table.AddColumn(MarcaPadrao, \"faixa\", each\n        if [dias] <= 7 then \"0-7\"\n        else if [dias] <= 15 then \"8-15\"\n        else if [dias] <= 30 then \"16-30\"\n        else if [dias] <= 60 then \"31-60\"\n        else \"60+\", type text),\n    Veiculo = Table.AddColumn(Faixa, \"veiculo\", each\n        [marca] & \" \" & Text.Combine(List.FirstN(Text.Split([modelo], \" \"), 3), \" \"), type text)\nin\n    Veiculo"
         },
         {
           "r": 40,
@@ -7238,7 +8470,7 @@
           "r": 41,
           "c": 2,
           "k": "code",
-          "v": "    Fonte = Excel.CurrentWorkbook(){[Name = \"Fila\"]}[Content],",
+          "v": "    Sql = \"",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7247,7 +8479,7 @@
           "r": 42,
           "c": 2,
           "k": "code",
-          "v": "    Tipos = Table.TransformColumnTypes(Fonte, {",
+          "v": "        SELECT posicao, chassi, placa, marca, modelo, loja, dias, custo",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7256,7 +8488,7 @@
           "r": 43,
           "c": 2,
           "k": "code",
-          "v": "        {\"Placa\", type text}, {\"Loja\", type text},",
+          "v": "        FROM `projeto.estoque.fila_entrada`",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7265,7 +8497,7 @@
           "r": 44,
           "c": 2,
           "k": "code",
-          "v": "        {\"DataCompra\", type date}, {\"DataPatio\", type date}, {\"Custo\", Currency.Type}",
+          "v": "        WHERE posicao >= DATE_SUB(CURRENT_DATE(), INTERVAL 60 DAY)",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7274,7 +8506,7 @@
           "r": 45,
           "c": 2,
           "k": "code",
-          "v": "    }),",
+          "v": "    \",",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7283,7 +8515,7 @@
           "r": 46,
           "c": 2,
           "k": "code",
-          "v": "    Hoje = Date.From(DateTime.LocalNow()),",
+          "v": "    Projeto = GoogleBigQuery.Database([BillingProject = \"projeto\"]){[Name = \"projeto\"]}[Data],",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7292,7 +8524,7 @@
           "r": 47,
           "c": 2,
           "k": "code",
-          "v": "    Espera = Table.AddColumn(Tipos, \"DiasEsperando\", each",
+          "v": "    Fonte = Value.NativeQuery(Projeto, Sql, null, [EnableFolding = false]),",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7301,7 +8533,7 @@
           "r": 48,
           "c": 2,
           "k": "code",
-          "v": "        if [DataPatio] = null then Duration.Days(Hoje - [DataCompra])",
+          "v": "    Tipado = Table.TransformColumnTypes(Fonte, {",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7310,7 +8542,7 @@
           "r": 49,
           "c": 2,
           "k": "code",
-          "v": "        else Duration.Days([DataPatio] - [DataCompra]), Int64.Type),",
+          "v": "        {\"posicao\", type date}, {\"chassi\", type text}, {\"placa\", type text},",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7319,7 +8551,7 @@
           "r": 50,
           "c": 2,
           "k": "code",
-          "v": "    Situacao = Table.AddColumn(Espera, \"Situacao\", each",
+          "v": "        {\"marca\", type text}, {\"modelo\", type text}, {\"loja\", type text},",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7328,7 +8560,7 @@
           "r": 51,
           "c": 2,
           "k": "code",
-          "v": "        if [DataPatio] <> null then \"No pátio\"",
+          "v": "        {\"dias\", Int64.Type}, {\"custo\", Currency.Type}",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7337,7 +8569,7 @@
           "r": 52,
           "c": 2,
           "k": "code",
-          "v": "        else if [DiasEsperando] > 15 then \"Atrasado\"",
+          "v": "    }),",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7346,7 +8578,7 @@
           "r": 53,
           "c": 2,
           "k": "code",
-          "v": "        else \"A caminho\", type text),",
+          "v": "    Limpo = Table.TransformColumns(Tipado, {",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7355,7 +8587,7 @@
           "r": 54,
           "c": 2,
           "k": "code",
-          "v": "    Ordenado = Table.Sort(Situacao, {{\"DiasEsperando\", Order.Descending}})",
+          "v": "        {\"placa\", each Text.Upper(Text.Trim(_)), type text},",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7364,7 +8596,7 @@
           "r": 55,
           "c": 2,
           "k": "code",
-          "v": "in",
+          "v": "        {\"marca\", each Text.Upper(Text.Trim(_)), type text},",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7373,7 +8605,7 @@
           "r": 56,
           "c": 2,
           "k": "code",
-          "v": "    Ordenado",
+          "v": "        {\"loja\", each Text.Upper(Text.Trim(_)), type text}",
           "cs": 11,
           "m": 4,
           "lang": "pq"
@@ -7381,10 +8613,163 @@
         {
           "r": 57,
           "c": 2,
+          "k": "code",
+          "v": "    }),",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 58,
+          "c": 2,
+          "k": "code",
+          "v": "    MarcaPadrao = Table.ReplaceValue(Limpo, each [marca],",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 59,
+          "c": 2,
+          "k": "code",
+          "v": "        each if List.Contains({\"GM - CHEVROLET\", \"GM\"}, [marca]) then \"CHEVROLET\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 60,
+          "c": 2,
+          "k": "code",
+          "v": "             else if List.Contains({\"VW - VOLKSWAGEN\", \"VW\"}, [marca]) then \"VOLKSWAGEN\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 61,
+          "c": 2,
+          "k": "code",
+          "v": "             else if [marca] = null then \"NÃO INFORMADO\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 62,
+          "c": 2,
+          "k": "code",
+          "v": "             else [marca],",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 63,
+          "c": 2,
+          "k": "code",
+          "v": "        Replacer.ReplaceValue, {\"marca\"}),",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 64,
+          "c": 2,
+          "k": "code",
+          "v": "    Faixa = Table.AddColumn(MarcaPadrao, \"faixa\", each",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 65,
+          "c": 2,
+          "k": "code",
+          "v": "        if [dias] <= 7 then \"0-7\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 66,
+          "c": 2,
+          "k": "code",
+          "v": "        else if [dias] <= 15 then \"8-15\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 67,
+          "c": 2,
+          "k": "code",
+          "v": "        else if [dias] <= 30 then \"16-30\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 68,
+          "c": 2,
+          "k": "code",
+          "v": "        else if [dias] <= 60 then \"31-60\"",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 69,
+          "c": 2,
+          "k": "code",
+          "v": "        else \"60+\", type text),",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 70,
+          "c": 2,
+          "k": "code",
+          "v": "    Veiculo = Table.AddColumn(Faixa, \"veiculo\", each",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 71,
+          "c": 2,
+          "k": "code",
+          "v": "        [marca] & \" \" & Text.Combine(List.FirstN(Text.Split([modelo], \" \"), 3), \" \"), type text)",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 72,
+          "c": 2,
+          "k": "code",
+          "v": "in",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 73,
+          "c": 2,
+          "k": "code",
+          "v": "    Veiculo",
+          "cs": 11,
+          "m": 4,
+          "lang": "pq"
+        },
+        {
+          "r": 74,
+          "c": 2,
           "k": "grp",
           "v": {
-            "pt": "Mostrar o arquivo inteiro, 17 linhas",
-            "en": "Show the whole file, 17 lines"
+            "pt": "Mostrar o arquivo inteiro, 34 linhas",
+            "en": "Show the whole file, 34 lines"
           },
           "alt": {
             "pt": "Mostrar menos",
@@ -7395,7 +8780,556 @@
           "g": 0
         },
         {
-          "r": 60,
+          "r": 76,
+          "c": 2,
+          "k": "h3",
+          "v": "medidas.dax",
+          "cs": 6,
+          "m": 3
+        },
+        {
+          "r": 76,
+          "c": 11,
+          "k": "copy",
+          "v": {
+            "pt": "Copiar",
+            "en": "Copy"
+          },
+          "cs": 2,
+          "m": 1,
+          "code": "Veículos na Fila =\nDISTINCTCOUNT ( Fila[Placa] )\n\nDias Médios =\nAVERAGE ( Fila[Dias] )\n\n% Acima de 30 Dias =\nDIVIDE ( CALCULATE ( [Veículos na Fila], Fila[Dias] > 30 ), [Veículos na Fila] )\n\nData Anterior =\nVAR Atual = MAX ( Calendario[Data] )\nRETURN\n    CALCULATE ( MAX ( Calendario[Data] ), REMOVEFILTERS ( Calendario ), Calendario[Data] < Atual )\n\nΔ Veículos =\nVAR Anterior = [Data Anterior]\nRETURN\n    [Veículos na Fila]\n        - CALCULATE ( [Veículos na Fila], REMOVEFILTERS ( Calendario ), Calendario[Data] = Anterior )\n\nEntraram =\nVAR D0 = MAX ( Calendario[Data] )\nVAR D1 = [Data Anterior]\nVAR Hoje = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D0 )\nVAR Ontem = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D1 )\nRETURN\n    COUNTROWS ( EXCEPT ( Hoje, Ontem ) ) + 0\n\nSaíram =\nVAR D0 = MAX ( Calendario[Data] )\nVAR D1 = [Data Anterior]\nVAR Hoje = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D0 )\nVAR Ontem = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D1 )\nRETURN\n    COUNTROWS ( EXCEPT ( Ontem, Hoje ) ) + 0\n\nVeículos na Data =\nVAR D = MAX ( Serie[Data] )\nRETURN\n    CALCULATE ( [Veículos na Fila], REMOVEFILTERS ( Calendario ), Fila[Data] = D )\n\nData do Pico =\nMAXX ( TOPN ( 1, ALL ( Serie[Data] ), [Veículos na Data], DESC ), Serie[Data] )\n\nRank da Placa =\nRANKX (\n    ALLSELECTED ( Fila[Placa] ),\n    CALCULATE ( MAX ( Fila[Dias] ) + MAX ( Fila[Custo] ) / 1000000000 ),\n    ,\n    DESC,\n    DENSE\n)\n\nCor dos Dias Médios =\nVAR D = [Dias Médios]\nRETURN\n    SWITCH ( TRUE (), ISBLANK ( D ), BLANK (), D <= 15, \"#DFF3EA\", D <= 30, \"#FBF0CF\", \"#F8DADC\" )"
+        },
+        {
+          "r": 77,
+          "c": 2,
+          "k": "code",
+          "v": "Veículos na Fila =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 78,
+          "c": 2,
+          "k": "code",
+          "v": "DISTINCTCOUNT ( Fila[Placa] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 79,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 80,
+          "c": 2,
+          "k": "code",
+          "v": "Dias Médios =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 81,
+          "c": 2,
+          "k": "code",
+          "v": "AVERAGE ( Fila[Dias] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 82,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 83,
+          "c": 2,
+          "k": "code",
+          "v": "% Acima de 30 Dias =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 84,
+          "c": 2,
+          "k": "code",
+          "v": "DIVIDE ( CALCULATE ( [Veículos na Fila], Fila[Dias] > 30 ), [Veículos na Fila] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 85,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 86,
+          "c": 2,
+          "k": "code",
+          "v": "Data Anterior =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 87,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Atual = MAX ( Calendario[Data] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 88,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 89,
+          "c": 2,
+          "k": "code",
+          "v": "    CALCULATE ( MAX ( Calendario[Data] ), REMOVEFILTERS ( Calendario ), Calendario[Data] < Atual )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 90,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 91,
+          "c": 2,
+          "k": "code",
+          "v": "Δ Veículos =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 92,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Anterior = [Data Anterior]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 93,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 94,
+          "c": 2,
+          "k": "code",
+          "v": "    [Veículos na Fila]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 95,
+          "c": 2,
+          "k": "code",
+          "v": "        - CALCULATE ( [Veículos na Fila], REMOVEFILTERS ( Calendario ), Calendario[Data] = Anterior )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 96,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 97,
+          "c": 2,
+          "k": "code",
+          "v": "Entraram =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 98,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D0 = MAX ( Calendario[Data] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 99,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D1 = [Data Anterior]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 100,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Hoje = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D0 )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 101,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Ontem = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D1 )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 102,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 103,
+          "c": 2,
+          "k": "code",
+          "v": "    COUNTROWS ( EXCEPT ( Hoje, Ontem ) ) + 0",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 104,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 105,
+          "c": 2,
+          "k": "code",
+          "v": "Saíram =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 106,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D0 = MAX ( Calendario[Data] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 107,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D1 = [Data Anterior]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 108,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Hoje = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D0 )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 109,
+          "c": 2,
+          "k": "code",
+          "v": "VAR Ontem = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D1 )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 110,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 111,
+          "c": 2,
+          "k": "code",
+          "v": "    COUNTROWS ( EXCEPT ( Ontem, Hoje ) ) + 0",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 112,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 113,
+          "c": 2,
+          "k": "code",
+          "v": "Veículos na Data =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 114,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D = MAX ( Serie[Data] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 115,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 116,
+          "c": 2,
+          "k": "code",
+          "v": "    CALCULATE ( [Veículos na Fila], REMOVEFILTERS ( Calendario ), Fila[Data] = D )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 117,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 118,
+          "c": 2,
+          "k": "code",
+          "v": "Data do Pico =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 119,
+          "c": 2,
+          "k": "code",
+          "v": "MAXX ( TOPN ( 1, ALL ( Serie[Data] ), [Veículos na Data], DESC ), Serie[Data] )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 120,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 121,
+          "c": 2,
+          "k": "code",
+          "v": "Rank da Placa =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 122,
+          "c": 2,
+          "k": "code",
+          "v": "RANKX (",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 123,
+          "c": 2,
+          "k": "code",
+          "v": "    ALLSELECTED ( Fila[Placa] ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 124,
+          "c": 2,
+          "k": "code",
+          "v": "    CALCULATE ( MAX ( Fila[Dias] ) + MAX ( Fila[Custo] ) / 1000000000 ),",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 125,
+          "c": 2,
+          "k": "code",
+          "v": "    ,",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 126,
+          "c": 2,
+          "k": "code",
+          "v": "    DESC,",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 127,
+          "c": 2,
+          "k": "code",
+          "v": "    DENSE",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 128,
+          "c": 2,
+          "k": "code",
+          "v": ")",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 129,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 130,
+          "c": 2,
+          "k": "code",
+          "v": "Cor dos Dias Médios =",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 131,
+          "c": 2,
+          "k": "code",
+          "v": "VAR D = [Dias Médios]",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 132,
+          "c": 2,
+          "k": "code",
+          "v": "RETURN",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 133,
+          "c": 2,
+          "k": "code",
+          "v": "    SWITCH ( TRUE (), ISBLANK ( D ), BLANK (), D <= 15, \"#DFF3EA\", D <= 30, \"#FBF0CF\", \"#F8DADC\" )",
+          "cs": 11,
+          "m": 4,
+          "lang": "dax"
+        },
+        {
+          "r": 134,
+          "c": 2,
+          "k": "grp",
+          "v": {
+            "pt": "Mostrar o arquivo inteiro, 57 linhas",
+            "en": "Show the whole file, 57 lines"
+          },
+          "alt": {
+            "pt": "Mostrar menos",
+            "en": "Show less"
+          },
+          "cs": 11,
+          "m": 4,
+          "g": 1
+        },
+        {
+          "r": 137,
           "c": 2,
           "k": "lab",
           "v": {
@@ -7405,7 +9339,7 @@
           "cs": 4
         },
         {
-          "r": 61,
+          "r": 138,
           "c": 2,
           "k": "h1",
           "v": {
@@ -7416,7 +9350,7 @@
           "cls": "h1s"
         },
         {
-          "r": 62,
+          "r": 139,
           "c": 2,
           "k": "t",
           "v": {
@@ -7427,7 +9361,7 @@
           "cls": "big"
         },
         {
-          "r": 64,
+          "r": 141,
           "c": 2,
           "k": "h2",
           "v": {
@@ -7437,7 +9371,7 @@
           "cs": 7
         },
         {
-          "r": 64,
+          "r": 141,
           "c": 11,
           "k": "chip",
           "v": {
@@ -7449,7 +9383,7 @@
           "cls": "grp"
         },
         {
-          "r": 65,
+          "r": 142,
           "c": 2,
           "k": "tm",
           "v": {
@@ -7459,7 +9393,7 @@
           "cs": 11
         },
         {
-          "r": 66,
+          "r": 143,
           "c": 2,
           "k": "a",
           "v": {
@@ -7475,7 +9409,7 @@
           }
         },
         {
-          "r": 68,
+          "r": 145,
           "c": 2,
           "k": "h2",
           "v": {
@@ -7485,7 +9419,7 @@
           "cs": 7
         },
         {
-          "r": 68,
+          "r": 145,
           "c": 11,
           "k": "chip",
           "v": {
@@ -7497,7 +9431,7 @@
           "cls": "grp"
         },
         {
-          "r": 69,
+          "r": 146,
           "c": 2,
           "k": "tm",
           "v": {
@@ -7507,7 +9441,7 @@
           "cs": 11
         },
         {
-          "r": 70,
+          "r": 147,
           "c": 2,
           "k": "a",
           "v": {
@@ -7523,7 +9457,7 @@
           }
         },
         {
-          "r": 72,
+          "r": 149,
           "c": 2,
           "k": "h2",
           "v": {
@@ -7533,7 +9467,7 @@
           "cs": 11
         },
         {
-          "r": 73,
+          "r": 150,
           "c": 2,
           "k": "num",
           "v": 1,
@@ -7541,7 +9475,7 @@
           "cls": "ctr"
         },
         {
-          "r": 73,
+          "r": 150,
           "c": 3,
           "k": "t",
           "v": {
@@ -7552,7 +9486,7 @@
           "m": 3
         },
         {
-          "r": 74,
+          "r": 151,
           "c": 2,
           "k": "num",
           "v": 2,
@@ -7560,7 +9494,7 @@
           "cls": "ctr"
         },
         {
-          "r": 74,
+          "r": 151,
           "c": 3,
           "k": "t",
           "v": {
@@ -7571,7 +9505,7 @@
           "m": 3
         },
         {
-          "r": 75,
+          "r": 152,
           "c": 2,
           "k": "num",
           "v": 3,
@@ -7579,7 +9513,7 @@
           "cls": "ctr"
         },
         {
-          "r": 75,
+          "r": 152,
           "c": 3,
           "k": "t",
           "v": {
@@ -7590,7 +9524,7 @@
           "m": 3
         },
         {
-          "r": 76,
+          "r": 153,
           "c": 2,
           "k": "num",
           "v": 4,
@@ -7598,7 +9532,7 @@
           "cls": "ctr"
         },
         {
-          "r": 76,
+          "r": 153,
           "c": 3,
           "k": "t",
           "v": {
@@ -7609,7 +9543,7 @@
           "m": 3
         },
         {
-          "r": 77,
+          "r": 154,
           "c": 2,
           "k": "num",
           "v": 5,
@@ -7617,7 +9551,7 @@
           "cls": "ctr"
         },
         {
-          "r": 77,
+          "r": 154,
           "c": 3,
           "k": "t",
           "v": {
@@ -7628,7 +9562,7 @@
           "m": 3
         },
         {
-          "r": 79,
+          "r": 156,
           "c": 2,
           "k": "h2",
           "v": {
@@ -7638,7 +9572,7 @@
           "cs": 11
         },
         {
-          "r": 80,
+          "r": 157,
           "c": 2,
           "k": "t",
           "v": {
@@ -7649,7 +9583,7 @@
           "cls": "big"
         },
         {
-          "r": 82,
+          "r": 159,
           "c": 2,
           "k": "h2",
           "v": {
@@ -7659,7 +9593,7 @@
           "cs": 5
         },
         {
-          "r": 82,
+          "r": 159,
           "c": 7,
           "k": "tm",
           "v": {
@@ -7669,7 +9603,7 @@
           "cs": 6
         },
         {
-          "r": 83,
+          "r": 160,
           "c": 2,
           "k": "h3",
           "v": "executar.py",
@@ -7677,7 +9611,7 @@
           "m": 3
         },
         {
-          "r": 83,
+          "r": 160,
           "c": 11,
           "k": "copy",
           "v": {
@@ -7689,7 +9623,7 @@
           "code": "\"\"\"Roda um relatório semanal: consulta, valida, monta os documentos e prepara o envio.\"\"\"\nimport argparse\nimport logging\nimport sys\nfrom dataclasses import dataclass\nfrom enum import IntEnum\nfrom pathlib import Path\n\nfrom consultas import consultar\nfrom documentos import montar_pdf, montar_excel\nfrom envio import preparar_rascunho\nfrom validacoes import validar_dados, validar_documento\n\nlog = logging.getLogger(\"relatorios\")\n\n\nclass Saida(IntEnum):\n    OK = 0\n    DADOS_BLOQUEADOS = 2\n    DOCUMENTO_REPROVADO = 3\n    FALHA_NO_ENVIO = 4\n\n\n@dataclass(frozen=True)\nclass Regional:\n    nome: str\n    gestor: str\n    email: str\n    copia: tuple[str, ...] = ()\n\n\ndef executar(relatorio: str, regionais: list[Regional], pasta: Path, enviar: bool) -> Saida:\n    dados = consultar(relatorio)\n    problemas = validar_dados(relatorio, dados)\n    if problemas:\n        for p in problemas:\n            log.error(\"dados: %s\", p)\n        return Saida.DADOS_BLOQUEADOS\n\n    prontos = []\n    for regional in regionais:\n        parte = dados[dados[\"regional\"] == regional.nome]\n        pdf = montar_pdf(relatorio, parte, destino=pasta / f\"{relatorio}_{regional.nome}.pdf\")\n        xlsx = montar_excel(parte, destino=pasta / f\"{relatorio}_{regional.nome}.xlsx\")\n        erros = validar_documento(pdf, esperado=parte)\n        if erros:\n            log.error(\"%s: documento reprovado: %s\", regional.nome, \"; \".join(erros))\n            return Saida.DOCUMENTO_REPROVADO\n        prontos.append((regional, pdf, xlsx))\n\n    if not enviar:\n        log.info(\"%d documentos prontos, nada enviado (sem --enviar)\", len(prontos))\n        return Saida.OK\n\n    falhas = []\n    for regional, pdf, xlsx in prontos:\n        try:\n            preparar_rascunho(para=regional.email, copia=regional.copia,\n                              saudacao=regional.gestor.split()[0], anexos=[pdf, xlsx])\n        except OSError as erro:\n            falhas.append(regional.nome)\n            log.error(\"%s: falha no envio: %s\", regional.nome, erro)\n    return Saida.FALHA_NO_ENVIO if falhas else Saida.OK\n\n\nif __name__ == \"__main__\":\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"relatorio\")\n    ap.add_argument(\"--enviar\", action=\"store_true\")\n    args = ap.parse_args()\n    logging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(message)s\")\n    from config import carregar_regionais, pasta_da_semana\n    sys.exit(executar(args.relatorio, carregar_regionais(), pasta_da_semana(), args.enviar))"
         },
         {
-          "r": 84,
+          "r": 161,
           "c": 2,
           "k": "code",
           "v": "\"\"\"Roda um relatório semanal: consulta, valida, monta os documentos e prepara o envio.\"\"\"",
@@ -7698,7 +9632,7 @@
           "lang": "py"
         },
         {
-          "r": 85,
+          "r": 162,
           "c": 2,
           "k": "code",
           "v": "import argparse",
@@ -7707,7 +9641,7 @@
           "lang": "py"
         },
         {
-          "r": 86,
+          "r": 163,
           "c": 2,
           "k": "code",
           "v": "import logging",
@@ -7716,7 +9650,7 @@
           "lang": "py"
         },
         {
-          "r": 87,
+          "r": 164,
           "c": 2,
           "k": "code",
           "v": "import sys",
@@ -7725,7 +9659,7 @@
           "lang": "py"
         },
         {
-          "r": 88,
+          "r": 165,
           "c": 2,
           "k": "code",
           "v": "from dataclasses import dataclass",
@@ -7734,7 +9668,7 @@
           "lang": "py"
         },
         {
-          "r": 89,
+          "r": 166,
           "c": 2,
           "k": "code",
           "v": "from enum import IntEnum",
@@ -7743,7 +9677,7 @@
           "lang": "py"
         },
         {
-          "r": 90,
+          "r": 167,
           "c": 2,
           "k": "code",
           "v": "from pathlib import Path",
@@ -7752,712 +9686,10 @@
           "lang": "py"
         },
         {
-          "r": 91,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 92,
-          "c": 2,
-          "k": "code",
-          "v": "from consultas import consultar",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 93,
-          "c": 2,
-          "k": "code",
-          "v": "from documentos import montar_pdf, montar_excel",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 94,
-          "c": 2,
-          "k": "code",
-          "v": "from envio import preparar_rascunho",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 95,
-          "c": 2,
-          "k": "code",
-          "v": "from validacoes import validar_dados, validar_documento",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 96,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 97,
-          "c": 2,
-          "k": "code",
-          "v": "log = logging.getLogger(\"relatorios\")",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 98,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 99,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 100,
-          "c": 2,
-          "k": "code",
-          "v": "class Saida(IntEnum):",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 101,
-          "c": 2,
-          "k": "code",
-          "v": "    OK = 0",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 102,
-          "c": 2,
-          "k": "code",
-          "v": "    DADOS_BLOQUEADOS = 2",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 103,
-          "c": 2,
-          "k": "code",
-          "v": "    DOCUMENTO_REPROVADO = 3",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 104,
-          "c": 2,
-          "k": "code",
-          "v": "    FALHA_NO_ENVIO = 4",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 105,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 106,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 107,
-          "c": 2,
-          "k": "code",
-          "v": "@dataclass(frozen=True)",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 108,
-          "c": 2,
-          "k": "code",
-          "v": "class Regional:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 109,
-          "c": 2,
-          "k": "code",
-          "v": "    nome: str",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 110,
-          "c": 2,
-          "k": "code",
-          "v": "    gestor: str",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 111,
-          "c": 2,
-          "k": "code",
-          "v": "    email: str",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 112,
-          "c": 2,
-          "k": "code",
-          "v": "    copia: tuple[str, ...] = ()",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 113,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 114,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 115,
-          "c": 2,
-          "k": "code",
-          "v": "def executar(relatorio: str, regionais: list[Regional], pasta: Path, enviar: bool) -> Saida:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 116,
-          "c": 2,
-          "k": "code",
-          "v": "    dados = consultar(relatorio)",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 117,
-          "c": 2,
-          "k": "code",
-          "v": "    problemas = validar_dados(relatorio, dados)",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 118,
-          "c": 2,
-          "k": "code",
-          "v": "    if problemas:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 119,
-          "c": 2,
-          "k": "code",
-          "v": "        for p in problemas:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 120,
-          "c": 2,
-          "k": "code",
-          "v": "            log.error(\"dados: %s\", p)",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 121,
-          "c": 2,
-          "k": "code",
-          "v": "        return Saida.DADOS_BLOQUEADOS",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 122,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 123,
-          "c": 2,
-          "k": "code",
-          "v": "    prontos = []",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 124,
-          "c": 2,
-          "k": "code",
-          "v": "    for regional in regionais:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 125,
-          "c": 2,
-          "k": "code",
-          "v": "        parte = dados[dados[\"regional\"] == regional.nome]",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 126,
-          "c": 2,
-          "k": "code",
-          "v": "        pdf = montar_pdf(relatorio, parte, destino=pasta / f\"{relatorio}_{regional.nome}.pdf\")",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 127,
-          "c": 2,
-          "k": "code",
-          "v": "        xlsx = montar_excel(parte, destino=pasta / f\"{relatorio}_{regional.nome}.xlsx\")",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 128,
-          "c": 2,
-          "k": "code",
-          "v": "        erros = validar_documento(pdf, esperado=parte)",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 129,
-          "c": 2,
-          "k": "code",
-          "v": "        if erros:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 130,
-          "c": 2,
-          "k": "code",
-          "v": "            log.error(\"%s: documento reprovado: %s\", regional.nome, \"; \".join(erros))",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 131,
-          "c": 2,
-          "k": "code",
-          "v": "            return Saida.DOCUMENTO_REPROVADO",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 132,
-          "c": 2,
-          "k": "code",
-          "v": "        prontos.append((regional, pdf, xlsx))",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 133,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 134,
-          "c": 2,
-          "k": "code",
-          "v": "    if not enviar:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 135,
-          "c": 2,
-          "k": "code",
-          "v": "        log.info(\"%d documentos prontos, nada enviado (sem --enviar)\", len(prontos))",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 136,
-          "c": 2,
-          "k": "code",
-          "v": "        return Saida.OK",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 137,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 138,
-          "c": 2,
-          "k": "code",
-          "v": "    falhas = []",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 139,
-          "c": 2,
-          "k": "code",
-          "v": "    for regional, pdf, xlsx in prontos:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 140,
-          "c": 2,
-          "k": "code",
-          "v": "        try:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 141,
-          "c": 2,
-          "k": "code",
-          "v": "            preparar_rascunho(para=regional.email, copia=regional.copia,",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 142,
-          "c": 2,
-          "k": "code",
-          "v": "                              saudacao=regional.gestor.split()[0], anexos=[pdf, xlsx])",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 143,
-          "c": 2,
-          "k": "code",
-          "v": "        except OSError as erro:",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 144,
-          "c": 2,
-          "k": "code",
-          "v": "            falhas.append(regional.nome)",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 145,
-          "c": 2,
-          "k": "code",
-          "v": "            log.error(\"%s: falha no envio: %s\", regional.nome, erro)",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 146,
-          "c": 2,
-          "k": "code",
-          "v": "    return Saida.FALHA_NO_ENVIO if falhas else Saida.OK",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 147,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 148,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 149,
-          "c": 2,
-          "k": "code",
-          "v": "if __name__ == \"__main__\":",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 150,
-          "c": 2,
-          "k": "code",
-          "v": "    ap = argparse.ArgumentParser()",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 151,
-          "c": 2,
-          "k": "code",
-          "v": "    ap.add_argument(\"relatorio\")",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 152,
-          "c": 2,
-          "k": "code",
-          "v": "    ap.add_argument(\"--enviar\", action=\"store_true\")",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 153,
-          "c": 2,
-          "k": "code",
-          "v": "    args = ap.parse_args()",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 154,
-          "c": 2,
-          "k": "code",
-          "v": "    logging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(message)s\")",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 155,
-          "c": 2,
-          "k": "code",
-          "v": "    from config import carregar_regionais, pasta_da_semana",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 156,
-          "c": 2,
-          "k": "code",
-          "v": "    sys.exit(executar(args.relatorio, carregar_regionais(), pasta_da_semana(), args.enviar))",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 157,
-          "c": 2,
-          "k": "grp",
-          "v": {
-            "pt": "Mostrar o arquivo inteiro, 73 linhas",
-            "en": "Show the whole file, 73 lines"
-          },
-          "alt": {
-            "pt": "Mostrar menos",
-            "en": "Show less"
-          },
-          "cs": 11,
-          "m": 4,
-          "g": 1
-        },
-        {
-          "r": 159,
-          "c": 2,
-          "k": "h3",
-          "v": "validacoes.py",
-          "cs": 6,
-          "m": 3
-        },
-        {
-          "r": 159,
-          "c": 11,
-          "k": "copy",
-          "v": {
-            "pt": "Copiar",
-            "en": "Copy"
-          },
-          "cs": 2,
-          "m": 1,
-          "code": "from datetime import date, timedelta\n\nimport pandas as pd\nfrom pypdf import PdfReader\n\nCOLUNAS_OBRIGATORIAS = {\"regional\", \"loja\", \"chassi\", \"idade_dias\", \"custo\"}\n\n\ndef validar_dados(relatorio: str, dados: pd.DataFrame) -> list[str]:\n    problemas = []\n    faltam = COLUNAS_OBRIGATORIAS - set(dados.columns)\n    if faltam:\n        problemas.append(f\"colunas ausentes: {sorted(faltam)}\")\n        return problemas\n    ontem = date.today() - timedelta(days=1)\n    if dados[\"dt_posicao\"].max().date() < ontem:\n        problemas.append(f\"posição desatualizada: {dados['dt_posicao'].max():%d/%m}\")\n    if dados[\"chassi\"].duplicated().any():\n        problemas.append(f\"{dados['chassi'].duplicated().sum()} chassis repetidos\")\n    sem_regional = dados[\"regional\"].isna().sum()\n    if sem_regional:\n        problemas.append(f\"{sem_regional} carros sem regional\")\n    return problemas\n\n\ndef validar_documento(pdf, esperado: pd.DataFrame) -> list[str]:\n    texto = \"\\n\".join(p.extract_text() for p in PdfReader(pdf).pages)\n    erros = []\n    total = f\"{len(esperado):,}\".replace(\",\", \".\")\n    if total not in texto:\n        erros.append(f\"total de carros ({total}) não aparece no PDF\")\n    for loja in esperado[\"loja\"].unique():\n        if loja not in texto:\n            erros.append(f\"loja {loja} sem seção\")\n    return erros"
-        },
-        {
-          "r": 160,
-          "c": 2,
-          "k": "code",
-          "v": "from datetime import date, timedelta",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 161,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 162,
-          "c": 2,
-          "k": "code",
-          "v": "import pandas as pd",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 163,
-          "c": 2,
-          "k": "code",
-          "v": "from pypdf import PdfReader",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 164,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 165,
-          "c": 2,
-          "k": "code",
-          "v": "COLUNAS_OBRIGATORIAS = {\"regional\", \"loja\", \"chassi\", \"idade_dias\", \"custo\"}",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 166,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
-          "r": 167,
-          "c": 2,
-          "k": "code",
-          "v": "",
-          "cs": 11,
-          "m": 4,
-          "lang": "py"
-        },
-        {
           "r": 168,
           "c": 2,
           "k": "code",
-          "v": "def validar_dados(relatorio: str, dados: pd.DataFrame) -> list[str]:",
+          "v": "",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8466,7 +9698,7 @@
           "r": 169,
           "c": 2,
           "k": "code",
-          "v": "    problemas = []",
+          "v": "from consultas import consultar",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8475,7 +9707,7 @@
           "r": 170,
           "c": 2,
           "k": "code",
-          "v": "    faltam = COLUNAS_OBRIGATORIAS - set(dados.columns)",
+          "v": "from documentos import montar_pdf, montar_excel",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8484,7 +9716,7 @@
           "r": 171,
           "c": 2,
           "k": "code",
-          "v": "    if faltam:",
+          "v": "from envio import preparar_rascunho",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8493,7 +9725,7 @@
           "r": 172,
           "c": 2,
           "k": "code",
-          "v": "        problemas.append(f\"colunas ausentes: {sorted(faltam)}\")",
+          "v": "from validacoes import validar_dados, validar_documento",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8502,7 +9734,7 @@
           "r": 173,
           "c": 2,
           "k": "code",
-          "v": "        return problemas",
+          "v": "",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8511,7 +9743,7 @@
           "r": 174,
           "c": 2,
           "k": "code",
-          "v": "    ontem = date.today() - timedelta(days=1)",
+          "v": "log = logging.getLogger(\"relatorios\")",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8520,7 +9752,7 @@
           "r": 175,
           "c": 2,
           "k": "code",
-          "v": "    if dados[\"dt_posicao\"].max().date() < ontem:",
+          "v": "",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8529,7 +9761,7 @@
           "r": 176,
           "c": 2,
           "k": "code",
-          "v": "        problemas.append(f\"posição desatualizada: {dados['dt_posicao'].max():%d/%m}\")",
+          "v": "",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8538,7 +9770,7 @@
           "r": 177,
           "c": 2,
           "k": "code",
-          "v": "    if dados[\"chassi\"].duplicated().any():",
+          "v": "class Saida(IntEnum):",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8547,7 +9779,7 @@
           "r": 178,
           "c": 2,
           "k": "code",
-          "v": "        problemas.append(f\"{dados['chassi'].duplicated().sum()} chassis repetidos\")",
+          "v": "    OK = 0",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8556,7 +9788,7 @@
           "r": 179,
           "c": 2,
           "k": "code",
-          "v": "    sem_regional = dados[\"regional\"].isna().sum()",
+          "v": "    DADOS_BLOQUEADOS = 2",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8565,7 +9797,7 @@
           "r": 180,
           "c": 2,
           "k": "code",
-          "v": "    if sem_regional:",
+          "v": "    DOCUMENTO_REPROVADO = 3",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8574,7 +9806,7 @@
           "r": 181,
           "c": 2,
           "k": "code",
-          "v": "        problemas.append(f\"{sem_regional} carros sem regional\")",
+          "v": "    FALHA_NO_ENVIO = 4",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8583,7 +9815,7 @@
           "r": 182,
           "c": 2,
           "k": "code",
-          "v": "    return problemas",
+          "v": "",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8601,7 +9833,7 @@
           "r": 184,
           "c": 2,
           "k": "code",
-          "v": "",
+          "v": "@dataclass(frozen=True)",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8610,7 +9842,7 @@
           "r": 185,
           "c": 2,
           "k": "code",
-          "v": "def validar_documento(pdf, esperado: pd.DataFrame) -> list[str]:",
+          "v": "class Regional:",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8619,7 +9851,7 @@
           "r": 186,
           "c": 2,
           "k": "code",
-          "v": "    texto = \"\\n\".join(p.extract_text() for p in PdfReader(pdf).pages)",
+          "v": "    nome: str",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8628,7 +9860,7 @@
           "r": 187,
           "c": 2,
           "k": "code",
-          "v": "    erros = []",
+          "v": "    gestor: str",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8637,7 +9869,7 @@
           "r": 188,
           "c": 2,
           "k": "code",
-          "v": "    total = f\"{len(esperado):,}\".replace(\",\", \".\")",
+          "v": "    email: str",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8646,7 +9878,7 @@
           "r": 189,
           "c": 2,
           "k": "code",
-          "v": "    if total not in texto:",
+          "v": "    copia: tuple[str, ...] = ()",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8655,7 +9887,7 @@
           "r": 190,
           "c": 2,
           "k": "code",
-          "v": "        erros.append(f\"total de carros ({total}) não aparece no PDF\")",
+          "v": "",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8664,7 +9896,7 @@
           "r": 191,
           "c": 2,
           "k": "code",
-          "v": "    for loja in esperado[\"loja\"].unique():",
+          "v": "",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8673,7 +9905,7 @@
           "r": 192,
           "c": 2,
           "k": "code",
-          "v": "        if loja not in texto:",
+          "v": "def executar(relatorio: str, regionais: list[Regional], pasta: Path, enviar: bool) -> Saida:",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8682,7 +9914,7 @@
           "r": 193,
           "c": 2,
           "k": "code",
-          "v": "            erros.append(f\"loja {loja} sem seção\")",
+          "v": "    dados = consultar(relatorio)",
           "cs": 11,
           "m": 4,
           "lang": "py"
@@ -8691,13 +9923,715 @@
           "r": 194,
           "c": 2,
           "k": "code",
-          "v": "    return erros",
+          "v": "    problemas = validar_dados(relatorio, dados)",
           "cs": 11,
           "m": 4,
           "lang": "py"
         },
         {
           "r": 195,
+          "c": 2,
+          "k": "code",
+          "v": "    if problemas:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 196,
+          "c": 2,
+          "k": "code",
+          "v": "        for p in problemas:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 197,
+          "c": 2,
+          "k": "code",
+          "v": "            log.error(\"dados: %s\", p)",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 198,
+          "c": 2,
+          "k": "code",
+          "v": "        return Saida.DADOS_BLOQUEADOS",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 199,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 200,
+          "c": 2,
+          "k": "code",
+          "v": "    prontos = []",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 201,
+          "c": 2,
+          "k": "code",
+          "v": "    for regional in regionais:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 202,
+          "c": 2,
+          "k": "code",
+          "v": "        parte = dados[dados[\"regional\"] == regional.nome]",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 203,
+          "c": 2,
+          "k": "code",
+          "v": "        pdf = montar_pdf(relatorio, parte, destino=pasta / f\"{relatorio}_{regional.nome}.pdf\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 204,
+          "c": 2,
+          "k": "code",
+          "v": "        xlsx = montar_excel(parte, destino=pasta / f\"{relatorio}_{regional.nome}.xlsx\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 205,
+          "c": 2,
+          "k": "code",
+          "v": "        erros = validar_documento(pdf, esperado=parte)",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 206,
+          "c": 2,
+          "k": "code",
+          "v": "        if erros:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 207,
+          "c": 2,
+          "k": "code",
+          "v": "            log.error(\"%s: documento reprovado: %s\", regional.nome, \"; \".join(erros))",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 208,
+          "c": 2,
+          "k": "code",
+          "v": "            return Saida.DOCUMENTO_REPROVADO",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 209,
+          "c": 2,
+          "k": "code",
+          "v": "        prontos.append((regional, pdf, xlsx))",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 210,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 211,
+          "c": 2,
+          "k": "code",
+          "v": "    if not enviar:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 212,
+          "c": 2,
+          "k": "code",
+          "v": "        log.info(\"%d documentos prontos, nada enviado (sem --enviar)\", len(prontos))",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 213,
+          "c": 2,
+          "k": "code",
+          "v": "        return Saida.OK",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 214,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 215,
+          "c": 2,
+          "k": "code",
+          "v": "    falhas = []",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 216,
+          "c": 2,
+          "k": "code",
+          "v": "    for regional, pdf, xlsx in prontos:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 217,
+          "c": 2,
+          "k": "code",
+          "v": "        try:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 218,
+          "c": 2,
+          "k": "code",
+          "v": "            preparar_rascunho(para=regional.email, copia=regional.copia,",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 219,
+          "c": 2,
+          "k": "code",
+          "v": "                              saudacao=regional.gestor.split()[0], anexos=[pdf, xlsx])",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 220,
+          "c": 2,
+          "k": "code",
+          "v": "        except OSError as erro:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 221,
+          "c": 2,
+          "k": "code",
+          "v": "            falhas.append(regional.nome)",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 222,
+          "c": 2,
+          "k": "code",
+          "v": "            log.error(\"%s: falha no envio: %s\", regional.nome, erro)",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 223,
+          "c": 2,
+          "k": "code",
+          "v": "    return Saida.FALHA_NO_ENVIO if falhas else Saida.OK",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 224,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 225,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 226,
+          "c": 2,
+          "k": "code",
+          "v": "if __name__ == \"__main__\":",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 227,
+          "c": 2,
+          "k": "code",
+          "v": "    ap = argparse.ArgumentParser()",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 228,
+          "c": 2,
+          "k": "code",
+          "v": "    ap.add_argument(\"relatorio\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 229,
+          "c": 2,
+          "k": "code",
+          "v": "    ap.add_argument(\"--enviar\", action=\"store_true\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 230,
+          "c": 2,
+          "k": "code",
+          "v": "    args = ap.parse_args()",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 231,
+          "c": 2,
+          "k": "code",
+          "v": "    logging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(message)s\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 232,
+          "c": 2,
+          "k": "code",
+          "v": "    from config import carregar_regionais, pasta_da_semana",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 233,
+          "c": 2,
+          "k": "code",
+          "v": "    sys.exit(executar(args.relatorio, carregar_regionais(), pasta_da_semana(), args.enviar))",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 234,
+          "c": 2,
+          "k": "grp",
+          "v": {
+            "pt": "Mostrar o arquivo inteiro, 73 linhas",
+            "en": "Show the whole file, 73 lines"
+          },
+          "alt": {
+            "pt": "Mostrar menos",
+            "en": "Show less"
+          },
+          "cs": 11,
+          "m": 4,
+          "g": 2
+        },
+        {
+          "r": 236,
+          "c": 2,
+          "k": "h3",
+          "v": "validacoes.py",
+          "cs": 6,
+          "m": 3
+        },
+        {
+          "r": 236,
+          "c": 11,
+          "k": "copy",
+          "v": {
+            "pt": "Copiar",
+            "en": "Copy"
+          },
+          "cs": 2,
+          "m": 1,
+          "code": "from datetime import date, timedelta\n\nimport pandas as pd\nfrom pypdf import PdfReader\n\nCOLUNAS_OBRIGATORIAS = {\"regional\", \"loja\", \"chassi\", \"idade_dias\", \"custo\"}\n\n\ndef validar_dados(relatorio: str, dados: pd.DataFrame) -> list[str]:\n    problemas = []\n    faltam = COLUNAS_OBRIGATORIAS - set(dados.columns)\n    if faltam:\n        problemas.append(f\"colunas ausentes: {sorted(faltam)}\")\n        return problemas\n    ontem = date.today() - timedelta(days=1)\n    if dados[\"dt_posicao\"].max().date() < ontem:\n        problemas.append(f\"posição desatualizada: {dados['dt_posicao'].max():%d/%m}\")\n    if dados[\"chassi\"].duplicated().any():\n        problemas.append(f\"{dados['chassi'].duplicated().sum()} chassis repetidos\")\n    sem_regional = dados[\"regional\"].isna().sum()\n    if sem_regional:\n        problemas.append(f\"{sem_regional} carros sem regional\")\n    return problemas\n\n\ndef validar_documento(pdf, esperado: pd.DataFrame) -> list[str]:\n    texto = \"\\n\".join(p.extract_text() for p in PdfReader(pdf).pages)\n    erros = []\n    total = f\"{len(esperado):,}\".replace(\",\", \".\")\n    if total not in texto:\n        erros.append(f\"total de carros ({total}) não aparece no PDF\")\n    for loja in esperado[\"loja\"].unique():\n        if loja not in texto:\n            erros.append(f\"loja {loja} sem seção\")\n    return erros"
+        },
+        {
+          "r": 237,
+          "c": 2,
+          "k": "code",
+          "v": "from datetime import date, timedelta",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 238,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 239,
+          "c": 2,
+          "k": "code",
+          "v": "import pandas as pd",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 240,
+          "c": 2,
+          "k": "code",
+          "v": "from pypdf import PdfReader",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 241,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 242,
+          "c": 2,
+          "k": "code",
+          "v": "COLUNAS_OBRIGATORIAS = {\"regional\", \"loja\", \"chassi\", \"idade_dias\", \"custo\"}",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 243,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 244,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 245,
+          "c": 2,
+          "k": "code",
+          "v": "def validar_dados(relatorio: str, dados: pd.DataFrame) -> list[str]:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 246,
+          "c": 2,
+          "k": "code",
+          "v": "    problemas = []",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 247,
+          "c": 2,
+          "k": "code",
+          "v": "    faltam = COLUNAS_OBRIGATORIAS - set(dados.columns)",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 248,
+          "c": 2,
+          "k": "code",
+          "v": "    if faltam:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 249,
+          "c": 2,
+          "k": "code",
+          "v": "        problemas.append(f\"colunas ausentes: {sorted(faltam)}\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 250,
+          "c": 2,
+          "k": "code",
+          "v": "        return problemas",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 251,
+          "c": 2,
+          "k": "code",
+          "v": "    ontem = date.today() - timedelta(days=1)",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 252,
+          "c": 2,
+          "k": "code",
+          "v": "    if dados[\"dt_posicao\"].max().date() < ontem:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 253,
+          "c": 2,
+          "k": "code",
+          "v": "        problemas.append(f\"posição desatualizada: {dados['dt_posicao'].max():%d/%m}\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 254,
+          "c": 2,
+          "k": "code",
+          "v": "    if dados[\"chassi\"].duplicated().any():",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 255,
+          "c": 2,
+          "k": "code",
+          "v": "        problemas.append(f\"{dados['chassi'].duplicated().sum()} chassis repetidos\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 256,
+          "c": 2,
+          "k": "code",
+          "v": "    sem_regional = dados[\"regional\"].isna().sum()",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 257,
+          "c": 2,
+          "k": "code",
+          "v": "    if sem_regional:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 258,
+          "c": 2,
+          "k": "code",
+          "v": "        problemas.append(f\"{sem_regional} carros sem regional\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 259,
+          "c": 2,
+          "k": "code",
+          "v": "    return problemas",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 260,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 261,
+          "c": 2,
+          "k": "code",
+          "v": "",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 262,
+          "c": 2,
+          "k": "code",
+          "v": "def validar_documento(pdf, esperado: pd.DataFrame) -> list[str]:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 263,
+          "c": 2,
+          "k": "code",
+          "v": "    texto = \"\\n\".join(p.extract_text() for p in PdfReader(pdf).pages)",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 264,
+          "c": 2,
+          "k": "code",
+          "v": "    erros = []",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 265,
+          "c": 2,
+          "k": "code",
+          "v": "    total = f\"{len(esperado):,}\".replace(\",\", \".\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 266,
+          "c": 2,
+          "k": "code",
+          "v": "    if total not in texto:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 267,
+          "c": 2,
+          "k": "code",
+          "v": "        erros.append(f\"total de carros ({total}) não aparece no PDF\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 268,
+          "c": 2,
+          "k": "code",
+          "v": "    for loja in esperado[\"loja\"].unique():",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 269,
+          "c": 2,
+          "k": "code",
+          "v": "        if loja not in texto:",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 270,
+          "c": 2,
+          "k": "code",
+          "v": "            erros.append(f\"loja {loja} sem seção\")",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 271,
+          "c": 2,
+          "k": "code",
+          "v": "    return erros",
+          "cs": 11,
+          "m": 4,
+          "lang": "py"
+        },
+        {
+          "r": 272,
           "c": 2,
           "k": "grp",
           "v": {
@@ -8710,10 +10644,10 @@
           },
           "cs": 11,
           "m": 4,
-          "g": 2
+          "g": 3
         },
         {
-          "r": 198,
+          "r": 275,
           "c": 2,
           "k": "a",
           "v": {
@@ -8728,7 +10662,7 @@
           }
         },
         {
-          "r": 198,
+          "r": 275,
           "c": 8,
           "k": "a",
           "v": {
@@ -8763,7 +10697,30 @@
         "54": "cd",
         "55": "cd",
         "56": "cd",
-        "60": "part",
+        "57": "cd",
+        "58": "cd",
+        "59": "cd",
+        "60": "cd",
+        "61": "cd",
+        "62": "cd",
+        "63": "cd",
+        "64": "cd",
+        "65": "cd",
+        "66": "cd",
+        "67": "cd",
+        "68": "cd",
+        "69": "cd",
+        "70": "cd",
+        "71": "cd",
+        "72": "cd",
+        "73": "cd",
+        "77": "cd",
+        "78": "cd",
+        "79": "cd",
+        "80": "cd",
+        "81": "cd",
+        "82": "cd",
+        "83": "cd",
         "84": "cd",
         "85": "cd",
         "86": "cd",
@@ -8814,30 +10771,7 @@
         "131": "cd",
         "132": "cd",
         "133": "cd",
-        "134": "cd",
-        "135": "cd",
-        "136": "cd",
-        "137": "cd",
-        "138": "cd",
-        "139": "cd",
-        "140": "cd",
-        "141": "cd",
-        "142": "cd",
-        "143": "cd",
-        "144": "cd",
-        "145": "cd",
-        "146": "cd",
-        "147": "cd",
-        "148": "cd",
-        "149": "cd",
-        "150": "cd",
-        "151": "cd",
-        "152": "cd",
-        "153": "cd",
-        "154": "cd",
-        "155": "cd",
-        "156": "cd",
-        "160": "cd",
+        "137": "part",
         "161": "cd",
         "162": "cd",
         "163": "cd",
@@ -8871,23 +10805,102 @@
         "191": "cd",
         "192": "cd",
         "193": "cd",
-        "194": "cd"
+        "194": "cd",
+        "195": "cd",
+        "196": "cd",
+        "197": "cd",
+        "198": "cd",
+        "199": "cd",
+        "200": "cd",
+        "201": "cd",
+        "202": "cd",
+        "203": "cd",
+        "204": "cd",
+        "205": "cd",
+        "206": "cd",
+        "207": "cd",
+        "208": "cd",
+        "209": "cd",
+        "210": "cd",
+        "211": "cd",
+        "212": "cd",
+        "213": "cd",
+        "214": "cd",
+        "215": "cd",
+        "216": "cd",
+        "217": "cd",
+        "218": "cd",
+        "219": "cd",
+        "220": "cd",
+        "221": "cd",
+        "222": "cd",
+        "223": "cd",
+        "224": "cd",
+        "225": "cd",
+        "226": "cd",
+        "227": "cd",
+        "228": "cd",
+        "229": "cd",
+        "230": "cd",
+        "231": "cd",
+        "232": "cd",
+        "233": "cd",
+        "237": "cd",
+        "238": "cd",
+        "239": "cd",
+        "240": "cd",
+        "241": "cd",
+        "242": "cd",
+        "243": "cd",
+        "244": "cd",
+        "245": "cd",
+        "246": "cd",
+        "247": "cd",
+        "248": "cd",
+        "249": "cd",
+        "250": "cd",
+        "251": "cd",
+        "252": "cd",
+        "253": "cd",
+        "254": "cd",
+        "255": "cd",
+        "256": "cd",
+        "257": "cd",
+        "258": "cd",
+        "259": "cd",
+        "260": "cd",
+        "261": "cd",
+        "262": "cd",
+        "263": "cd",
+        "264": "cd",
+        "265": "cd",
+        "266": "cd",
+        "267": "cd",
+        "268": "cd",
+        "269": "cd",
+        "270": "cd",
+        "271": "cd"
       },
       "groups": [
         {
           "from": 52,
-          "to": 56,
-          "sum": 57
+          "to": 73,
+          "sum": 74
         },
         {
-          "from": 96,
-          "to": 156,
-          "sum": 157
+          "from": 89,
+          "to": 133,
+          "sum": 134
         },
         {
-          "from": 172,
-          "to": 194,
-          "sum": 195
+          "from": 173,
+          "to": 233,
+          "sum": 234
+        },
+        {
+          "from": 249,
+          "to": 271,
+          "sum": 272
         }
       ],
       "filters": {}
