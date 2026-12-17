@@ -925,6 +925,34 @@ html.pcon .descent {
   width: 72px;
   height: 72px;
   margin: -8px -10px -8px -6px;
+  overflow: visible;
+}
+.ptp .pto {
+  transform: scale(0);
+}
+.ptl.on .ptp .pto {
+  animation: ptopen 0.5s linear 0.32s both;
+}
+.ptl.go .ptp {
+  visibility: hidden;
+}
+.pts {
+  mix-blend-mode: screen;
+  animation: ptspin 3.7s linear infinite;
+}
+.ptfs .pts {
+  animation-duration: 1.4s;
+}
+.ptr {
+  animation: ptwob 6s linear infinite;
+}
+.ptsp {
+  animation: ptspin 9s linear infinite reverse;
+}
+.ptsp circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pttw 1.4s ease-in-out infinite;
 }
 .ptc {
   margin: 0;
@@ -943,12 +971,24 @@ html.pcon .descent {
 .ptfx {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
   z-index: 140;
+  overflow: hidden;
   pointer-events: none;
   visibility: hidden;
+}
+.ptfs {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 72px;
+  overflow: visible;
+}
+.ptwh {
+  position: absolute;
+  inset: 0;
+  background: #fafcff;
+  opacity: 0;
 }
 .ptfx.go {
   visibility: visible;
@@ -962,6 +1002,44 @@ html.pcon .descent {
   50% {
     opacity: 1;
     transform: scale(1.15);
+  }
+}
+@keyframes ptopen {
+  0% {
+    transform: scale(0);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+  85% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes ptspin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes ptwob {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pttw {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 @keyframes ptsw {
@@ -1010,8 +1088,16 @@ html.pcon .descent {
   .ptl.on .ptb,
   .ptl.on .ptg .ptgl,
   .ptg .ptgl,
-  .ptsw {
+  .ptsw,
+  .pts,
+  .ptsp,
+  .ptsp circle,
+  .ptr {
     animation: none;
+  }
+  .ptl.on .ptp .pto {
+    animation: none;
+    transform: none;
   }
   .ptl.on .ptc {
     animation: none;

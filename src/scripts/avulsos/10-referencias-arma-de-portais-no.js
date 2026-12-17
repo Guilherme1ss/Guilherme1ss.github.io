@@ -2,153 +2,80 @@
 {
   const a = document.querySelector('.bar .hplan'),
     pl = document.querySelector('.ptl'),
+    pp = pl && pl.querySelector('.ptp'),
     fx = document.querySelector('.ptfx'),
-    of = document.createElement('canvas');
-  if (a && pl && fx) {
+    fs = fx && fx.querySelector('.ptfs'),
+    wh = fx && fx.querySelector('.ptwh');
+  if (a && pl && pp && fs && wh) {
     const rm = matchMedia('(prefers-reduced-motion: reduce)').matches,
       hov = matchMedia('(hover:hover)').matches,
-      TAU = Math.PI * 2;
+      TAU = Math.PI * 2,
+      R = 34,
+      f1 = (n) => n.toFixed(2);
+    /* o portal é um desenho em SVG, posicionado pela própria página. Antes ele era desenhado em canvas, e com zoom
+       de 75% o Chrome no Windows mostrava uma segunda cópia do canvas, maior e deslocada, ao lado do balão */
+    function rim() {
+      let d = '';
+      for (let i = 0; i <= 120; i++) {
+        const q = (i / 120) * TAU,
+          r = R * (1 + 0.045 * Math.sin(5 * q) + 0.03 * Math.sin(9 * q) + 0.015 * Math.sin(17 * q));
+        d += (i ? 'L' : 'M') + f1(r * Math.cos(q)) + ' ' + f1(r * Math.sin(q));
+      }
+      return d + 'Z';
+    }
+    function arm(k) {
+      let d = 'M0 0';
+      for (let j = 1; j <= 40; j++) {
+        const u = j / 40,
+          q = (k * TAU) / 6 + 3.4 * Math.log(1 + u * 4);
+        d += 'L' + f1(R * u * Math.cos(q)) + ' ' + f1(R * u * Math.sin(q));
+      }
+      return d;
+    }
+    function desenho(id) {
+      const g = (n) => n + id,
+        rd = rim();
+      let arms = '',
+        sp = '';
+      for (let k = 0; k < 6; k++) {
+        const d = arm(k);
+        arms +=
+          '<path d="' + d + '" stroke-width="4.4" stroke-opacity=".55"/><path d="' + d + '" stroke-width="1.2"/>';
+      }
+      for (let i = 0; i < 14; i++) {
+        const q = (i / 14) * TAU + Math.sin(i * 7.3),
+          r = R * (0.9 + 0.12 * Math.abs(Math.sin(i * 3.1)));
+        sp +=
+          '<circle cx="' + f1(r * Math.cos(q)) + '" cy="' + f1(r * Math.sin(q)) + '" r="' + f1(0.8 + (i % 3) * 0.35) +
+          '" style="animation-delay:-' + f1((i * 0.37) % 1.4) + 's"/>';
+      }
+      return (
+        '<defs>' +
+        '<radialGradient id="' + g('pth') + '" r="50%"><stop offset=".68" stop-color="#7EF050" stop-opacity=".45"/><stop offset="1" stop-color="#7EF050" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="' + g('ptc') + '" cx="0" cy="0" r="' + R + '" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EBFFD6"/><stop offset=".18" stop-color="#AEE68E"/><stop offset=".5" stop-color="#10460E"/><stop offset=".82" stop-color="#3CBE28"/><stop offset="1" stop-color="#7EF050"/></radialGradient>' +
+        '<radialGradient id="' + g('pta') + '" cx="0" cy="0" r="' + R + '" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EBFFD6" stop-opacity=".9"/><stop offset=".55" stop-color="#B4F793" stop-opacity=".55"/><stop offset="1" stop-color="#7EF050" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="' + g('ptn') + '" cx="0" cy="0" r="' + f1(R * 0.32) + '" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EBFFD6" stop-opacity=".95"/><stop offset="1" stop-color="#EBFFD6" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="' + g('ptw') + '" cx="0" cy="0" r="' + R + '" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FAFCFF"/><stop offset=".55" stop-color="#C6E8DC"/><stop offset="1" stop-color="#BEE8D2"/></radialGradient>' +
+        '<clipPath id="' + g('ptk') + '"><path d="' + rd + '"/></clipPath>' +
+        '</defs>' +
+        '<g class="pto">' +
+        '<circle r="49" fill="url(#' + g('pth') + ')"/>' +
+        '<g class="ptr"><path d="' + rd + '" fill="url(#' + g('ptc') + ')"/>' +
+        '<g clip-path="url(#' + g('ptk') + ')"><g class="pts" fill="none" stroke="url(#' + g('pta') + ')" stroke-linecap="round" stroke-linejoin="round">' + arms + '</g>' +
+        '<circle r="' + f1(R * 0.32) + '" fill="url(#' + g('ptn') + ')"/></g>' +
+        '<path class="ptwz" d="' + rd + '" fill="url(#' + g('ptw') + ')" opacity="0"/>' +
+        '<path d="' + rd + '" fill="none" stroke="#7EF050" stroke-opacity=".35" stroke-width="3.2"/>' +
+        '<path d="' + rd + '" fill="none" stroke="#D7FFBE" stroke-opacity=".9" stroke-width="1.5"/></g>' +
+        '<g class="ptsp" fill="#E1FFC8">' + sp + '</g>' +
+        '</g>'
+      );
+    }
+    pp.innerHTML = desenho('p');
+    fs.innerHTML = desenho('f');
+    const wz = fs.querySelector('.ptwz');
     let t = 0,
       going = 0,
-      raf = 0,
-      t0 = 0,
-      sp = [];
-    const mix = (x, y, f) => x.map((v, i) => Math.round(v + (y[i] - v) * f)),
-      rgb = (c, al) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + al + ')';
-    function rim(g, cx, cy, R, t) {
-      /* mais pontos quando o portal cresce, para a borda não ficar em pedaços numa tela grande */
-      const n = Math.round(Math.min(360, Math.max(90, R / 5)));
-      g.beginPath();
-      for (let i = 0; i <= n; i++) {
-        const q = (i / n) * TAU,
-          r =
-            R *
-            (1 +
-              0.045 * Math.sin(5 * q + t * 2.6) +
-              0.03 * Math.sin(9 * q - t * 3.4) +
-              0.015 * Math.sin(17 * q + t * 5));
-        const x = cx + r * Math.cos(q),
-          y = cy + r * Math.sin(q);
-        i ? g.lineTo(x, y) : g.moveTo(x, y);
-      }
-      g.closePath();
-    }
-    function portal(g, cx, cy, R, t, w) {
-      if (R < 1) return;
-      w = w || 0;
-      const OUT = mix([126, 240, 80], [190, 232, 210], w),
-        MID = mix([60, 190, 40], [70, 120, 110], w),
-        DEEP = mix([16, 70, 14], [6, 18, 22], w),
-        CORE = mix([235, 255, 214], [250, 252, 255], w);
-      let gr = g.createRadialGradient(cx, cy, R * 0.7, cx, cy, R * 1.45);
-      gr.addColorStop(0, rgb(OUT, 0.45));
-      gr.addColorStop(1, rgb(OUT, 0));
-      g.fillStyle = gr;
-      g.beginPath();
-      g.arc(cx, cy, R * 1.45, 0, TAU);
-      g.fill();
-      g.save();
-      rim(g, cx, cy, R, t);
-      gr = g.createRadialGradient(cx, cy, 0, cx, cy, R);
-      gr.addColorStop(0, rgb(CORE, 1));
-      gr.addColorStop(0.18, rgb(mix(CORE, MID, 0.35), 1));
-      gr.addColorStop(0.5, rgb(DEEP, 1));
-      gr.addColorStop(0.82, rgb(MID, 1));
-      gr.addColorStop(1, rgb(OUT, 1));
-      g.fillStyle = gr;
-      g.fill();
-      g.clip();
-      g.globalCompositeOperation = 'lighter';
-      g.lineCap = g.lineJoin = 'round';
-      const N = 6,
-        S = Math.round(Math.min(160, Math.max(40, R / 6))),
-        sg = g.createRadialGradient(cx, cy, 0, cx, cy, R);
-      sg.addColorStop(0, rgb(CORE, 0.9));
-      sg.addColorStop(0.55, rgb(mix(CORE, OUT, 0.5), 0.55));
-      sg.addColorStop(1, rgb(OUT, 0));
-      for (let k = 0; k < N; k++) {
-        g.beginPath();
-        for (let j = 0; j <= S; j++) {
-          const u = j / S,
-            r = R * u,
-            q = -t * 1.7 + (k * TAU) / N + 3.4 * Math.log(1 + u * 4);
-          j ? g.lineTo(cx + r * Math.cos(q), cy + r * Math.sin(q)) : g.moveTo(cx, cy);
-        }
-        g.strokeStyle = sg;
-        g.globalAlpha = 0.55;
-        g.lineWidth = Math.max(1.5, R * 0.13);
-        g.stroke();
-        g.globalAlpha = 1;
-        g.lineWidth = Math.max(0.7, R * 0.035);
-        g.stroke();
-      }
-      gr = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.32);
-      gr.addColorStop(0, rgb(CORE, 0.95));
-      gr.addColorStop(1, rgb(CORE, 0));
-      g.fillStyle = gr;
-      g.fillRect(cx - R, cy - R, R * 2, R * 2);
-      g.restore();
-      g.globalCompositeOperation = 'lighter';
-      rim(g, cx, cy, R, t);
-      g.strokeStyle = rgb(mix([215, 255, 190], [240, 248, 255], w), 0.9);
-      g.lineWidth = Math.max(1, R * 0.045);
-      /* sombra só no portal pequeno; no grande ela custa caro e trava a animação, então o brilho vem de um traço largo e transparente */
-      if (R < 90) {
-        g.shadowColor = rgb(OUT, 1);
-        g.shadowBlur = Math.min(R * 0.2, 22);
-        g.stroke();
-        g.shadowBlur = 0;
-      } else {
-        g.stroke();
-        g.strokeStyle = rgb(OUT, 0.35);
-        g.lineWidth = Math.max(6, R * 0.03);
-        g.stroke();
-      }
-      for (const p of sp) {
-        p.r += p.v;
-        p.a += p.s;
-        p.l -= 0.018;
-        if (p.l <= 0) continue;
-        const r = R * p.r;
-        g.fillStyle = rgb(mix([225, 255, 200], [245, 250, 255], w), p.l);
-        g.beginPath();
-        g.arc(cx + r * Math.cos(p.a), cy + r * Math.sin(p.a), Math.max(0.6, R * 0.022 * p.l + 0.4), 0, TAU);
-        g.fill();
-      }
-      sp = sp.filter((p) => p.l > 0);
-      if (sp.length < 70)
-        for (let i = 0; i < 3; i++)
-          sp.push({
-            a: Math.random() * TAU,
-            r: 0.95 + Math.random() * 0.1,
-            v: 0.004 + Math.random() * 0.01,
-            s: -0.02 - Math.random() * 0.03,
-            l: 1,
-          });
-      g.globalCompositeOperation = 'source-over';
-    }
-    const pc = pl.querySelector('.ptp'),
-      pg = pc.getContext('2d');
-    /* a densidade da tela muda com o zoom do navegador; é medida de novo a cada abertura */
-    let dpr = 1;
-    const fit = () => {
-      dpr = devicePixelRatio || 1;
-      pc.width = pc.height = Math.round(72 * dpr);
-    };
-    fit();
-    function loop(now) {
-      if (!pl.classList.contains('on') && !going) {
-        raf = 0;
-        return;
-      }
-      const e = (now - t0) / 1000,
-        o = rm ? 1 : Math.min(1, Math.max(0, (e - 0.32) / 0.5)),
-        R = 26 * (o < 1 ? 1 - Math.pow(1 - o, 3) * Math.cos(o * 7) : 1);
-      pg.setTransform(dpr, 0, 0, dpr, 0, 0);
-      pg.clearRect(0, 0, 72, 72);
-      portal(pg, 36, 36, Math.max(0, R), rm ? 0 : e, 0);
-      raf = requestAnimationFrame(loop);
-    }
+      t0 = 0;
     function place() {
       const r = a.getBoundingClientRect(),
         w = pl.offsetWidth,
@@ -160,75 +87,60 @@
     }
     function show() {
       clearTimeout(t);
-      fit();
       place();
       if (!pl.classList.contains('on')) {
         void pl.offsetWidth;
         pl.classList.add('on');
-        sp = [];
         t0 = performance.now();
-        if (!raf) raf = requestAnimationFrame(loop);
       }
     }
     function hide() {
       if (going) return;
       t = setTimeout(() => pl.classList.remove('on'), 120);
     }
+    function reset() {
+      going = 0;
+      fx.classList.remove('go');
+      pl.classList.remove('on', 'go', 'out');
+      wh.style.opacity = 0;
+      wz.setAttribute('opacity', 0);
+    }
     function go() {
       going = 1;
-      const q = pc.getBoundingClientRect(),
+      /* o portal grande nasce exatamente onde está o do balão, com o mesmo tamanho, e o do balão some no mesmo instante:
+         assim existe um portal só na tela, em qualquer zoom */
+      const q = pp.getBoundingClientRect(),
+        s0 = q.width || 72,
         cx = q.width ? q.left + q.width / 2 : innerWidth - 60,
         cy = q.width ? q.top + q.height / 2 : 60,
         W = innerWidth,
         H = innerHeight,
+        r0 = (s0 * R) / 100,
         D = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)),
-        g = fx.getContext('2d'),
-        o = of.getContext('2d');
-      /* a tela cheia é desenhada numa resolução limitada: com zoom menor a janela tem mais pixels de CSS e o quadro ficava pesado demais */
-      const fd = Math.min(Math.min(2, devicePixelRatio || 1), Math.sqrt(1.1e6 / (W * H))),
         GT = 1.6,
         WT = 0.4;
-      /* o portal é desenhado num canvas pequeno, fora da tela, e copiado esticado para o canvas visível. O canvas visível
-         tem exatamente o tamanho da janela em pixels da tela (pixels de CSS x devicePixelRatio): com zoom fora de 100% o
-         Chrome às vezes mostra o canvas no tamanho dos seus pixels, e assim os dois jeitos dão o mesmo resultado. Antes,
-         com zoom de 75%, o portal grande saía 1,33 vez maior e deslocado, como um segundo portal ao lado do balão */
-      const cw = Math.max(1, Math.round(W * fd)),
-        ch = Math.max(1, Math.round(H * fd)),
-        sx = cw / W,
-        sy = ch / H,
-        vd = devicePixelRatio || 1;
-      of.width = cw;
-      of.height = ch;
-      fx.width = Math.max(1, Math.round(W * vd));
-      fx.height = Math.max(1, Math.round(H * vd));
-      for (const k of ['width', 'height', 'transform-origin', 'transform']) fx.style.removeProperty(k);
-      g.imageSmoothingEnabled = true;
+      function size(f) {
+        const s = (s0 * (r0 + (D * 1.25 - r0) * f * f * f * f)) / r0;
+        fs.style.width = fs.style.height = s + 'px';
+        fs.style.left = cx - s / 2 + 'px';
+        fs.style.top = cy - s / 2 + 'px';
+      }
+      size(0);
       fx.classList.add('go');
       pl.classList.add('go');
-      const s0 = performance.now();
+      const s1 = performance.now();
       function fr(now) {
-        const e = (now - s0) / 1000,
-          f = Math.min(1, e / GT),
-          R = 26 + (D * 1.25 - 26) * f * f * f * f,
-          w = Math.min(1, f * 1.15);
+        const e = (now - s1) / 1000,
+          f = Math.min(1, e / GT);
         if (f > 0.42) pl.classList.add('out');
-        o.setTransform(sx, 0, 0, sy, 0, 0);
-        o.clearRect(0, 0, W, H);
-        portal(o, cx, cy, R, e * 2.2 + (performance.now() - t0) / 1000, w);
-        g.setTransform(1, 0, 0, 1, 0, 0);
-        g.clearRect(0, 0, fx.width, fx.height);
-        g.drawImage(of, 0, 0, fx.width, fx.height);
+        size(f);
+        wz.setAttribute('opacity', f1(Math.min(1, f * 1.15) * 0.6));
         if (f >= 1) {
           const wf = Math.min(1, (e - GT) / WT);
-          g.fillStyle = 'rgba(250,252,255,' + wf + ')';
-          g.fillRect(0, 0, fx.width, fx.height);
+          wh.style.opacity = wf;
           if (wf >= 1) {
             location.href = a.href;
-            setTimeout(() => {
-              going = 0;
-              fx.classList.remove('go');
-              pl.classList.remove('on', 'go', 'out');
-            }, 900);
+            setTimeout(reset, 900);
             return;
           }
         }
@@ -243,10 +155,7 @@
     a.addEventListener('focus', show);
     a.addEventListener('blur', hide);
     addEventListener('resize', () => {
-      if (pl.classList.contains('on') && !going) {
-        fit();
-        place();
-      }
+      if (pl.classList.contains('on') && !going) place();
     });
     addEventListener(
       'scroll',
@@ -257,10 +166,7 @@
     );
     /* ao voltar para o site pelo botão Voltar, a página pode vir da memória do navegador ainda com o portal na tela */
     addEventListener('pageshow', (e) => {
-      if (!e.persisted) return;
-      going = 0;
-      fx.classList.remove('go');
-      pl.classList.remove('on', 'go', 'out');
+      if (e.persisted) reset();
     });
     a.addEventListener('click', (e) => {
       if (rm || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
