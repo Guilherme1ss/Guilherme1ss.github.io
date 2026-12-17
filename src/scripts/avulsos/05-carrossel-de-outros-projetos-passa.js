@@ -4,8 +4,7 @@
   const t = q('#oca-t');
   if (t) {
     const box = q('#oca'),
-      dots = q('#oca-dots'),
-      pp = q('#oca-pp');
+      dots = q('#oca-dots');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let paused = calm.matches,
       hold = false,
@@ -41,11 +40,6 @@
         ).join('');
       [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === c ? 'true' : 'false'));
     }
-    function setPP() {
-      pp.setAttribute('aria-pressed', paused);
-      pp.setAttribute('aria-label', paused ? 'Fazer o carrossel passar sozinho' : 'Pausar o carrossel');
-      box.classList.toggle('paused', paused);
-    }
     function tick() {
       clearTimeout(tm);
       tm = setTimeout(() => {
@@ -58,11 +52,6 @@
     dots.onclick = (e) => {
       const b = e.target.closest('button');
       if (b) go([...dots.children].indexOf(b));
-    };
-    pp.onclick = () => {
-      paused = !paused;
-      setPP();
-      tick();
     };
     box.addEventListener('mouseenter', () => (hold = true));
     box.addEventListener('mouseleave', () => (hold = false));
@@ -110,12 +99,8 @@
       }).observe(t);
     calm.addEventListener &&
       calm.addEventListener('change', () => {
-        if (calm.matches) {
-          paused = true;
-          setPP();
-        }
+        if (calm.matches) paused = true;
       });
-    setPP();
     drawDots();
     tick();
   }
