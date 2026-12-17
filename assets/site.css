@@ -10174,3 +10174,102 @@ html.tbc-preso body {
     margin-top: 40px;
   }
 }
+/* menu do celular: fechado vira o botão de três tracinhos, aberto mostra as seções, o modo planilha e o idioma */
+.mnu {
+  display: contents;
+}
+.mtog {
+  display: none;
+}
+@media (max-width: 640px) {
+  .bar .page {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .mtog {
+    order: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid #3a4046;
+    border-radius: 8px;
+    background: transparent;
+    color: #f3f4f5;
+    cursor: pointer;
+  }
+  .mtog:hover {
+    border-color: #8a939b;
+  }
+  .mtog .i-mx,
+  .mtog[aria-expanded='true'] .i-mn {
+    display: none;
+  }
+  .mtog[aria-expanded='true'] .i-mx {
+    display: block;
+  }
+  .mnu {
+    order: 3;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 6px;
+    padding: 6px 0 14px;
+    border-top: 1px solid #2a2f34;
+  }
+  .bar.aberto .mnu {
+    display: flex;
+  }
+  .bar .mnu nav {
+    order: 0;
+    width: 100%;
+    margin: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    overflow: visible;
+    font-size: 16px;
+  }
+  .bar .mnu nav > a:not(.btn):not(.hplan),
+  .bar .mnu nav > a[href='#/']:not(.btn):not(.hplan) {
+    display: flex !important;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 4px;
+    border-bottom: 1px solid #24292e;
+    white-space: nowrap;
+  }
+  .bar .mnu nav a[aria-current='page']:not(.btn) {
+    box-shadow: inset 3px 0 0 var(--accent);
+    padding-left: 12px;
+  }
+  .bar .mnu nav .btn.sm {
+    justify-content: center;
+    min-height: 44px;
+    margin: 14px 0 0;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  .bar .mnu nav a.hplan.hplan {
+    width: auto;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 14px;
+    justify-content: center;
+  }
+  .bar .mnu .hplan span {
+    display: inline;
+  }
+  .bar .mnu .lng {
+    align-self: flex-start;
+    margin-left: 0;
+  }
+}

@@ -9,12 +9,16 @@ def cabecalho(site):
     menu = "".join(f'<a href="#/{m["rota"]}">{m["texto"]}</a>' for m in site["menu"])
     return (
         '<a class="skip" href="#/" id="skip">Pular para o conteúdo</a>\n'
-        f'<header class="bar"><div class="page"><a class="brand" href="#/">{site["nome"]}</a><nav aria-label="Seções">{menu}'
+        f'<header class="bar"><div class="page"><a class="brand" href="#/">{site["nome"]}</a>'
+        '<button type="button" class="mtog" aria-expanded="false" aria-controls="mnu" aria-label="Abrir menu">'
+        '<svg class="i-mn" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+        '<svg class="i-mx" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+        f'<div class="mnu" id="mnu"><nav aria-label="Seções">{menu}'
         '<a class="btn sm" href="#/contato">Contato</a>'
         f'<a class="hplan" href="/planilha/" aria-label="Ver em modo planilha" title="Ver em modo planilha">{PLANILHA}<span>Modo planilha</span></a></nav>'
         '<div class="lng" id="lng" role="group" aria-label="Idioma do site">'
         '<button type="button" data-l="pt" lang="pt-BR" aria-pressed="true" title="Português">PT</button>'
-        '<button type="button" data-l="en" lang="en" aria-pressed="false" title="English">EN</button></div>'
+        '<button type="button" data-l="en" lang="en" aria-pressed="false" title="English">EN</button></div></div>'
         '</div></header>'
         '<div class="mobnote" role="note" hidden><p>Para a melhor experiência, abra este site no computador.</p>'
         '<button type="button" class="mnx"><span aria-hidden="true">×</span><span class="mnv">Fechar aviso</span></button></div>'
