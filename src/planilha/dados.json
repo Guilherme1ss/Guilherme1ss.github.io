@@ -197,8 +197,8 @@
           "c": 6,
           "k": "kpi",
           "v": {
-            "pt": "2 mil",
-            "en": "2,000"
+            "pt": "~2.000",
+            "en": "~2,000"
           },
           "lab": {
             "pt": "conversas por mês atendidas e encaminhadas pelo chatbot que montei",
