@@ -186,10 +186,17 @@
       const fd = Math.min(Math.min(2, devicePixelRatio || 1), Math.sqrt(1.1e6 / (W * H))),
         GT = 1.6,
         WT = 0.4;
-      fx.width = Math.max(1, Math.round(W * fd));
-      fx.height = Math.max(1, Math.round(H * fd));
-      fx.style.width = W + 'px';
-      fx.style.height = H + 'px';
+      /* o canvas fica do tamanho dos seus pixels e é esticado até a tela por um scale explícito: com zoom baixo o navegador às vezes mostrava o canvas no tamanho dos pixels, só num canto */
+      const cw = Math.max(1, Math.round(W * fd)),
+        ch = Math.max(1, Math.round(H * fd)),
+        sx = cw / W,
+        sy = ch / H;
+      fx.width = cw;
+      fx.height = ch;
+      fx.style.setProperty('width', cw + 'px', 'important');
+      fx.style.setProperty('height', ch + 'px', 'important');
+      fx.style.setProperty('transform-origin', '0 0', 'important');
+      fx.style.setProperty('transform', 'scale(' + W / cw + ',' + H / ch + ')', 'important');
       fx.classList.add('go');
       pl.classList.add('go');
       const s0 = performance.now();
@@ -199,7 +206,7 @@
           R = 26 + (D * 1.25 - 26) * f * f * f * f,
           w = Math.min(1, f * 1.15);
         if (f > 0.42) pl.classList.add('out');
-        g.setTransform(fd, 0, 0, fd, 0, 0);
+        g.setTransform(sx, 0, 0, sy, 0, 0);
         g.clearRect(0, 0, W, H);
         portal(g, cx, cy, R, e * 2.2 + (performance.now() - t0) / 1000, w);
         if (f >= 1) {
