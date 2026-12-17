@@ -30,7 +30,7 @@
     [/^Foto (\d+) de (\d+)$/, (m) => `Photo ${m[1]} of ${m[2]}`],
     [/^(.+), páginas do PDF$/, (m) => (D[m[1]] || dn(m[1])) + ', PDF pages'],
     [/^(.+) em foco$/, (m) => (D[m[1]] || m[1]) + ' in focus'],
-    [/^(.+), Guilherme Ferreira, portfólio$/, (m) => (D[m[1]] || m[1]) + ', Guilherme Ferreira, portfolio'],
+    [/^(.+) - Guilherme Ferreira$/, (m) => (D[m[1]] || m[1]) + ' - Guilherme Ferreira'],
   ];
   const tr = (s) => {
     const t = s.trim();
@@ -173,9 +173,9 @@
         title();
       } else {
         toPt();
-        document.title = document.title.replace(/^(.+), Guilherme Ferreira, portfolio$/, (_, n) => {
+        document.title = document.title.replace(/^(.+) - Guilherme Ferreira$/, (_, n) => {
           const pt = Object.keys(D).find((k) => D[k] === n);
-          return (pt || n) + ', Guilherme Ferreira, portfólio';
+          return (pt || n) + ' - Guilherme Ferreira';
         });
       }
     } finally {
