@@ -1,29 +1,5 @@
 /* chatbot: o fluxo no visual do editor do Typebot, num canvas que abre em modo foco */
 .tbc {
-  --tb-bg: #f4f5f8;
-  --tb-dot: #cfd3da;
-  --tb-card: #ffffff;
-  --tb-bd: #e2e5ea;
-  --tb-blk: #ffffff;
-  --tb-ink: #1f2329;
-  --tb-soft: #69717c;
-  --tb-edge: #9aa3ae;
-  --tb-chip: #eef0f4;
-  --tb-blue: #0b5cdb;
-  --tb-orange: #e5700a;
-  --tb-purple: #7c4ddb;
-  --tb-teal: #0e8f84;
-  --tb-gray: #6b7280;
-  position: relative;
-  margin-top: 14px;
-  border: 1px solid var(--tb-bd);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--tb-bg);
-  color: var(--tb-ink);
-  font-size: 13px;
-}
-:root[data-theme='dark'] .tbc {
   --tb-bg: #18191c;
   --tb-dot: #34363b;
   --tb-card: #232428;
@@ -38,24 +14,14 @@
   --tb-purple: #a58bfa;
   --tb-teal: #2cc0b2;
   --tb-gray: #9aa1ab;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .tbc {
-    --tb-bg: #18191c;
-    --tb-dot: #34363b;
-    --tb-card: #232428;
-    --tb-bd: #393b41;
-    --tb-blk: #2b2c31;
-    --tb-ink: #eceef1;
-    --tb-soft: #a2a8b0;
-    --tb-edge: #6f7782;
-    --tb-chip: #34363c;
-    --tb-blue: #6b9bf7;
-    --tb-orange: #f59a45;
-    --tb-purple: #a58bfa;
-    --tb-teal: #2cc0b2;
-    --tb-gray: #9aa1ab;
-  }
+  position: relative;
+  margin-top: 14px;
+  border: 1px solid var(--tb-bd);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--tb-bg);
+  color: var(--tb-ink);
+  font-size: 13px;
 }
 
 /* barra de cima: legenda e botões */

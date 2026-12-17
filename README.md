@@ -35,7 +35,6 @@ src/
 │   ├── avulsos/          JS independente (chatbot, carrossel, referências...)
 │   ├── comum/            JS usado pelo site e pela página 404
 │   ├── powerbi/          o motor que desenha os dashboards ao vivo
-│   ├── tema.js           escolhe claro ou escuro antes de a página aparecer
 │   └── i18n.js           troca PT/EN usando i18n/en.json
 ├── dados/                dados inventados dos dashboards e do resumo semanal
 ├── i18n/                 en.json (português → inglês) e iguais.txt (o que não muda em inglês)
@@ -44,6 +43,10 @@ src/
 ├── bibliotecas/          GSAP e SplitText (gsap.com, pacote gsap 3.15.1), para o ponto que pula no título do Início
 └── fontes/               fonte Selawik (woff2)
 ```
+
+## Tema
+
+O site tem só o tema escuro, no site, no modo planilha e na página 404. Não há botão de trocar o tema, e a página abre escura mesmo com o sistema no modo claro.
 
 ## Como gerar e publicar
 
@@ -95,6 +98,8 @@ Lembre: números sempre inventados e sinalizados como tal; nada de nomes reais d
 - `{{nome}}` nos arquivos `modelo.html`: lugar onde o build põe uma parte gerada.
 - `<!--DADOS:nome-->`: vira o `<script>` com o conteúdo de `src/dados/nome.json`.
 - `<!--NAVEGACAO-->` em `conteudo/paginas/`: vira os links Anterior e Próximo.
+
+Os links Anterior e Próximo seguem a ordem Início → Sobre mim → Projetos → cada projeto → Contato (`corpo_index` em `src/build.py`). Duas exceções: o Próximo da página Projetos leva direto ao Contato, e o Anterior do Contato volta para Projetos.
 - `@pasta/arquivo` num `ordem.txt`: inclui `src/scripts/pasta/arquivo` naquele ponto.
 - `@fonte:arquivo.woff2` no CSS: aponta para `src/fontes/`.
 

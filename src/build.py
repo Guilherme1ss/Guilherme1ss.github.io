@@ -124,7 +124,7 @@ def corpo_index(site, projetos, capitulos):
         *proprias,
         parcial("sobre.html", nav("sobre")).rstrip("\n"),
         parcial("rota-404.html").rstrip("\n"),
-        contato(site, nav("contato")),
+        contato(site, (("projetos", "Projetos"), None)),
     ]
     html = (
         cabecalho(site) + '\n<main id="main">\n' + "\n".join(rotas) + "\n</main>\n"
@@ -146,7 +146,7 @@ def index(um_arquivo):
         libs = "".join(f'<script src="assets/bibliotecas/{n}"></script>\n' for n in BIBLIOTECAS)
         scripts = libs + '<script src="assets/powerbi.js"></script>\n<script src="assets/site.js"></script>'
     return preencher(
-        ler("modelo.html"), titulo=site["titulo"], icones=ICONES, estilos=estilos, tema=ler("scripts", "tema.js"),
+        ler("modelo.html"), titulo=site["titulo"], icones=ICONES, estilos=estilos,
         corpo=corpo_index(site, projetos, capitulos),
         dados=dados_script("pb-spec.json") + "\n" + dados_script("resumo_semanal.html"), scripts=scripts,
     )
@@ -155,7 +155,7 @@ def index(um_arquivo):
 def pagina_404():
     return preencher(
         ler("erro404", "modelo.html"), icones=ICONES, estilo=ler("erro404", "estilo.css"), corpo=ler("erro404", "corpo.html"),
-        script1=ler("erro404", "1-idioma-e-tema.js"), easter_egg=ler("scripts", "comum", "easter-egg.js"),
+        script1=ler("erro404", "1-idioma.js"), easter_egg=ler("scripts", "comum", "easter-egg.js"),
         script2=ler("erro404", "2-nome-volta-ao-inicio.js"),
     )
 

@@ -55,60 +55,11 @@
 /* VOICE trabalho, para recrutadores e gestores que chegam pelo LinkedIn
    IDEA o portfólio é um laboratório de dados: tudo dá para mexer
    PICTURE abertura com o estoque em pontos que se reorganizam; destaques recolhidos; projetos agrupados com página própria; mapa de habilidades com linha do tempo
-   COLOUR fundo branco, tinta quase preta, ardósia nas séries, vermelho só no que pede atenção
+   COLOUR só tema escuro: fundo quase preto, tinta clara, azul nas séries, vermelho só no que pede atenção
    TYPE Inter em tudo (corte display pelo eixo opsz), IBM Plex Mono no código; escala 12-14-16-20-24-32-42-54; espaçamento em múltiplos de 8
    LAYOUT coluna de 1200px; abertura em duas colunas; no celular tudo empilha */
 :root {
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --ink: #121212;
-  --soft: #4a5560;
-  --rule: #dfe3e6;
-  --well: #eef3f5;
-  --panel: #ffffff;
-  --accent: #e3120b;
-  --series: #2e6f8e;
-  --series2: #9cc0d2;
-  --code: #f5f7f8;
-  --ok: #12a46b;
-  --reg: #6bcb9d;
-  --att: #d4a21a;
-  --risk: #e07b39;
-  --crit: #d9434e;
-  --g-dados: #2e6f8e;
-  --g-neg: #b4231a;
-  --g-auto: #12875a;
-  --g-int: #a8700f;
-  --ck: #b4231a;
-  --cs: #2b7a4b;
-  --cn: #9a5b00;
-  --cc: #6f7a83;
-  --cf: #2e6f8e;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #111315;
-    --ink: #f3f4f5;
-    --soft: #b3bac1;
-    --rule: #30363c;
-    --well: #202429;
-    --panel: #1a1d21;
-    --accent: #ff3b2f;
-    --series: #9cc9de;
-    --series2: #3e6577;
-    --code: #0d0f11;
-    --g-dados: #7fb3cc;
-    --g-neg: #ff7a6e;
-    --g-auto: #4cc98f;
-    --g-int: #e3b04b;
-    --ck: #ff8a80;
-    --cs: #8fd3a8;
-    --cn: #f2c27b;
-    --cc: #8b97a1;
-    --cf: #8ec3db;
-  }
-}
-:root[data-theme='dark'] {
+  color-scheme: dark;
   --bg: #111315;
   --ink: #f3f4f5;
   --soft: #b3bac1;
@@ -119,6 +70,11 @@
   --series: #9cc9de;
   --series2: #3e6577;
   --code: #0d0f11;
+  --ok: #12a46b;
+  --reg: #6bcb9d;
+  --att: #d4a21a;
+  --risk: #e07b39;
+  --crit: #d9434e;
   --g-dados: #7fb3cc;
   --g-neg: #ff7a6e;
   --g-auto: #4cc98f;
@@ -4813,16 +4769,11 @@ select.xw-in {
   margin-top: 8px;
   text-align: center;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .pdfv {
-    background: #1d2227;
-  }
-  :root:not([data-theme='light']) .pdfv figcaption {
-    color: #aab;
-  }
-}
-:root[data-theme='dark'] .pdfv {
+.pdfv {
   background: #1d2227;
+}
+.pdfv figcaption {
+  color: #aab;
 }
 /* v16: página inicial em três casos */
 .hero .who {
@@ -5098,40 +5049,7 @@ select.xw-in {
   color: #e3120b;
 }
 
-/* v17: botão de tema */
-:root[data-theme='light'] {
-  color-scheme: light;
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
-}
-.thm {
-  order: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-left: 8px;
-  border: 1px solid #3a4046;
-  border-radius: 8px;
-  background: transparent;
-  color: #f3f4f5;
-  cursor: pointer;
-  flex: none;
-}
-.thm:hover {
-  border-color: #8a939b;
-}
-.thm svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* v17: ordem da barra de cima */
 .bar .brand {
   order: 1;
 }
@@ -5140,16 +5058,11 @@ select.xw-in {
   margin-left: auto;
 }
 @media (max-width: 640px) {
-  .bar .thm {
-    order: 2;
-    margin-left: auto;
-  }
   .bar nav {
     order: 3;
     margin-left: 0;
   }
 }
-:root[data-theme='dark'] .home .hero,
 .home .hero {
   border-bottom: 1px solid #24292e;
 }
@@ -8380,9 +8293,6 @@ footer {
 }
 /* v41: fundo animado mais leve, para não competir com o texto */
 #bgfx {
-  opacity: 0.38;
-}
-:root[data-theme='dark'] #bgfx {
   opacity: 0.32;
 }
 
@@ -9763,30 +9673,6 @@ html.pcon .descent {
 }
 /* chatbot: o fluxo no visual do editor do Typebot, num canvas que abre em modo foco */
 .tbc {
-  --tb-bg: #f4f5f8;
-  --tb-dot: #cfd3da;
-  --tb-card: #ffffff;
-  --tb-bd: #e2e5ea;
-  --tb-blk: #ffffff;
-  --tb-ink: #1f2329;
-  --tb-soft: #69717c;
-  --tb-edge: #9aa3ae;
-  --tb-chip: #eef0f4;
-  --tb-blue: #0b5cdb;
-  --tb-orange: #e5700a;
-  --tb-purple: #7c4ddb;
-  --tb-teal: #0e8f84;
-  --tb-gray: #6b7280;
-  position: relative;
-  margin-top: 14px;
-  border: 1px solid var(--tb-bd);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--tb-bg);
-  color: var(--tb-ink);
-  font-size: 13px;
-}
-:root[data-theme='dark'] .tbc {
   --tb-bg: #18191c;
   --tb-dot: #34363b;
   --tb-card: #232428;
@@ -9801,24 +9687,14 @@ html.pcon .descent {
   --tb-purple: #a58bfa;
   --tb-teal: #2cc0b2;
   --tb-gray: #9aa1ab;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .tbc {
-    --tb-bg: #18191c;
-    --tb-dot: #34363b;
-    --tb-card: #232428;
-    --tb-bd: #393b41;
-    --tb-blk: #2b2c31;
-    --tb-ink: #eceef1;
-    --tb-soft: #a2a8b0;
-    --tb-edge: #6f7782;
-    --tb-chip: #34363c;
-    --tb-blue: #6b9bf7;
-    --tb-orange: #f59a45;
-    --tb-purple: #a58bfa;
-    --tb-teal: #2cc0b2;
-    --tb-gray: #9aa1ab;
-  }
+  position: relative;
+  margin-top: 14px;
+  border: 1px solid var(--tb-bd);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--tb-bg);
+  color: var(--tb-ink);
+  font-size: 13px;
 }
 
 /* barra de cima: legenda e botões */

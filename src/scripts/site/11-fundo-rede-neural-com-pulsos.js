@@ -394,14 +394,6 @@
         else go();
       }
     });
-    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
-      colors();
-      draw(performance.now());
-    });
-    document.addEventListener('tema', () => {
-      colors();
-      draw(performance.now());
-    });
     colors();
     size();
     if (!still) {

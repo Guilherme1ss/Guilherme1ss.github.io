@@ -258,8 +258,6 @@
     onAbout = e.detail === 'sobre';
     if (onAbout && !still) run();
   });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', drawGraph);
-  document.addEventListener('tema', drawGraph);
 }
 
 /* controle financeiro: compra parcelada */

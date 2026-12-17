@@ -4,10 +4,6 @@
     const s = localStorage.getItem('gf-lang');
     if (s === 'en' || s === 'pt') l = s;
   } catch (e) {}
-  try {
-    const t = localStorage.getItem('gf-tema');
-    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
-  } catch (e) {}
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const s = document.querySelector('.nfsvg');
     s && s.pauseAnimations && s.pauseAnimations();

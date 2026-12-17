@@ -1,22 +1,6 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --bg: #ffffff;
-  --ink: #14181c;
-  --soft: #4a5560;
-  --rule: #dfe3e6;
-  --accent: #e3120b;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #111315;
-    --ink: #eceef0;
-    --soft: #b3bac1;
-    --rule: #30363c;
-    --accent: #ff3b2f;
-  }
-}
-:root[data-theme='dark'] {
   --bg: #111315;
   --ink: #eceef0;
   --soft: #b3bac1;

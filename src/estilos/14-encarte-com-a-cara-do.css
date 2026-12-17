@@ -584,14 +584,9 @@
   margin-top: 8px;
   text-align: center;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .pdfv {
-    background: #1d2227;
-  }
-  :root:not([data-theme='light']) .pdfv figcaption {
-    color: #aab;
-  }
-}
-:root[data-theme='dark'] .pdfv {
+.pdfv {
   background: #1d2227;
+}
+.pdfv figcaption {
+  color: #aab;
 }
