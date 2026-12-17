@@ -4400,8 +4400,13 @@ if ($('#col-i')) {
   document.addEventListener('route', (e) => {
     const antes = rota;
     rota = e.detail;
-    if (rota === '' && antes !== '') go();
-    else if (rota !== '') {
+    if (rota === '' && antes !== '') {
+      /* Ao voltar para o Início, o Chrome remonta o título que estava escondido e pode perder os
+         espaços entre as palavras separadas. Por isso o título é separado de novo, já visível. */
+      void h1.offsetWidth;
+      render();
+      go();
+    } else if (rota !== '') {
       armado = false;
       reset();
     }
