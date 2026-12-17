@@ -32,3 +32,4 @@
 32-entrada-da-vitrine.css
 31-foto-grande.css
 33-destaque-no-hover.css
+34-menu-do-celular.css
