@@ -1375,6 +1375,16 @@
           "cs": 10
         },
         {
+          "r": 20,
+          "c": 2,
+          "k": "t",
+          "v": {
+            "pt": "Salvador e Região Metropolitana (Camaçari, Simões Filho e Lauro de Freitas) ou remoto.",
+            "en": "Salvador and the Metropolitan Region (Camaçari, Simões Filho and Lauro de Freitas), or remote."
+          },
+          "cs": 10
+        },
+        {
           "r": 22,
           "c": 2,
           "k": "h2",

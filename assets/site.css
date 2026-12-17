@@ -5193,6 +5193,9 @@ select.xw-in {
   margin: 12px 0 0;
   max-width: 40em;
 }
+.abusca p.alocal {
+  margin-top: 6px;
+}
 /* v21: páginas do PDF clicáveis e visualizador */
 .pdfv .pgbtn {
   display: block;
