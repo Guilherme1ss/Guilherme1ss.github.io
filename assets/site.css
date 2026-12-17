@@ -9436,6 +9436,7 @@ html.pcon .descent {
   width: 74px;
   height: 55px;
   flex: none;
+  overflow: visible;
   filter: drop-shadow(0 2px 4px #0007);
   transform-origin: 40% 70%;
 }
