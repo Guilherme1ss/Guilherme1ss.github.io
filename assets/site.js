@@ -4229,60 +4229,136 @@ if ($('#col-i')) {
       if (h) h.focus();
     });
 }
-/* Início: o ponto final do título pula palavra por palavra até o lugar dele, uma vez, ao abrir o site */
+/* Início: o ponto final do título pula palavra por palavra até o lugar dele ao abrir o site,
+   e cada palavra reage quando é tocada. Usa GSAP e SplitText (assets/bibliotecas).
+   O título tem data-noi18n: a tradução dele é feita aqui, porque o SplitText separa as palavras. */
 (() => {
   const h1 = $('#h-home'),
-    dot = h1 && $('.hdot', h1);
-  if (!dot || still || !dot.animate) return;
-  let ran = false,
-    anim = null;
-  const words = () => {
-    const out = [],
-      w = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
-    for (let n; (n = w.nextNode()); ) {
-      if (dot.contains(n)) continue;
-      const re = /\S+/g;
-      for (let m; (m = re.exec(n.nodeValue)); ) {
-        const r = document.createRange();
-        r.setStart(n, m.index);
-        r.setEnd(n, m.index + m[0].length);
-        const b = r.getBoundingClientRect();
-        if (b.width) out.push(b);
-      }
-    }
-    return out;
+    hpt = h1 && $('.hpt', h1),
+    hl = h1 && $('.hl', h1),
+    dot = h1 && $('.hdot', h1),
+    ball = dot && dot.firstElementChild;
+  if (!hpt || !hl || !ball) return;
+  const G = window.gsap,
+    S = window.SplitText,
+    vivo = !!(G && S) && !still,
+    pt = [hpt.textContent, hl.textContent],
+    en = () => document.documentElement.lang === 'en',
+    tr = (s) => (en() && (window.__I18N || {})[s]) || s;
+  if (vivo) {
+    G.registerPlugin(S);
+    h1.classList.add('vivo');
+  }
+  let split = null,
+    intro = null,
+    hop = null,
+    ran = false;
+
+  const reset = () => {
+    [intro, hop].forEach((t) => t && t.kill());
+    intro = hop = null;
+    if (!vivo) return;
+    G.set([dot, ball], { clearProps: 'transform,opacity' });
+    if (split) G.set(split.words, { clearProps: 'transform' });
   };
+  const render = () => {
+    reset();
+    if (split) split.revert();
+    hpt.textContent = tr(pt[0]);
+    hl.textContent = tr(pt[1]);
+    split = vivo ? S.create([hpt, hl], { type: 'words', wordsClass: 'hw', tag: 'span' }) : null;
+  };
+
+  /* lugar de pouso em cima de cada palavra, medido a partir do lugar do ponto */
+  const fs = () => parseFloat(getComputedStyle(h1).fontSize);
+  const base = () => {
+    const r = dot.getBoundingClientRect();
+    return { cx: r.left + r.width / 2, top: r.top };
+  };
+  const spot = (w, b0, f) => {
+    const r = w.getBoundingClientRect(),
+      alta = /[A-ZÀ-Ýbdfhiklt0-9áàâãéêíóôõú]/.test(w.textContent);
+    return { x: r.left + r.width / 2 - b0.cx, y: r.top - b0.top - f * (alta ? 0.74 : 0.56) };
+  };
+
+  /* um pulo de a até b a partir de "at" na linha do tempo; devolve o momento do pouso */
+  const pouso = (tl, at, f, w) => {
+    tl.to(ball, { scaleX: 1.32, scaleY: 0.72, duration: 0.07, ease: 'power1.out' }, at).to(
+      ball,
+      { scaleX: 1, scaleY: 1, duration: 0.24, ease: 'power2.out' },
+      at + 0.07
+    );
+    if (w) tl.to(w, { y: f * 0.06, duration: 0.09, ease: 'power1.out', yoyo: true, repeat: 1 }, at);
+    return at;
+  };
+  const pulo = (tl, a, b, at, f, w) => {
+    const dist = Math.hypot(b.x - a.x, b.y - a.y),
+      dur = 0.42 + (Math.min(dist, 600) / 600) * 0.3,
+      alto = Math.min(a.y, b.y) - (f * 0.5 + Math.min(dist * 0.14, f * 0.7));
+    tl.to(dot, { x: b.x, duration: dur, ease: 'none' }, at)
+      .to(ball, { y: alto, duration: dur / 2, ease: 'power2.out' }, at)
+      .to(ball, { y: b.y, duration: dur / 2, ease: 'power2.in' }, at + dur / 2)
+      .to(ball, { scaleX: 0.9, scaleY: 1.12, duration: dur * 0.22, ease: 'power1.in' }, at + dur * 0.78);
+    return pouso(tl, at + dur, f, w);
+  };
+
   const play = () => {
-    if (ran || h1.offsetParent === null) return;
+    if (!vivo || ran || h1.offsetParent === null || !split) return;
     ran = true;
-    const ws = words(),
-      d = dot.getBoundingClientRect(),
-      fs = parseFloat(getComputedStyle(h1).fontSize);
+    const ws = split.words,
+      f = fs(),
+      b0 = base();
     if (ws.length < 2) return;
-    const cx = d.left + d.width / 2,
-      lift = fs * 0.72,
-      pts = ws.map((b) => [b.left + b.width / 2 - cx, b.top - d.top - lift]);
-    pts.push([0, 0]);
-    const k = [],
-      n = pts.length,
-      seg = 1 / (n * 2 - 1),
-      tr = (x, y, sx = 1, sy = 1) => `translate(${x}px,${y}px) scale(${sx},${sy})`;
-    k.push({ transform: tr(pts[0][0], pts[0][1] - fs * 1.4), opacity: 0, offset: 0, easing: 'ease-in' });
-    pts.forEach(([x, y], i) => {
-      const last = i === n - 1;
-      k.push({ transform: tr(x, y, 1.35, 0.7), opacity: 1, offset: seg * (i * 2 + 1), easing: 'ease-out' });
-      if (last) return;
-      const [x2, y2] = pts[i + 1],
-        hop = fs * 0.45 + Math.min(Math.hypot(x2 - x, y2 - y) * 0.12, fs * 0.6);
-      k.push({ transform: tr((x + x2) / 2, Math.min(y, y2) - hop, 0.9, 1.1), offset: seg * (i * 2 + 2), easing: 'ease-in' });
-    });
-    k[k.length - 1].offset = 1 - seg / 2;
-    k.push({ transform: tr(0, 0), opacity: 1, offset: 1 });
-    anim = dot.animate(k, { duration: n * 300, delay: 350, fill: 'backwards' });
+    const pts = ws.map((w) => spot(w, b0, f));
+    pts.push({ x: 0, y: 0 });
+    G.set(dot, { x: pts[0].x });
+    G.set(ball, { y: pts[0].y - f * 1.6, opacity: 0, transformOrigin: '50% 85%' });
+    const tl = (intro = G.timeline({ delay: 0.45, onComplete: () => (intro = null) }));
+    tl.to(ball, { opacity: 1, duration: 0.3, ease: 'none' }, 0)
+      .to(ball, { y: pts[0].y, duration: 0.65, ease: 'power2.in' }, 0);
+    let at = pouso(tl, 0.65, f, ws[0]);
+    for (let i = 1; i < pts.length; i++) at = pulo(tl, pts[i - 1], pts[i], at, f, ws[i]);
+    tl.to(ball, { scaleX: 1.12, scaleY: 0.9, duration: 0.12, ease: 'sine.inOut', yoyo: true, repeat: 1 }, at + 0.3);
   };
-  const stop = () => anim && anim.finish();
-  document.addEventListener('idioma', stop);
-  addEventListener('resize', stop);
+
+  /* toque numa palavra: o ponto vai até ela, a palavra pula, e o ponto volta para o lugar */
+  const toque = (w) => {
+    if (intro) intro.progress(1);
+    if (hop) hop.progress(1);
+    const f = fs(),
+      b0 = base(),
+      p = spot(w, b0, f),
+      casa = { x: 0, y: 0 },
+      tl = (hop = G.timeline({ onComplete: () => (hop = null) }));
+    G.set(ball, { transformOrigin: '50% 85%' });
+    const at = pulo(tl, casa, p, 0, f, null);
+    tl.to(w, { y: -f * 0.2, duration: 0.2, ease: 'power2.out' }, at + 0.04)
+      .to(w, { y: 0, duration: 0.55, ease: 'bounce.out' }, at + 0.24)
+      .to(w, { rotation: -4, duration: 0.1, ease: 'sine.out', yoyo: true, repeat: 1 }, at + 0.04);
+    pulo(tl, p, casa, at + 0.12, f, null);
+  };
+
+  render();
+  document.addEventListener('idioma', render);
+  if (!vivo) return;
+  addEventListener('resize', () => {
+    if (intro) intro.progress(1);
+    if (hop) hop.progress(1);
+  });
+  h1.addEventListener('click', (e) => {
+    const w = e.target.closest('.hw'),
+      sel = getSelection();
+    if (w && (!sel || sel.isCollapsed)) toque(w);
+  });
+  h1.addEventListener('pointerover', (e) => {
+    const w = e.pointerType === 'mouse' && e.target.closest('.hw');
+    if (w && !intro && !hop) G.to(w, { y: -fs() * 0.05, duration: 0.2, ease: 'power2.out', overwrite: 'auto' });
+  });
+  h1.addEventListener('pointerout', (e) => {
+    const w = e.pointerType === 'mouse' && e.target.closest('.hw');
+    if (w && !w.contains(e.relatedTarget) && !hop)
+      G.to(w, { y: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+  });
   const go = () => document.fonts.ready.then(() => requestAnimationFrame(play));
   if (!location.hash.replace(/^#\/?/, '')) go();
   else {
