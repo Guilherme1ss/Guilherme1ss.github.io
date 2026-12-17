@@ -5189,6 +5189,10 @@ select.xw-in {
 .aform dd {
   margin: 2px 0 0;
 }
+.abusca p {
+  margin: 12px 0 0;
+  max-width: 40em;
+}
 /* v21: páginas do PDF clicáveis e visualizador */
 .pdfv .pgbtn {
   display: block;
