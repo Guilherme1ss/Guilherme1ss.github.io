@@ -16,10 +16,10 @@ def miniatura(m):
     return f'<div class="{classe}" role="img" aria-label="{m["rotulo"]}">{quadros}{pontos}</div>'
 
 
-def cartao_vitrine(p):
-    """Cartão do carrossel da página inicial."""
+def cartao_vitrine(p, k, total):
+    """Cartão do carrossel "Principais projetos" da página inicial: k é a posição entre os escolhidos."""
     return (
-        f'<article class="oc">{miniatura(p["miniatura"])}<p class="cat">{p["grupo"]} · {p["n"]} de {TOTAL}</p>'
+        f'<article class="oc">{miniatura(p["miniatura"])}<p class="cat">{p["grupo"]} · {k} de {total}</p>'
         f'<h3><a href="#/{p["rota"]}">{p["titulo"]}</a></h3><p>{p["resumo"]}</p>'
         '<span class="go" aria-hidden="true">Ver o projeto</span></article>'
     )
