@@ -33,3 +33,5 @@
 31-foto-grande.css
 33-destaque-no-hover.css
 34-menu-do-celular.css
+35-titulo-das-habilidades.css
+36-inicio-sem-dashboards-no-celular.css
