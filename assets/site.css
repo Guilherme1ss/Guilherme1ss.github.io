@@ -10162,6 +10162,7 @@ html.tbc-preso body {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
   gap: 0 clamp(20px, 4vw, 56px);
   align-items: end;
+  margin-bottom: clamp(20px, 3vw, 36px);
 }
 .cfoto {
   width: min(100%, 360px);
