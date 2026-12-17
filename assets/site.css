@@ -5194,7 +5194,19 @@ select.xw-in {
   max-width: 40em;
 }
 .abusca p.alocal {
-  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 14px 4px 10px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.abusca .alocal-pin {
+  flex: none;
 }
 /* v21: páginas do PDF clicáveis e visualizador */
 .pdfv .pgbtn {
