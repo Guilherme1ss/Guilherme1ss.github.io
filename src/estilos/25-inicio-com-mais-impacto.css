@@ -714,7 +714,7 @@ html.pcon .descent {
   margin: 0;
 }
 .pcc p:last-child {
-  text-align: center;
+  text-align: left;
 }
 .pcc p {
   font-style: normal;
