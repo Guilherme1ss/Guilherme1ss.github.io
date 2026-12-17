@@ -10192,3 +10192,6 @@ html.tbc-preso body {
     transform: none;
   }
 }
+.home .hero h1 .hdot {
+  display: inline-block;
+}
