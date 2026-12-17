@@ -10207,43 +10207,115 @@ html.tbc-preso body {
 .stats dt b {
   font-variant-numeric: tabular-nums;
 }
-/* Foto grande, recortada sobre um círculo, no Início, no Sobre mim e no Contato */
+/* Foto grande no Início, no Sobre mim e no Contato: um estilo em cada página */
 .bigph {
   position: relative;
   margin: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
   isolation: isolate;
-}
-.bigph::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 4%;
-  width: min(92%, 460px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  z-index: -1;
-  background: radial-gradient(circle at 50% 38%, rgba(227, 18, 11, 0.42), rgba(227, 18, 11, 0.1) 62%, transparent 71%);
-  box-shadow: inset 0 0 0 1px rgba(255, 59, 47, 0.28);
+  justify-self: center;
 }
 .bigph img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
   display: block;
-  width: auto;
   height: auto;
-  max-width: 100%;
-  object-fit: contain;
-  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
-  mask-image: linear-gradient(to bottom, #000 80%, transparent);
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.35));
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+/* Início: círculo atrás e só a cabeça saindo por cima */
+.hfoto {
+  width: min(100%, 440px);
+  aspect-ratio: 4 / 5;
+}
+.hfoto::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: -1;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent) 70%);
+}
+.hfoto::after {
+  content: '';
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: -4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: -2;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.hfoto .pop {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: radial-gradient(ellipse 50% 40% at 50% 60%, #000 99.4%, transparent 100%),
+    linear-gradient(#000, #000) top / 100% 60% no-repeat;
+  mask: radial-gradient(ellipse 50% 40% at 50% 60%, #000 99.4%, transparent 100%),
+    linear-gradient(#000, #000) top / 100% 60% no-repeat;
+}
+.hfoto img {
+  width: 108%;
+}
+
+/* Sobre mim: foto em preto e branco num painel, com uma palavra grande na frente */
+.afoto {
+  width: min(100%, 420px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 6%, var(--bg)), color-mix(in srgb, var(--ink) 16%, var(--bg)));
+}
+.afoto img {
+  width: 96%;
+  filter: grayscale(1) contrast(1.06);
+}
+.afoto .pword {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  z-index: 1;
+  transform: translateX(-50%) rotate(-4deg);
+  white-space: nowrap;
+  font: 800 clamp(64px, 8vw, 112px) / 0.9 var(--display);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+/* Contato: painel em diagonal com uma faixa de cor */
+.cfoto {
+  width: min(100%, 400px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.cfoto::before,
+.cfoto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.cfoto::before {
+  background: var(--ink);
+  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%, 0 52%);
+}
+.cfoto::after {
+  background: var(--accent);
+  clip-path: polygon(26% 0, 31% 0, 0 46%, 0 38.5%);
+}
+.cfoto img {
+  left: 56%;
+  width: 92%;
 }
 
 /* Início: texto e foto lado a lado, os dashboards logo abaixo */
-.home .hero .hfoto img {
-  max-height: min(560px, 68vh);
-}
 @media (min-width: 960px) {
   .home .hero {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -10265,8 +10337,8 @@ html.tbc-preso body {
   }
 }
 @media (max-width: 959px) {
-  .home .hero .hfoto img {
-    max-height: 420px;
+  .hfoto {
+    width: min(84%, 360px);
   }
 }
 
@@ -10276,28 +10348,17 @@ html.tbc-preso body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   gap: clamp(20px, 4vw, 56px);
-  align-items: end;
-}
-.ahead > div,
-.contp .chead > div {
-  align-self: center;
-}
-.afoto img,
-.cfoto img {
-  max-height: min(440px, 60vh);
+  align-items: center;
 }
 @media (max-width: 760px) {
   .ahead,
   .contp .chead {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: 16px;
   }
   .ahead .bigph,
   .contp .chead .bigph {
     order: -1;
-  }
-  .afoto img,
-  .cfoto img {
-    max-height: 300px;
+    width: min(100%, 320px);
   }
 }
