@@ -16,7 +16,7 @@
   transform: translateX(-50%);
 }
 .cfoto {
-  width: min(100%, 420px);
+  width: min(100%, 320px);
   aspect-ratio: 11 / 15;
 }
 .cfoto::before {
