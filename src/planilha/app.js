@@ -1423,8 +1423,8 @@
     $('zo').setAttribute('aria-label', u('zout'));
     document.title =
       l === 'pt'
-        ? 'Guilherme Ferreira · Portfólio em planilha'
-        : 'Guilherme Ferreira · Spreadsheet portfolio';
+        ? 'Portfólio em planilha - Guilherme Ferreira'
+        : 'Spreadsheet portfolio - Guilherme Ferreira';
     ribbon();
     tabs();
     st.selKeep = st.sel;

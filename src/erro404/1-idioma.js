@@ -23,7 +23,7 @@
       'Maybe this page exists in another dimension. Meanwhile, ↑↑↓↓←→←→BA (or 5 taps on the name up top) unlocks a bonus flight.',
   };
   document.documentElement.lang = 'en';
-  document.title = 'Route not found, Guilherme Ferreira';
+  document.title = 'Route not found - Guilherme Ferreira';
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let n;
   while ((n = w.nextNode())) {

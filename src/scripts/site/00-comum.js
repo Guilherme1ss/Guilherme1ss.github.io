@@ -57,7 +57,7 @@ const SECS = {
   quem: 'sobre',
 };
 const routes = $$('[data-route]');
-const TITLE = 'Guilherme Ferreira, portfólio';
+const TITLE = ' - Guilherme Ferreira';
 const nav = (first) => {
   let h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   let sec = null;
@@ -83,10 +83,10 @@ const nav = (first) => {
     if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
   });
   const h1 = el.querySelector('h1');
-  /* a aba leva o nome da página como está no menu (Sobre mim, Projetos, Contato); só as páginas que não estão no menu,
-     como a de cada projeto, usam o título principal delas */
+  /* a aba segue o padrão "Nome da página - Guilherme Ferreira", com o nome como está no menu (Início, Sobre mim,
+     Projetos, Contato); só as páginas que não estão no menu, como a de cada projeto, usam o título principal delas */
   const mn = $$('.bar nav a').find((a) => a.getAttribute('href').slice(2) === h && !a.classList.contains('hplan'));
-  document.title = h ? `${(mn || h1).textContent.trim()}, ${TITLE}` : TITLE;
+  document.title = (mn || h1).textContent.trim() + TITLE;
   document.dispatchEvent(new CustomEvent('route', { detail: h }));
   if (sec) {
     const t = document.getElementById(sec);
