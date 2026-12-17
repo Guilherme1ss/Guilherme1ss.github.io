@@ -26,6 +26,28 @@ const rng = (s) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
+/* Página pronta: carregou por inteiro (evento load), as fontes estão prontas e as imagens do
+   topo do Início já foram decodificadas. As animações do Início só começam depois disso
+   (pedido do Guilherme, 17/12/2026). Se fontes ou imagens travarem, segue 3 s depois do load. */
+let PRONTO = false;
+const pronto = (
+  document.readyState === 'complete'
+    ? Promise.resolve()
+    : new Promise((ok) => addEventListener('load', ok, { once: true }))
+)
+  .then(() =>
+    Promise.race([
+      Promise.all([
+        document.fonts ? document.fonts.ready : 0,
+        ...$$('.home .hero img').map((i) => (i.decode ? i.decode().catch(() => 0) : 0)),
+      ]),
+      new Promise((ok) => setTimeout(ok, 3000)),
+    ])
+  )
+  .then(() => {
+    PRONTO = true;
+  });
+
 /* rotas */
 const SECS = {
   casos: 'projetos',
@@ -4349,8 +4371,10 @@ if ($('#col-i')) {
     if (w && !w.contains(e.relatedTarget) && !hop)
       G.to(w, { y: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
   });
-  /* roda quando o título aparece de fato na tela: ao carregar ou recarregar, ao voltar para o
-     Início, ao voltar pelo histórico e quando a aba ou a prévia fica visível */
+  /* roda quando o título aparece de fato na tela e a página terminou de carregar: ao carregar
+     ou recarregar, ao voltar para o Início, ao voltar pelo histórico e quando a aba ou a prévia
+     fica visível. Enquanto espera o carregamento, o ponto fica escondido para não aparecer parado
+     e depois sumir. */
   let armado = false,
     visivel = false;
   const go = () => {
@@ -4360,7 +4384,7 @@ if ($('#col-i')) {
       return;
     }
     armado = false;
-    document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(play)));
+    pronto.then(() => requestAnimationFrame(() => requestAnimationFrame(play)));
   };
   new IntersectionObserver((es) => {
     visivel = es[es.length - 1].isIntersecting;
@@ -4382,11 +4406,14 @@ if ($('#col-i')) {
       reset();
     }
   });
-  if (h1.offsetParent !== null) armado = true;
+  if (h1.offsetParent !== null) {
+    armado = true;
+    if (split && split.words.length >= 2) G.set(ball, { opacity: 0 });
+  }
 })();
 /* Números do Início: contam a partir do 0 toda vez que o Início abre, mas só quando aparecem
-   de fato na tela. Se em 5 segundos ainda não foram vistos, contam sozinhos (pedidos do
-   Guilherme em 17/12/2026). */
+   de fato na tela e a página terminou de carregar. Se em 5 segundos (contados a partir do fim
+   do carregamento) ainda não foram vistos, contam sozinhos (pedidos do Guilherme em 17/12/2026). */
 (() => {
   const dl = $('.home .stats');
   if (!dl) return;
@@ -4419,24 +4446,32 @@ if ($('#col-i')) {
     raf = requestAnimationFrame(passo);
   };
   const go = () => {
-    if (!armado || document.hidden || !(visivel || forcado)) return;
+    if (!PRONTO || !armado || document.hidden || !(visivel || forcado)) return;
     armado = forcado = false;
     clearTimeout(timer);
     conta();
   };
-  /* o Início abriu: zera, espera os números aparecerem e marca o prazo de 5 segundos */
-  const arma = () => {
-    cancelAnimationFrame(raf);
+  /* prazo de 5 segundos, que só começa a correr com a página carregada */
+  const inicia = () => {
     clearTimeout(timer);
-    armado = true;
-    forcado = false;
-    zera();
     timer = setTimeout(() => {
       forcado = true;
       go();
     }, ESPERA);
     go();
   };
+  /* o Início abriu: zera e espera a página carregar e os números aparecerem */
+  const arma = () => {
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    armado = true;
+    forcado = false;
+    zera();
+    if (PRONTO) inicia();
+  };
+  pronto.then(() => {
+    if (armado) inicia();
+  });
   const desarma = () => {
     armado = forcado = false;
     clearTimeout(timer);
@@ -4463,8 +4498,8 @@ if ($('#col-i')) {
   });
   if (dl.offsetParent !== null) arma();
 })();
-/* Início: a seção "Os projetos, de relance" entra com fade-in quando aparece na tela, toda vez
-   que o Início abre ou recarrega. Roda mesmo com "reduzir movimento" ligado no sistema (pedido
+/* Início: a seção "Os projetos, de relance" entra com fade-in quando aparece na tela, depois
+   que a página termina de carregar, toda vez que o Início abre ou recarrega. Roda mesmo com "reduzir movimento" ligado no sistema (pedido
    do Guilherme, 17/12/2026). O estilo fica em estilos/32-entrada-da-vitrine.css. */
 (() => {
   const sec = $('.home #vitrine');
@@ -4472,7 +4507,7 @@ if ($('#col-i')) {
   let armado = false,
     visivel = false;
   const go = () => {
-    if (!armado || document.hidden || !visivel) return;
+    if (!PRONTO || !armado || document.hidden || !visivel) return;
     armado = false;
     sec.classList.add('vit-in');
   };
@@ -4490,6 +4525,7 @@ if ($('#col-i')) {
     { threshold: [0, 0.12] }
   ).observe(sec);
   document.addEventListener('visibilitychange', go);
+  pronto.then(go);
   addEventListener('pageshow', (e) => {
     if (e.persisted && sec.offsetParent !== null) arma();
   });

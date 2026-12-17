@@ -1,5 +1,5 @@
-/* Início: a seção "Os projetos, de relance" entra com fade-in quando aparece na tela, toda vez
-   que o Início abre ou recarrega. Roda mesmo com "reduzir movimento" ligado no sistema (pedido
+/* Início: a seção "Os projetos, de relance" entra com fade-in quando aparece na tela, depois
+   que a página termina de carregar, toda vez que o Início abre ou recarrega. Roda mesmo com "reduzir movimento" ligado no sistema (pedido
    do Guilherme, 17/12/2026). O estilo fica em estilos/32-entrada-da-vitrine.css. */
 (() => {
   const sec = $('.home #vitrine');
@@ -7,7 +7,7 @@
   let armado = false,
     visivel = false;
   const go = () => {
-    if (!armado || document.hidden || !visivel) return;
+    if (!PRONTO || !armado || document.hidden || !visivel) return;
     armado = false;
     sec.classList.add('vit-in');
   };
@@ -25,6 +25,7 @@
     { threshold: [0, 0.12] }
   ).observe(sec);
   document.addEventListener('visibilitychange', go);
+  pronto.then(go);
   addEventListener('pageshow', (e) => {
     if (e.persisted && sec.offsetParent !== null) arma();
   });

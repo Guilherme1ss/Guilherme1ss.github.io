@@ -1,6 +1,6 @@
 /* Números do Início: contam a partir do 0 toda vez que o Início abre, mas só quando aparecem
-   de fato na tela. Se em 5 segundos ainda não foram vistos, contam sozinhos (pedidos do
-   Guilherme em 17/12/2026). */
+   de fato na tela e a página terminou de carregar. Se em 5 segundos (contados a partir do fim
+   do carregamento) ainda não foram vistos, contam sozinhos (pedidos do Guilherme em 17/12/2026). */
 (() => {
   const dl = $('.home .stats');
   if (!dl) return;
@@ -33,24 +33,32 @@
     raf = requestAnimationFrame(passo);
   };
   const go = () => {
-    if (!armado || document.hidden || !(visivel || forcado)) return;
+    if (!PRONTO || !armado || document.hidden || !(visivel || forcado)) return;
     armado = forcado = false;
     clearTimeout(timer);
     conta();
   };
-  /* o Início abriu: zera, espera os números aparecerem e marca o prazo de 5 segundos */
-  const arma = () => {
-    cancelAnimationFrame(raf);
+  /* prazo de 5 segundos, que só começa a correr com a página carregada */
+  const inicia = () => {
     clearTimeout(timer);
-    armado = true;
-    forcado = false;
-    zera();
     timer = setTimeout(() => {
       forcado = true;
       go();
     }, ESPERA);
     go();
   };
+  /* o Início abriu: zera e espera a página carregar e os números aparecerem */
+  const arma = () => {
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    armado = true;
+    forcado = false;
+    zera();
+    if (PRONTO) inicia();
+  };
+  pronto.then(() => {
+    if (armado) inicia();
+  });
   const desarma = () => {
     armado = forcado = false;
     clearTimeout(timer);
