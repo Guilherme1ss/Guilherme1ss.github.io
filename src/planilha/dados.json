@@ -1896,8 +1896,8 @@
             "en": "The message at a glance"
           },
           "sub": {
-            "pt": "A tela passa a mensagem principal num relance: poucos números grandes, cor com significado (verde, amarelo, vermelho) e um número que resume tudo, sempre com meta e com a comparação contra o período anterior.",
-            "en": "The screen gets the main message across at a glance: a few big numbers, color that means something (green, yellow, red) and one number that sums it all up, always with a target and a comparison with the previous period."
+            "pt": "Poucos números grandes, cor com significado e um indicador com meta e comparação que resume tudo.",
+            "en": "A few big numbers, color that means something and one indicator, with a target and a comparison, that sums it all up."
           },
           "cs": 6,
           "m": 3,
@@ -1944,8 +1944,8 @@
             "en": "From summary to detail"
           },
           "sub": {
-            "pt": "A camada estratégica, com cartões e semáforo, para quem decide, e as camadas analítica e operacional nas páginas de detalhe. Quando o assunto pede, exploro cenários, faço simulações e investigo até o último detalhe: a auditoria da nota confere cada valor e lista as exceções carro a carro.",
-            "en": "The strategic layer, with cards and traffic lights, for the people who decide, and the analytical and operational layers on the detail pages. When the subject calls for it, I explore scenarios, run simulations and dig down to the last detail: the score audit checks every value and lists the exceptions car by car."
+            "pt": "Estratégico para quem decide, analítico e operacional no detalhe, com cenários e simulações quando o assunto pede.",
+            "en": "Strategic for decision makers, analytical and operational in the detail, with scenarios and simulations when the subject calls for it."
           },
           "cs": 6,
           "m": 3,
