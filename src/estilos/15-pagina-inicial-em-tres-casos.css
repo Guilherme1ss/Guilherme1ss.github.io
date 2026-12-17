@@ -272,40 +272,7 @@
   color: #e3120b;
 }
 
-/* v17: botão de tema */
-:root[data-theme='light'] {
-  color-scheme: light;
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
-}
-.thm {
-  order: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-left: 8px;
-  border: 1px solid #3a4046;
-  border-radius: 8px;
-  background: transparent;
-  color: #f3f4f5;
-  cursor: pointer;
-  flex: none;
-}
-.thm:hover {
-  border-color: #8a939b;
-}
-.thm svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* v17: ordem da barra de cima */
 .bar .brand {
   order: 1;
 }
@@ -314,16 +281,11 @@
   margin-left: auto;
 }
 @media (max-width: 640px) {
-  .bar .thm {
-    order: 2;
-    margin-left: auto;
-  }
   .bar nav {
     order: 3;
     margin-left: 0;
   }
 }
-:root[data-theme='dark'] .home .hero,
 .home .hero {
   border-bottom: 1px solid #24292e;
 }

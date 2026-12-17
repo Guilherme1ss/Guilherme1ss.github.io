@@ -1,4 +1,3 @@
-00-tema-claro-ou-escuro-escolhido.js
 01-visualizador-das-paginas-do-pdf.js
 02-fotos-da-linha-do-tempo.js
 03-chatbot-de-atendimento-no-whatsapp.js

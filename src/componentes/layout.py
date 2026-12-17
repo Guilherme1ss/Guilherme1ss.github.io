@@ -15,7 +15,7 @@ def cabecalho(site):
         '<div class="lng" id="lng" role="group" aria-label="Idioma do site">'
         '<button type="button" data-l="pt" lang="pt-BR" aria-pressed="true" title="Português">PT</button>'
         '<button type="button" data-l="en" lang="en" aria-pressed="false" title="English">EN</button></div>'
-        '<button type="button" class="thm" id="thm" aria-label="Mudar para o modo escuro"></button></div></header>'
+        '</div></header>'
         '<div class="mobnote" role="note" hidden><p>Para a melhor experiência, abra este site no computador.</p>'
         '<button type="button" class="mnx"><span aria-hidden="true">×</span><span class="mnv">Fechar aviso</span></button></div>'
     )

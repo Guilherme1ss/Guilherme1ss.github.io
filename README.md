@@ -35,7 +35,6 @@ src/
 │   ├── avulsos/          JS independente (chatbot, carrossel, referências...)
 │   ├── comum/            JS usado pelo site e pela página 404
 │   ├── powerbi/          o motor que desenha os dashboards ao vivo
-│   ├── tema.js           escolhe claro ou escuro antes de a página aparecer
 │   └── i18n.js           troca PT/EN usando i18n/en.json
 ├── dados/                dados inventados dos dashboards e do resumo semanal
 ├── i18n/                 en.json (português → inglês) e iguais.txt (o que não muda em inglês)
@@ -44,6 +43,10 @@ src/
 ├── bibliotecas/          GSAP e SplitText (gsap.com, pacote gsap 3.15.1), para o ponto que pula no título do Início
 └── fontes/               fonte Selawik (woff2)
 ```
+
+## Tema
+
+O site tem só o tema escuro, no site, no modo planilha e na página 404. Não há botão de trocar o tema, e a página abre escura mesmo com o sistema no modo claro.
 
 ## Como gerar e publicar
 

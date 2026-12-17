@@ -5,24 +5,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>:root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --bg: #ffffff;
-  --ink: #14181c;
-  --soft: #4a5560;
-  --rule: #dfe3e6;
-  --accent: #e3120b;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #111315;
-    --ink: #eceef0;
-    --soft: #b3bac1;
-    --rule: #30363c;
-    --accent: #ff3b2f;
-  }
-}
-:root[data-theme='dark'] {
   --bg: #111315;
   --ink: #eceef0;
   --soft: #b3bac1;
@@ -155,10 +139,6 @@ body {
   try {
     const s = localStorage.getItem('gf-lang');
     if (s === 'en' || s === 'pt') l = s;
-  } catch (e) {}
-  try {
-    const t = localStorage.getItem('gf-tema');
-    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
   } catch (e) {}
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const s = document.querySelector('.nfsvg');
