@@ -2840,7 +2840,7 @@ if ($('#col-i')) {
       vendas: ['vendas', 'sales'],
       estoque: ['estoque', 'stock'],
       c137: ['dimensão C-137', 'dimension C-137', 1],
-      pit: ['pit stops', 'pit stops'],
+      pit: ['pole', 'pole'],
       bpm: ['BPM', 'BPM'],
       voos: ['voos no radar', 'flights on radar'],
     };
