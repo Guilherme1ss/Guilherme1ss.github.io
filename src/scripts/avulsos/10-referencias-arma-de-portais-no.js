@@ -132,7 +132,7 @@
     /* a densidade da tela muda com o zoom do navegador; é medida de novo a cada abertura */
     let dpr = 1;
     const fit = () => {
-      dpr = Math.min(2, devicePixelRatio || 1);
+      dpr = devicePixelRatio || 1;
       pc.width = pc.height = Math.round(72 * dpr);
     };
     fit();
@@ -188,17 +188,19 @@
       const fd = Math.min(Math.min(2, devicePixelRatio || 1), Math.sqrt(1.1e6 / (W * H))),
         GT = 1.6,
         WT = 0.4;
-      /* o portal é desenhado num canvas pequeno, fora da tela, e copiado esticado para o canvas visível, que tem
-         exatamente o tamanho da janela em pixels de CSS. Assim o navegador não precisa esticar canvas nenhum: no app
-         do Windows com zoom baixo ele mostrava o canvas no tamanho dos seus pixels, só num canto da tela */
+      /* o portal é desenhado num canvas pequeno, fora da tela, e copiado esticado para o canvas visível. O canvas visível
+         tem exatamente o tamanho da janela em pixels da tela (pixels de CSS x devicePixelRatio): com zoom fora de 100% o
+         Chrome às vezes mostra o canvas no tamanho dos seus pixels, e assim os dois jeitos dão o mesmo resultado. Antes,
+         com zoom de 75%, o portal grande saía 1,33 vez maior e deslocado, como um segundo portal ao lado do balão */
       const cw = Math.max(1, Math.round(W * fd)),
         ch = Math.max(1, Math.round(H * fd)),
         sx = cw / W,
-        sy = ch / H;
+        sy = ch / H,
+        vd = devicePixelRatio || 1;
       of.width = cw;
       of.height = ch;
-      fx.width = Math.max(1, Math.round(W));
-      fx.height = Math.max(1, Math.round(H));
+      fx.width = Math.max(1, Math.round(W * vd));
+      fx.height = Math.max(1, Math.round(H * vd));
       for (const k of ['width', 'height', 'transform-origin', 'transform']) fx.style.removeProperty(k);
       g.imageSmoothingEnabled = true;
       fx.classList.add('go');
