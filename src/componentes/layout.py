@@ -10,8 +10,8 @@ def cabecalho(site):
     return (
         '<a class="skip" href="#/" id="skip">Pular para o conteúdo</a>\n'
         f'<header class="bar"><div class="page"><a class="brand" href="#/">{site["nome"]}</a><nav aria-label="Seções">{menu}'
-        f'<a class="hplan" href="/planilha/" aria-label="Ver em modo planilha" title="Ver em modo planilha">{PLANILHA}<span>Modo planilha</span></a>'
-        '<a class="btn sm" href="#/contato">Contato</a></nav>'
+        '<a class="btn sm" href="#/contato">Contato</a>'
+        f'<a class="hplan" href="/planilha/" aria-label="Ver em modo planilha" title="Ver em modo planilha">{PLANILHA}<span>Modo planilha</span></a></nav>'
         '<div class="lng" id="lng" role="group" aria-label="Idioma do site">'
         '<button type="button" data-l="pt" lang="pt-BR" aria-pressed="true" title="Português">PT</button>'
         '<button type="button" data-l="en" lang="en" aria-pressed="false" title="English">EN</button></div>'
