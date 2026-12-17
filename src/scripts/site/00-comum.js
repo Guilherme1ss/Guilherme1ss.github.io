@@ -83,7 +83,10 @@ const nav = (first) => {
     if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
   });
   const h1 = el.querySelector('h1');
-  document.title = h ? `${h1.textContent}, ${TITLE}` : TITLE;
+  /* a aba leva o nome da página como está no menu (Sobre mim, Projetos, Contato); só as páginas que não estão no menu,
+     como a de cada projeto, usam o título principal delas */
+  const mn = $$('.bar nav a').find((a) => a.getAttribute('href').slice(2) === h && !a.classList.contains('hplan'));
+  document.title = h ? `${(mn || h1).textContent.trim()}, ${TITLE}` : TITLE;
   document.dispatchEvent(new CustomEvent('route', { detail: h }));
   if (sec) {
     const t = document.getElementById(sec);

@@ -173,10 +173,10 @@
         title();
       } else {
         toPt();
-        document.title = document.title.replace(
-          /, Guilherme Ferreira, portfolio$/,
-          ', Guilherme Ferreira, portfólio'
-        );
+        document.title = document.title.replace(/^(.+), Guilherme Ferreira, portfolio$/, (_, n) => {
+          const pt = Object.keys(D).find((k) => D[k] === n);
+          return (pt || n) + ', Guilherme Ferreira, portfólio';
+        });
       }
     } finally {
       busy = false;

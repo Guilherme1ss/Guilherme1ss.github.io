@@ -697,13 +697,16 @@ html.pcon .descent {
   opacity: 0;
   font-weight: 700;
   line-height: 1.3;
-  font-size: clamp(17px, 2.7vw, 27px);
+  /* letra um pouco menor que a largura pede: cabem mais palavras por linha, e o texto justificado sem hífen não abre buracos */
+  font-size: clamp(14px, 3.15vw, 21px);
 }
 .pcc p {
   margin: 0 0 1em;
   max-width: none;
   text-align: justify;
-  hyphens: auto;
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
 }
 .pcc .pcep,
 .pcc .pcet {
