@@ -10272,6 +10272,8 @@ html.tbc-preso body {
   background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 6%, var(--bg)), color-mix(in srgb, var(--ink) 16%, var(--bg)));
 }
 .afoto img {
+  top: 6%;
+  bottom: auto;
   width: 122%;
   left: 52%;
   filter: grayscale(1) contrast(1.06);
