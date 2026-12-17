@@ -9,6 +9,7 @@
 Usa só a biblioteca padrão do Python 3.
 """
 import argparse
+import hashlib
 import base64
 import json
 import os
@@ -133,6 +134,12 @@ def corpo_index(site, projetos, capitulos):
     return trocar_dados(html)
 
 
+def versao(conteudo):
+    """Marca curta tirada do conteúdo do arquivo. Vai no endereço (?v=...) para o navegador
+    buscar o arquivo novo sempre que ele muda, em vez de usar a cópia guardada (17/12/2026)."""
+    return hashlib.sha1(conteudo.encode("utf-8")).hexdigest()[:10]
+
+
 def index(um_arquivo):
     site = ler_json("conteudo", "site.json")
     projetos = ler_json("conteudo", "projetos.json")
@@ -142,9 +149,14 @@ def index(um_arquivo):
         libs = "".join(f"<script>{ler('bibliotecas', n)}</script>\n" for n in BIBLIOTECAS)
         scripts = libs + f"<script>{js_powerbi()}</script>\n<script>{js_site()}</script>"
     else:
-        estilos = '<link rel="stylesheet" href="assets/site.css">'
-        libs = "".join(f'<script src="assets/bibliotecas/{n}"></script>\n' for n in BIBLIOTECAS)
-        scripts = libs + '<script src="assets/powerbi.js"></script>\n<script src="assets/site.js"></script>'
+        estilos = f'<link rel="stylesheet" href="assets/site.css?v={versao(css(False))}">'
+        libs = "".join(
+            f'<script src="assets/bibliotecas/{n}?v={versao(ler("bibliotecas", n))}"></script>\n' for n in BIBLIOTECAS
+        )
+        scripts = libs + (
+            f'<script src="assets/powerbi.js?v={versao(js_powerbi())}"></script>\n'
+            f'<script src="assets/site.js?v={versao(js_site())}"></script>'
+        )
     return preencher(
         ler("modelo.html"), titulo=site["titulo"], icones=ICONES, estilos=estilos,
         corpo=corpo_index(site, projetos, capitulos),
@@ -165,8 +177,8 @@ def planilha(um_arquivo):
         estilos = f'<style>{ler("planilha", "estilo.css")}</style>'
         scripts = f'<script>{ler("planilha", "app.js")}</script>'
     else:
-        estilos = '<link rel="stylesheet" href="../assets/planilha.css">'
-        scripts = '<script src="../assets/planilha.js"></script>'
+        estilos = f'<link rel="stylesheet" href="../assets/planilha.css?v={versao(ler("planilha", "estilo.css"))}">'
+        scripts = f'<script src="../assets/planilha.js?v={versao(ler("planilha", "app.js"))}"></script>'
     return preencher(
         ler("planilha", "modelo.html"), icones=ICONES, estilos=estilos, corpo=ler("planilha", "corpo.html"),
         dados=json_embutido(ler("planilha", "dados.json")), scripts=scripts,
