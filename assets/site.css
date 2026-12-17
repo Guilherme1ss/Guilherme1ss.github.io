@@ -5189,7 +5189,8 @@ select.xw-in {
 .aform dd {
   margin: 2px 0 0;
 }
-.abusca p {
+.abusca p,
+.aidioma p {
   margin: 12px 0 0;
   max-width: 40em;
 }
