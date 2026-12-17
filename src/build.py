@@ -124,7 +124,7 @@ def corpo_index(site, projetos, capitulos):
         *proprias,
         parcial("sobre.html", nav("sobre")).rstrip("\n"),
         parcial("rota-404.html").rstrip("\n"),
-        contato(site, nav("contato")),
+        contato(site, (("projetos", "Projetos"), None)),
     ]
     html = (
         cabecalho(site) + '\n<main id="main">\n' + "\n".join(rotas) + "\n</main>\n"
