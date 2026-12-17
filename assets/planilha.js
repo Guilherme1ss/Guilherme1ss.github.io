@@ -193,7 +193,7 @@
     }
     if (c.k === 'num') return c.pct ? nf(c.v * 100) + '%' : nf(c.v);
     if (c.k === 'in') return nf(V[st.cur][c.id], c.dec || 0);
-    if (c.k === 'kpi') return c.fn === 'anos' ? anos() + '+' : String(c.v);
+    if (c.k === 'kpi') return c.fn === 'anos' ? anos() + '+' : tr(c.v);
     return tr(c.v);
   }
   let G = null;
@@ -674,7 +674,7 @@
     if (c.k === 'in') return V[st.cur][c.id];
     if (c.k === 'calc' && c.fn !== 'band') return c._v;
     if (c.k === 'num') return c.v;
-    if (c.k === 'kpi') return c.fn === 'anos' ? anos() : +c.v;
+    if (c.k === 'kpi') return c.fn === 'anos' ? anos() : typeof c.v === 'number' ? c.v : null;
     return null;
   }
   function nameOpts(cur) {

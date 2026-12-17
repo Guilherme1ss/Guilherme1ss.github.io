@@ -181,66 +181,31 @@
           "r": 9,
           "c": 2,
           "k": "kpi",
-          "v": 4,
-          "lab": {
-            "pt": "dashboards em Power BI",
-            "en": "Power BI dashboards"
+          "v": {
+            "pt": "35h+/mês",
+            "en": "35h+/month"
           },
-          "cs": 2,
-          "m": 2,
-          "f": {
-            "pt": "=CONT.SE(Projetos[Ferramenta];\"Power BI\")",
-            "en": "=COUNTIF(Projects[Tool],\"Power BI\")"
-          }
-        },
-        {
-          "r": 9,
-          "c": 4,
-          "k": "kpi",
-          "v": 7,
           "lab": {
-            "pt": "rotinas automatizadas",
-            "en": "automated routines"
+            "pt": "de trabalho manual eliminadas com automação, com até 80% menos tempo em cada processo",
+            "en": "of manual work cut with automation, up to 80% less time per process"
           },
-          "cs": 2,
-          "m": 2,
-          "f": {
-            "pt": "=SOMA(Rotinas[Ativa])",
-            "en": "=SUM(Routines[Active])"
-          }
+          "cs": 4,
+          "m": 2
         },
         {
           "r": 9,
           "c": 6,
           "k": "kpi",
-          "v": 14,
+          "v": {
+            "pt": "2 mil",
+            "en": "2,000"
+          },
           "lab": {
-            "pt": "projetos, em ordem",
-            "en": "projects, in order"
+            "pt": "conversas por mês atendidas e encaminhadas pelo chatbot que montei",
+            "en": "conversations a month handled and routed by the chatbot I built"
           },
-          "cs": 2,
-          "m": 2,
-          "f": {
-            "pt": "=CONT.VALORES(Projetos[Projeto])",
-            "en": "=COUNTA(Projects[Project])"
-          }
-        },
-        {
-          "r": 9,
-          "c": 8,
-          "k": "kpi",
-          "v": "anos",
-          "lab": {
-            "pt": "anos com dados no trabalho, desde 2024",
-            "en": "years working with data, since 2024"
-          },
-          "cs": 2,
-          "m": 2,
-          "f": {
-            "pt": "=ANO(HOJE())-2024&\"+\"",
-            "en": "=YEAR(TODAY())-2024&\"+\""
-          },
-          "fn": "anos"
+          "cs": 4,
+          "m": 2
         },
         {
           "r": 9,
