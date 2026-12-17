@@ -1,4 +1,4 @@
-/* Foto grande só no Início (Sobre mim e Contato ficam sem foto) */
+/* Foto grande no Início (círculo preto) e no Contato (círculo vermelho); Sobre mim fica sem foto */
 .bigph {
   position: relative;
   margin: 0;
@@ -70,3 +70,46 @@
   }
 }
 
+/* Contato: texto à esquerda e, à direita, a foto de camisa branca num círculo vermelho,
+   com a cabeça saindo por cima (o círculo que o Início usava antes) */
+.contp .chead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  gap: 0 clamp(20px, 4vw, 56px);
+  align-items: end;
+}
+.cfoto {
+  width: min(100%, 360px);
+  aspect-ratio: 1000 / 1283;
+}
+.cfoto::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: -1;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent) 70%);
+}
+.cfoto .pop {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: radial-gradient(ellipse 50% 38.97% at 50% 61.03%, #000 99.4%, transparent 100%),
+    linear-gradient(#000, #000) top / 100% 61.03% no-repeat;
+  mask: radial-gradient(ellipse 50% 38.97% at 50% 61.03%, #000 99.4%, transparent 100%),
+    linear-gradient(#000, #000) top / 100% 61.03% no-repeat;
+}
+.cfoto img {
+  width: 120%;
+}
+@media (max-width: 760px) {
+  .contp .chead {
+    grid-template-columns: 1fr;
+  }
+  .cfoto {
+    width: min(84%, 320px);
+    margin-top: 16px;
+  }
+}

@@ -77,7 +77,9 @@ def painel(p):
 def contato(site, nav):
     c = site["contato"]
     return (
-        '<div data-route="contato" class="page contp" hidden>\n  <p class="cat">Contato</p>\n'
+        '<div data-route="contato" class="page contp" hidden>\n  <header class="chead"><div><p class="cat">Contato</p>\n'
         f'  <h1 id="h-cont" tabindex="-1">{c["titulo"]}</h1>\n  <p class="lead">{c["lead"]}</p>\n'
-        f'  <p class="cvask">{c["curriculo"]}</p>\n  {lista_contatos(site)}\n  {navegacao(*nav)}\n</div>'
+        f'  <p class="cvask">{c["curriculo"]}</p></div>\n'
+        '  <figure class="bigph cfoto"><div class="pop"><img src="img/guilherme-polo-1000.webp" srcset="img/guilherme-polo-500.webp 500w, img/guilherme-polo-1000.webp 1000w" sizes="(max-width: 760px) 340px, 430px" width="1000" height="1069" alt="Foto de Guilherme Ferreira" loading="lazy"></div></figure></header>\n'
+        f'  {lista_contatos(site)}\n  {navegacao(*nav)}\n</div>'
     )
