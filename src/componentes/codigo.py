@@ -50,7 +50,7 @@ def destacar(lang, fonte):
             aberto = '<span class="c">'
             linha += "</span>"
         linhas.append(linha)
-    return len(linhas), "".join(f'<span class="ln">{l}</span>\n' for l in linhas)
+    return len(linhas), "".join(f'<span class="ln">{l}</span>' for l in linhas)
 
 
 def visualizador(pid, arquivos):
