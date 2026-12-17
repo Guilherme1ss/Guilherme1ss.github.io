@@ -10273,6 +10273,19 @@ html.tbc-preso body {
     margin-left: 0;
   }
 }
+/* Sobre mim: título da seção de habilidades, que só aparece no celular, onde o mapa dá lugar à lista de grupos */
+.gtit {
+  display: none;
+  font-size: clamp(22px, 0.6vw + 18px, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.019em;
+  margin-bottom: var(--s-2);
+}
+@media (max-width: 700px) {
+  .gtit {
+    display: block;
+  }
+}
 /* Início no celular: a janela com os 3 dashboards sai, e depois dos números vem direto a seção dos projetos */
 @media (max-width: 640px) {
   .home .hero .hshow {
