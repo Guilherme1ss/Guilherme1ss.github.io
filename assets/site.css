@@ -677,6 +677,18 @@ h3 {
     ui-monospace,
     monospace;
 }
+.vbar .tabs .tlang {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font:
+    500 11.5px 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: var(--soft);
+  vertical-align: 1px;
+}
 .copy {
   background: none;
   border: 1px solid var(--rule);

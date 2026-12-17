@@ -67,6 +67,7 @@
         "vid": "saude",
         "arquivos": [
           "medidas.dax",
+          "impacto.dax",
           "estoque_familia.sql"
         ]
       }
@@ -140,7 +141,8 @@
         "tipo": "codigo",
         "vid": "aging",
         "arquivos": [
-          "aging_faixas.sql"
+          "aging_faixas.sql",
+          "medidas.dax"
         ]
       }
     ],
@@ -220,7 +222,8 @@
         "tipo": "codigo",
         "vid": "fila",
         "arquivos": [
-          "fila_entrada.pq"
+          "fila_entrada.pq",
+          "medidas.dax"
         ]
       },
       {

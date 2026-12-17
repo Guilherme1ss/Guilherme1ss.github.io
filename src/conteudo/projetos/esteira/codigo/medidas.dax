@@ -1,0 +1,57 @@
+Veículos na Fila =
+DISTINCTCOUNT ( Fila[Placa] )
+
+Dias Médios =
+AVERAGE ( Fila[Dias] )
+
+% Acima de 30 Dias =
+DIVIDE ( CALCULATE ( [Veículos na Fila], Fila[Dias] > 30 ), [Veículos na Fila] )
+
+Data Anterior =
+VAR Atual = MAX ( Calendario[Data] )
+RETURN
+    CALCULATE ( MAX ( Calendario[Data] ), REMOVEFILTERS ( Calendario ), Calendario[Data] < Atual )
+
+Δ Veículos =
+VAR Anterior = [Data Anterior]
+RETURN
+    [Veículos na Fila]
+        - CALCULATE ( [Veículos na Fila], REMOVEFILTERS ( Calendario ), Calendario[Data] = Anterior )
+
+Entraram =
+VAR D0 = MAX ( Calendario[Data] )
+VAR D1 = [Data Anterior]
+VAR Hoje = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D0 )
+VAR Ontem = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D1 )
+RETURN
+    COUNTROWS ( EXCEPT ( Hoje, Ontem ) ) + 0
+
+Saíram =
+VAR D0 = MAX ( Calendario[Data] )
+VAR D1 = [Data Anterior]
+VAR Hoje = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D0 )
+VAR Ontem = CALCULATETABLE ( VALUES ( Fila[Placa] ), REMOVEFILTERS ( Calendario ), Calendario[Data] = D1 )
+RETURN
+    COUNTROWS ( EXCEPT ( Ontem, Hoje ) ) + 0
+
+Veículos na Data =
+VAR D = MAX ( Serie[Data] )
+RETURN
+    CALCULATE ( [Veículos na Fila], REMOVEFILTERS ( Calendario ), Fila[Data] = D )
+
+Data do Pico =
+MAXX ( TOPN ( 1, ALL ( Serie[Data] ), [Veículos na Data], DESC ), Serie[Data] )
+
+Rank da Placa =
+RANKX (
+    ALLSELECTED ( Fila[Placa] ),
+    CALCULATE ( MAX ( Fila[Dias] ) + MAX ( Fila[Custo] ) / 1000000000 ),
+    ,
+    DESC,
+    DENSE
+)
+
+Cor dos Dias Médios =
+VAR D = [Dias Médios]
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( D ), BLANK (), D <= 15, "#DFF3EA", D <= 30, "#FBF0CF", "#F8DADC" )
