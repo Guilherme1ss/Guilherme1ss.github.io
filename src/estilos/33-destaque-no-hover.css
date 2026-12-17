@@ -45,7 +45,8 @@
 /* folga acima e abaixo da faixa de cards, para o card em destaque crescer sem encostar no título nem nas setas e pontinhos */
 @media (hover: hover) {
   .ogrid.oca-t {
-    margin-top: 6px;
+    padding-top: 28px;
+    margin-top: -10px;
   }
   .oca-ctl {
     margin-top: 40px;
