@@ -1,4 +1,4 @@
-/* carrossel de outros projetos: passa sozinho, pausa no mouse, no foco e no toque */
+/* carrossel de outros projetos: passa sozinho um card por vez, pausa no mouse, no foco e no toque */
 {
   const q = (s, r = document) => r.querySelector(s);
   const t = q('#oca-t');
@@ -16,17 +16,14 @@
       return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : t.clientWidth;
     };
     const per = () => Math.max(1, Math.round(t.clientWidth / step()));
-    const pages = () => Math.max(1, Math.ceil(cards().length / per()));
     const last = () => Math.max(0, cards().length - per());
-    const cur = () => {
-      const k = Math.round(t.scrollLeft / step());
-      return k >= last() ? pages() - 1 : Math.floor(k / per());
-    };
+    const pages = () => last() + 1;
+    const cur = () => Math.min(Math.round(t.scrollLeft / step()), last());
     function go(i, smooth = true) {
       const n = pages();
       i = ((i % n) + n) % n;
       t.scrollTo({
-        left: Math.min(i * per(), last()) * step(),
+        left: i * step(),
         behavior: smooth && !calm.matches ? 'smooth' : 'auto',
       });
     }
