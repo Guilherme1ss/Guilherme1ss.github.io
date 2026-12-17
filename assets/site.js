@@ -4229,8 +4229,9 @@ if ($('#col-i')) {
       if (h) h.focus();
     });
 }
-/* Início: o ponto final do título pula palavra por palavra até o lugar dele ao abrir o site,
-   e cada palavra reage quando é tocada. Usa GSAP e SplitText (assets/bibliotecas).
+/* Início: o ponto final do título pula palavra por palavra até o lugar dele toda vez que o
+   Início abre, e cada palavra reage quando é tocada. Roda mesmo com "reduzir movimento" ligado
+   no sistema (pedido do Guilherme, 17/12/2026). Usa GSAP e SplitText (assets/bibliotecas).
    O título tem data-noi18n: a tradução dele é feita aqui, porque o SplitText separa as palavras. */
 (() => {
   const h1 = $('#h-home'),
@@ -4241,7 +4242,7 @@ if ($('#col-i')) {
   if (!hpt || !hl || !ball) return;
   const G = window.gsap,
     S = window.SplitText,
-    vivo = !!(G && S) && !still,
+    vivo = !!(G && S),
     pt = [hpt.textContent, hl.textContent],
     en = () => document.documentElement.lang === 'en',
     tr = (s) => (en() && (window.__I18N || {})[s]) || s;
@@ -4251,8 +4252,7 @@ if ($('#col-i')) {
   }
   let split = null,
     intro = null,
-    hop = null,
-    ran = false;
+    hop = null;
 
   const reset = () => {
     [intro, hop].forEach((t) => t && t.kill());
@@ -4303,8 +4303,8 @@ if ($('#col-i')) {
   };
 
   const play = () => {
-    if (!vivo || ran || h1.offsetParent === null || !split) return;
-    ran = true;
+    if (!vivo || h1.offsetParent === null || !split) return;
+    reset();
     const ws = split.words,
       f = fs(),
       b0 = base();
@@ -4359,17 +4359,15 @@ if ($('#col-i')) {
     if (w && !w.contains(e.relatedTarget) && !hop)
       G.to(w, { y: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
   });
-  const go = () => document.fonts.ready.then(() => requestAnimationFrame(play));
-  if (!location.hash.replace(/^#\/?/, '')) go();
-  else {
-    const f = (e) => {
-      if (e.detail === '') {
-        document.removeEventListener('route', f);
-        go();
-      }
-    };
-    document.addEventListener('route', f);
-  }
+  const go = () => document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(play)));
+  let rota = h1.offsetParent !== null ? '' : '-';
+  document.addEventListener('route', (e) => {
+    const antes = rota;
+    rota = e.detail;
+    if (rota === '' && antes !== '') go();
+    else if (rota !== '') reset();
+  });
+  if (h1.offsetParent !== null) go();
 })();
 }/* tema claro ou escuro, escolhido pelo visitante */
 {
