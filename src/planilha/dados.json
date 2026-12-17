@@ -1369,8 +1369,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Em dados, BI, CRM, planejamento comercial ou qualquer outro lugar onde o número muda a decisão.",
-            "en": "In data, BI, CRM, commercial planning or anywhere else the numbers change the decision."
+            "pt": "Em dados, BI, CRM e planejamento comercial, onde o número muda a decisão.",
+            "en": "In data, BI, CRM and commercial planning, where the numbers change the decision."
           },
           "cs": 10
         },
