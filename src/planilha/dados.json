@@ -358,8 +358,8 @@
           "c": 2,
           "k": "h2",
           "v": {
-            "pt": "Os 14 projetos, em ordem",
-            "en": "The 14 projects, in order"
+            "pt": "Os projetos em ordem",
+            "en": "The projects in order"
           },
           "cs": 6,
           "nm": "Lista"
@@ -2212,8 +2212,8 @@
           "c": 2,
           "k": "h1",
           "v": {
-            "pt": "Os 14 projetos, em ordem",
-            "en": "The 14 projects, in order"
+            "pt": "Os projetos em ordem",
+            "en": "The projects in order"
           },
           "cs": 11
         },
