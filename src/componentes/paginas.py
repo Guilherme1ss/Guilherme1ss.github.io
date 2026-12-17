@@ -25,10 +25,7 @@ def inicio(projetos, nav):
         f'aria-label="Prévia dos projetos, passam sozinhos">{cartoes}</div>'
         f'<div class="oca-ctl"><button type="button" class="oca-b" id="oca-pv" aria-label="Projeto anterior">{SETA_ESQ}</button>'
         '<div class="oca-dots" id="oca-dots" role="group" aria-label="Escolher a posição do carrossel"></div>'
-        f'<button type="button" class="oca-b" id="oca-nx" aria-label="Próximo projeto">{SETA_DIR}</button>'
-        '<button type="button" class="oca-b oca-pp" id="oca-pp" aria-label="Pausar o carrossel" aria-pressed="false">'
-        '<svg class="i-pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>'
-        '<svg class="i-pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button></div></div></section>'
+        f'<button type="button" class="oca-b" id="oca-nx" aria-label="Próximo projeto">{SETA_DIR}</button></div></div></section>'
     )
     return (
         '<div data-route="" class="home">\n  '

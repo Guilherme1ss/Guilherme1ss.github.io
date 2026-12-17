@@ -216,17 +216,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.oca-pp .i-pl {
-  fill: currentColor;
-  stroke: none;
-}
-.oca-pp .i-pl,
-.oca.paused .oca-pp .i-pa {
-  display: none;
-}
-.oca.paused .oca-pp .i-pl {
-  display: block;
-}
 .oca-dots {
   display: flex;
   gap: 2px;
