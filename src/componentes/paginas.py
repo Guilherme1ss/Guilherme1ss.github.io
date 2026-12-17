@@ -80,7 +80,7 @@ def contato(site, nav):
         '<div data-route="contato" class="page contp" hidden>\n  <header class="chead"><div><p class="cat">Contato</p>\n'
         f'  <h1 id="h-cont" tabindex="-1">{c["titulo"]}</h1>\n  <p class="lead">{c["lead"]}</p>\n'
         f'  <p class="cvask">{c["curriculo"]}</p></div>\n'
-        '  <figure class="bigph cfoto"><img src="img/guilherme-polo-1000.webp" srcset="img/guilherme-polo-500.webp 500w, img/guilherme-polo-1000.webp 1000w" sizes="(max-width: 760px) 320px, 400px" width="1000" height="1069" '
+        '  <figure class="bigph cfoto"><img src="img/guilherme-polo-1000.webp" srcset="img/guilherme-polo-500.webp 500w, img/guilherme-polo-1000.webp 1000w" sizes="(max-width: 760px) 340px, 520px" width="1000" height="1069" '
         'alt="Foto de Guilherme Ferreira" loading="lazy"></figure></header>\n'
         f'  {lista_contatos(site)}\n  {navegacao(*nav)}\n</div>'
     )

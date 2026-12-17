@@ -15,10 +15,10 @@
   transform: translateX(-50%);
 }
 
-/* Início: círculo atrás e só a cabeça saindo por cima */
+/* Início: círculo atrás e só a cabeça saindo por cima (a imagem cabe inteira na figura) */
 .hfoto {
   width: min(100%, 440px);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 11 / 15;
 }
 .hfoto::before {
   content: '';
@@ -45,77 +45,109 @@
 .hfoto .pop {
   position: absolute;
   inset: 0;
-  -webkit-mask: radial-gradient(ellipse 50% 40% at 50% 60%, #000 99.4%, transparent 100%),
-    linear-gradient(#000, #000) top / 100% 60% no-repeat;
-  mask: radial-gradient(ellipse 50% 40% at 50% 60%, #000 99.4%, transparent 100%),
-    linear-gradient(#000, #000) top / 100% 60% no-repeat;
+  -webkit-mask: radial-gradient(ellipse 50% 36.667% at 50% 63.333%, #000 99.4%, transparent 100%),
+    linear-gradient(#000, #000) top / 100% 63.333% no-repeat;
+  mask: radial-gradient(ellipse 50% 36.667% at 50% 63.333%, #000 99.4%, transparent 100%),
+    linear-gradient(#000, #000) top / 100% 63.333% no-repeat;
 }
 .hfoto img {
   width: 100%;
 }
 
-/* Sobre mim: janela em arco, colorida, com um contorno deslocado e uma grade de pontos */
+/* Sobre mim: faixa cinza de ponta a ponta, foto em preto e branco e uma palavra gigante na frente */
+.about .ahead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 0 clamp(20px, 4vw, 56px);
+  align-items: end;
+  margin-top: calc(-1 * clamp(28px, 4vw, 48px));
+  padding-top: clamp(32px, 5vw, 64px);
+  min-height: clamp(460px, 44vw, 600px);
+  background: #a7acab;
+  box-shadow: 0 0 0 100vmax #a7acab;
+  clip-path: inset(0 -100vmax);
+  color: #111315;
+}
+.about .ahead > div {
+  align-self: start;
+  position: relative;
+  z-index: 2;
+}
+.about .ahead h1 {
+  color: #111315;
+}
+.about .ahead .cat {
+  color: #8f0c07;
+}
+.about .ahead .lead {
+  color: #22272b;
+}
 .afoto {
-  width: min(100%, 400px);
-  aspect-ratio: 4 / 5;
-}
-.afoto::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border: 2px solid var(--accent);
-  border-radius: 999px 999px 24px 24px;
-  transform: translate(18px, 18px);
-}
-.afoto::after {
-  content: '';
-  position: absolute;
-  left: -34px;
-  top: 30%;
-  width: 96px;
-  height: 120px;
-  z-index: -2;
-  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 38%, transparent) 1.6px, transparent 2.2px) 0 0 / 14px 14px;
-}
-.afoto .arco {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 999px 999px 24px 24px;
-  background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--accent) 34%, var(--bg)), color-mix(in srgb, var(--accent) 12%, var(--bg)) 70%);
+  align-self: stretch;
+  width: 100%;
+  min-height: 100%;
 }
 .afoto img {
-  top: 11%;
   bottom: auto;
-  width: 118%;
-  left: 51%;
+  top: 0;
+  width: min(100%, 470px);
+  -webkit-mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+.about .giga {
+  position: absolute;
+  left: 50%;
+  bottom: -0.16em;
+  z-index: 1;
+  margin: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 600 clamp(64px, 11.5vw, 190px) / 1 var(--display);
+  letter-spacing: -0.04em;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
 }
 
-/* Contato: painel em diagonal com uma faixa de cor */
-.cfoto {
-  width: min(100%, 400px);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
+/* Contato: faixa dividida, painel claro com o texto e painel preto em diagonal com a foto */
+.contp .chead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 0 clamp(20px, 4vw, 56px);
+  align-items: center;
+  margin-top: calc(-1 * clamp(28px, 4vw, 48px));
+  min-height: clamp(440px, 42vw, 580px);
+  background: #050505;
+  box-shadow: 0 0 0 100vmax #050505;
+  clip-path: inset(0 -100vmax);
 }
-.cfoto::before,
-.cfoto::after {
+.contp .chead::before {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: -100vmax;
+  right: 44%;
+  z-index: 0;
+  background: color-mix(in srgb, var(--ink) 13%, var(--bg));
+  clip-path: polygon(0 0, 100% 0, calc(100% - clamp(70px, 9vw, 150px)) 100%, 0 100%);
 }
-.cfoto::before {
-  background: radial-gradient(circle at 62% 30%, #4a515c, #1c1f24 55%, #0e1012);
-  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%, 0 52%);
+.contp .chead > div {
+  position: relative;
+  z-index: 1;
+  padding: clamp(28px, 4vw, 48px) 0;
 }
-.cfoto::after {
-  background: var(--accent);
-  clip-path: polygon(26% 0, 31% 0, 0 46%, 0 38.5%);
+.cfoto {
+  align-self: stretch;
+  width: 100%;
+  min-height: 100%;
 }
 .cfoto img {
-  left: 53%;
-  width: 114%;
+  width: min(118%, 520px);
+  -webkit-mask: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 
 /* Início: texto e foto lado a lado, os dashboards logo abaixo */
@@ -145,23 +177,28 @@
   }
 }
 
-/* Sobre mim e Contato: texto à esquerda, foto à direita */
-.ahead,
-.contp .chead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: center;
-}
 @media (max-width: 760px) {
-  .ahead,
+  .about .ahead,
   .contp .chead {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    min-height: 0;
   }
-  .ahead .bigph,
-  .contp .chead .bigph {
-    order: -1;
-    width: min(100%, 320px);
+  .afoto,
+  .cfoto {
+    height: 380px;
+  }
+  .about .ahead {
+    padding-bottom: 0;
+  }
+  .about .giga {
+    font-size: 17vw;
+  }
+  .contp .chead::before {
+    right: 0;
+    bottom: 380px;
+    clip-path: none;
+  }
+  .contp .chead > div {
+    padding-bottom: 24px;
   }
 }
