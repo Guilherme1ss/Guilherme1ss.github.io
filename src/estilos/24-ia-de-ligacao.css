@@ -384,6 +384,10 @@
   padding: 10px 0;
   border-top: 1px solid var(--rule);
 }
+.prl li:nth-last-child(-n + 2):nth-child(odd),
+.prl li:nth-last-child(-n + 2):nth-child(odd) ~ li {
+  border-bottom: 1px solid var(--rule);
+}
 .prl .prn {
   grid-row: span 2;
   font:
@@ -402,16 +406,6 @@
   font-size: 14px;
   line-height: 1.45;
   color: var(--soft);
-}
-.prc {
-  margin: 14px 0 0;
-  padding: 10px 14px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  background: var(--well);
-  font-size: 14.5px;
-  line-height: 1.55;
-  max-width: 52em;
 }
 .princ {
   margin: 14px 0 0;
@@ -438,6 +432,9 @@
 @media (max-width: 700px) {
   .prl {
     grid-template-columns: 1fr;
+  }
+  .prl li:nth-last-child(2):nth-child(odd) {
+    border-bottom: 0;
   }
 }
 
@@ -503,16 +500,7 @@ header.bar {
 .aquem {
   margin-top: 28px;
   display: grid;
-  gap: 16px 48px;
-}
-@media (min-width: 880px) {
-  .aquem {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: start;
-  }
-  .aquem h2 {
-    grid-column: 1/-1;
-  }
+  gap: 16px;
 }
 .aquem h2 {
   font-size: clamp(26px, 0.9vw + 18px, 30px);

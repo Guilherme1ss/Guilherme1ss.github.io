@@ -1845,8 +1845,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Sete princípios que sigo em todo dashboard, e onde cada um aparece neste portfólio.",
-            "en": "Seven principles I follow in every dashboard, and where each one shows up in this portfolio."
+            "pt": "Seis princípios que sigo em todo dashboard, e onde cada um aparece neste portfólio.",
+            "en": "Six principles I follow in every dashboard, and where each one shows up in this portfolio."
           },
           "cs": 11
         },
@@ -1940,12 +1940,12 @@
           "c": 3,
           "k": "td",
           "v": {
-            "pt": "Visão geral, filtro e detalhe",
-            "en": "Overview, filter, then detail"
+            "pt": "Três camadas",
+            "en": "Three layers"
           },
           "sub": {
-            "pt": "O mantra de Ben Shneiderman, de 1996: primeiro o todo, depois filtro e zoom, e o detalhe só quando alguém pede.",
-            "en": "Ben Shneiderman's 1996 mantra: the whole picture first, then filter and zoom, and the detail only when someone asks for it."
+            "pt": "A classificação de Stephen Few: a camada estratégica, com cartões e semáforo, para quem decide, e as camadas analítica e operacional nas páginas de detalhe.",
+            "en": "Stephen Few's classification: the strategic layer, with cards and traffic lights, for the people who decide, and the analytical and operational layers on the detail pages."
           },
           "cs": 6,
           "m": 3,
@@ -1960,18 +1960,6 @@
             "en": "Stock score"
           },
           "go": "nota-do-estoque",
-          "cs": 2,
-          "m": 2
-        },
-        {
-          "r": 36,
-          "c": 11,
-          "k": "a",
-          "v": {
-            "pt": "Envelhecimento",
-            "en": "Stock aging"
-          },
-          "go": "envelhecimento",
           "cs": 2,
           "m": 2
         },
@@ -1988,12 +1976,12 @@
           "c": 3,
           "k": "td",
           "v": {
-            "pt": "A conclusão primeiro",
-            "en": "Bottom line up front"
+            "pt": "Um indicador com meta",
+            "en": "One indicator, with a target"
           },
           "sub": {
-            "pt": "A pirâmide invertida do jornalismo: o resultado vem no topo, e o detalhe vem depois.",
-            "en": "Journalism's inverted pyramid: the result comes at the top, and the detail comes after."
+            "pt": "Como no Balanced Scorecard: um número que resume tudo, sempre com meta e com a comparação contra o período anterior.",
+            "en": "As in the Balanced Scorecard: one number that sums it all up, always with a target and a comparison with the previous period."
           },
           "cs": 6,
           "m": 3,
@@ -2004,22 +1992,10 @@
           "c": 9,
           "k": "a",
           "v": {
-            "pt": "Esteira de entrada",
-            "en": "Intake pipeline"
+            "pt": "Nota do estoque",
+            "en": "Stock score"
           },
-          "go": "esteira",
-          "cs": 2,
-          "m": 2
-        },
-        {
-          "r": 37,
-          "c": 11,
-          "k": "a",
-          "v": {
-            "pt": "Relatórios",
-            "en": "Reports"
-          },
-          "go": "relatorios",
+          "go": "nota-do-estoque",
           "cs": 2,
           "m": 2
         },
@@ -2036,12 +2012,12 @@
           "c": 3,
           "k": "td",
           "v": {
-            "pt": "Três camadas",
-            "en": "Three layers"
+            "pt": "Para onde o número vai",
+            "en": "Where the number is heading"
           },
           "sub": {
-            "pt": "A classificação de Stephen Few: a camada estratégica, com cartões e semáforo, para quem decide, e as camadas analítica e operacional nas páginas de detalhe.",
-            "en": "Stephen Few's classification: the strategic layer, with cards and traffic lights, for the people who decide, and the analytical and operational layers on the detail pages."
+            "pt": "Além do valor de hoje, a tendência e a projeção mostram onde o número chega se o ritmo atual continuar.",
+            "en": "Beyond today's value, the trend and the projection show where the number lands if the current pace holds."
           },
           "cs": 6,
           "m": 3,
@@ -2052,10 +2028,10 @@
           "c": 9,
           "k": "a",
           "v": {
-            "pt": "Nota do estoque",
-            "en": "Stock score"
+            "pt": "Conferência",
+            "en": "Cross-check"
           },
-          "go": "nota-do-estoque",
+          "go": "conferencia",
           "cs": 2,
           "m": 2
         },
@@ -2072,12 +2048,12 @@
           "c": 3,
           "k": "td",
           "v": {
-            "pt": "Um indicador com meta",
-            "en": "One indicator, with a target"
+            "pt": "Gestão por exceção",
+            "en": "Management by exception"
           },
           "sub": {
-            "pt": "Como no Balanced Scorecard: um número que resume tudo, sempre com meta e com a comparação contra o período anterior.",
-            "en": "As in the Balanced Scorecard: one number that sums it all up, always with a target and a comparison with the previous period."
+            "pt": "Mostrar o que está fora do normal, não tudo: os maiores ofensores, o que passou do limite, os carros que esperam mais.",
+            "en": "Show what is out of the ordinary, not everything: the biggest offenders, what went past the limit, the cars that have waited longest."
           },
           "cs": 6,
           "m": 3,
@@ -2088,10 +2064,22 @@
           "c": 9,
           "k": "a",
           "v": {
-            "pt": "Nota do estoque",
-            "en": "Stock score"
+            "pt": "Envelhecimento",
+            "en": "Stock aging"
           },
-          "go": "nota-do-estoque",
+          "go": "envelhecimento",
+          "cs": 2,
+          "m": 2
+        },
+        {
+          "r": 39,
+          "c": 11,
+          "k": "a",
+          "v": {
+            "pt": "Esteira de entrada",
+            "en": "Intake pipeline"
+          },
+          "go": "esteira",
           "cs": 2,
           "m": 2
         },
@@ -2108,12 +2096,12 @@
           "c": 3,
           "k": "td",
           "v": {
-            "pt": "Gestão por exceção",
-            "en": "Management by exception"
+            "pt": "Quando o assunto pede detalhe",
+            "en": "When the subject calls for detail"
           },
           "sub": {
-            "pt": "Mostrar o que está fora do normal, não tudo: os maiores ofensores, o que passou do limite, os carros que esperam mais.",
-            "en": "Show what is out of the ordinary, not everything: the biggest offenders, what went past the limit, the cars that have waited longest."
+            "pt": "Exploro cenários, faço simulações, dou exemplos e investigo a fundo, até o último detalhe: a auditoria da nota confere cada valor e lista as exceções carro a carro.",
+            "en": "I explore scenarios, run simulations, give examples and dig deep, down to the last detail: the score audit checks every value and lists the exceptions car by car."
           },
           "cs": 6,
           "m": 3,
@@ -2124,10 +2112,10 @@
           "c": 9,
           "k": "a",
           "v": {
-            "pt": "Envelhecimento",
-            "en": "Stock aging"
+            "pt": "Conferência",
+            "en": "Cross-check"
           },
-          "go": "envelhecimento",
+          "go": "conferencia",
           "cs": 2,
           "m": 2
         },
@@ -2136,25 +2124,15 @@
           "c": 11,
           "k": "a",
           "v": {
-            "pt": "Esteira de entrada",
-            "en": "Intake pipeline"
+            "pt": "Nota do estoque",
+            "en": "Stock score"
           },
-          "go": "esteira",
+          "go": "nota-do-estoque",
           "cs": 2,
           "m": 2
         },
         {
           "r": 42,
-          "c": 2,
-          "k": "tm",
-          "v": {
-            "pt": "Quando o assunto pede detalhe, faço o contrário: o relatório de auditoria da nota do estoque lista as exceções carro a carro.",
-            "en": "When the subject calls for detail, I do the opposite: the stock score audit report lists the exceptions car by car."
-          },
-          "cs": 11
-        },
-        {
-          "r": 44,
           "c": 2,
           "k": "a",
           "v": {
@@ -2169,7 +2147,7 @@
           }
         },
         {
-          "r": 44,
+          "r": 42,
           "c": 8,
           "k": "a",
           "v": {
@@ -2183,42 +2161,6 @@
             "pt": "Próximo",
             "en": "Next"
           }
-        },
-        {
-          "r": 41,
-          "c": 2,
-          "k": "num",
-          "v": "7",
-          "m": 1,
-          "cls": "ctr"
-        },
-        {
-          "r": 41,
-          "c": 3,
-          "k": "td",
-          "v": {
-            "pt": "Desenho antes de montar",
-            "en": "Design before building"
-          },
-          "sub": {
-            "pt": "Desenho o dashboard no Figma antes de montar no Power BI.",
-            "en": "I design the dashboard in Figma before building it in Power BI."
-          },
-          "cs": 6,
-          "m": 3,
-          "cls": "b"
-        },
-        {
-          "r": 41,
-          "c": 9,
-          "k": "a",
-          "v": {
-            "pt": "Nota do estoque",
-            "en": "Stock score"
-          },
-          "go": "nota-do-estoque",
-          "cs": 2,
-          "m": 2
         }
       ],
       "rows": {
@@ -2242,8 +2184,7 @@
         "37": "band",
         "38": "band2",
         "39": "band",
-        "40": "band2",
-        "41": "band"
+        "40": "band2"
       },
       "groups": [],
       "filters": {}
