@@ -395,6 +395,22 @@ footer {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.fcol .fpriv {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--soft);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.fcol .fpriv:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .fic {
   flex: none;
   opacity: 0.85;
