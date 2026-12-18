@@ -5209,6 +5209,13 @@ select.xw-in {
 }
 .abusca .alocal-pin {
   flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 /* v21: páginas do PDF clicáveis e visualizador */
 .pdfv .pgbtn {
