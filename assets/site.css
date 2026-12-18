@@ -67,7 +67,7 @@
   font-family: 'Titulo creditos';
   font-style: normal;
   font-display: swap;
-  src: url("fontes/Starjedi.ttf") format('truetype');
+  src: url("fontes/Starjhol.ttf") format('truetype');
 }
 :root {
   --fonte-titulo-creditos: 'Titulo creditos', 'Segoe UI Semibold', sans-serif;
