@@ -457,13 +457,29 @@ body {
    O build troca o marcador da linha "const ID" pelo ID do projeto no Clarity (site.json, "acompanhamento").
    Antes da escolha: mede sem cookies. Aceitar: usa cookies para juntar as páginas da visita.
    Recusar: para de medir. A escolha fica no navegador (gf-privacidade) e vale no site,
-   no modo planilha e na página 404. */
+   no modo planilha e na página 404.
+   Nada carrega (nem o aviso) em navegador automatizado (navigator.webdriver, headless) nem
+   num navegador com a medição desligada: ?medicao=off grava gf-sem-medicao, ?medicao=on apaga. */
 (() => {
   const ID = "zv6ji0s6cb";
   if (!ID) return;
   const W = window,
     D = document,
-    CH = 'gf-privacidade';
+    CH = 'gf-privacidade',
+    OFF = 'gf-sem-medicao';
+  try {
+    const q = new URLSearchParams(location.search).get('medicao');
+    if (q === 'off') localStorage.setItem(OFF, '1');
+    if (q === 'on') localStorage.removeItem(OFF);
+  } catch (e) {}
+  let off = false;
+  try {
+    off = localStorage.getItem(OFF) === '1';
+  } catch (e) {}
+  const robo =
+    navigator.webdriver === true ||
+    /HeadlessChrome|Headless|PhantomJS|Playwright|Puppeteer|Claude|Anthropic/i.test(navigator.userAgent || '');
+  if (off || robo) return;
   const T = {
     pt: {
       txt: 'Uso o Microsoft Clarity para ver, sem saber quem você é, quais páginas são vistas, os cliques e o movimento do mouse. Com sua permissão, ele usa cookies para juntar as páginas da mesma visita.',
