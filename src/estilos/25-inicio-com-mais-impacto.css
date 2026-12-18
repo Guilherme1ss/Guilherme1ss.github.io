@@ -693,7 +693,8 @@ html.pcon .descent {
   right: 0;
   top: 100%;
   font-style: normal;
-  color: #f2c94c;
+  font-family: 'News Cycle', 'Arial Narrow', sans-serif;
+  color: var(--cor-creditos);
   opacity: 0;
   font-weight: 700;
   line-height: 1.3;
@@ -730,11 +731,98 @@ html.pcon .descent {
   letter-spacing: 0.04em;
   margin: 0.15em 0 0.9em;
 }
+.pctl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  margin: 0;
+  max-width: none;
+  display: grid;
+  justify-items: center;
+  gap: 0.02em;
+  color: var(--cor-creditos);
+  font-family: var(--fonte-titulo-creditos);
+  font-weight: 400;
+  font-size: clamp(34px, 7vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  /* começa 2,4 vezes maior; em telas estreitas o script do título diminui a fonte para o nome caber inteiro */
+  transform: translate(-50%, -50%) scale(2.4);
+  opacity: 0;
+  pointer-events: none;
+}
+/* o nome entra grande, fica parado um tempinho e depois se afasta cada vez mais rápido (curva quase exponencial);
+   o texto começa a subir enquanto ele some */
+.postcred.play .pctl {
+  animation: pctitle 9s linear forwards;
+}
+/* a cena espera a música começar de verdade (classe go, posta pelo script da música) para o nome aparecer junto com o primeiro som */
+.postcred.play:not(.go) .pcs *,
+.postcred.play:not(.go) .pcrep {
+  animation-play-state: paused !important;
+}
 .postcred.play .pcc {
-  animation: pccrawl 40s linear 0.6s forwards;
+  animation: pccrawl 40s linear 5.6s forwards;
 }
 .postcred.play .pce {
-  animation: pcend 5.4s ease-in-out 40s forwards;
+  animation: pcend 5.4s ease-in-out 45s forwards;
+}
+/* botão de som da abertura do pós-créditos: aparece enquanto a cena toca */
+.pcsom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid #3a4148;
+  border-radius: 999px;
+  background: #07090bcc;
+  color: #c9d1d8;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.pcsom:hover {
+  color: #fff;
+  border-color: #8a949c;
+}
+.postcred.play .pcsom {
+  display: inline-flex;
+}
+.postcred.fx .pcsom {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+}
+.pcsom svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pcsom svg path:first-child {
+  fill: currentColor;
+  stroke: none;
+}
+.pcsom .pcson,
+.pcsom .pcsl0,
+.pcsom[aria-pressed='true'] .pcsoff,
+.pcsom[aria-pressed='true'] .pcsl1 {
+  display: none;
+}
+.pcsom[aria-pressed='true'] .pcson,
+.pcsom[aria-pressed='true'] .pcsl0 {
+  display: inline;
 }
 .pcrep {
   display: block;
@@ -755,7 +843,7 @@ html.pcon .descent {
   border-color: var(--soft);
 }
 .postcred.play .pcrep {
-  animation: pcshow 0.6s ease 45.4s forwards;
+  animation: pcshow 0.6s ease 50.4s forwards;
 }
 @keyframes pcend {
   0% {
@@ -791,6 +879,63 @@ html.pcon .descent {
     opacity: 0;
   }
 }
+@keyframes pctitle {
+  0%,
+  20% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(2.2990);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(2.0870);
+  }
+  35% {
+    transform: translate(-50%, -50%) scale(1.8170);
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(1.5250);
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1.2370);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.9720);
+  }
+  55% {
+    transform: translate(-50%, -50%) scale(0.7421);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(0.5501);
+  }
+  65% {
+    transform: translate(-50%, -50%) scale(0.3970);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(0.2791);
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(0.1910);
+  }
+  80% {
+    transform: translate(-50%, -50%) scale(0.1270);
+  }
+  85% {
+    transform: translate(-50%, -50%) scale(0.0830);
+  }
+  90% {
+    transform: translate(-50%, -50%) scale(0.0530);
+    opacity: 1;
+  }
+  95% {
+    transform: translate(-50%, -50%) scale(0.0331);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.0199);
+    opacity: 0;
+  }
+}
 @keyframes pccrawl {
   0% {
     top: 100%;
@@ -807,7 +952,8 @@ html.pcon .descent {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pcrep {
+  .pcrep,
+  .pctl {
     display: none;
   }
   .pce,

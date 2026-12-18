@@ -52,3 +52,25 @@
     local('Segoe UI Bold'),
     url('@fonte:selawik-bold.woff2') format('woff2');
 }
+/* News Cycle (licença OFL, em fontes/newscycle-OFL.txt): versão livre da News Gothic, usada no texto que sobe no pós-créditos */
+@font-face {
+  font-family: 'News Cycle';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('@fonte:newscycle-bold.woff2') format('woff2');
+}
+/* Fonte do título do pós-créditos (Starjedi.ttf, arquivo enviado pelo Guilherme; a anterior, Archivo Black, segue em titulo-creditos.woff2).
+   Para trocar: salve a fonte nova em src/fontes/ e mude o nome do arquivo na linha src abaixo
+   (ou só substitua o arquivo titulo-creditos.woff2 mantendo o nome). Depois rode python3 src/build.py. */
+@font-face {
+  font-family: 'Titulo creditos';
+  font-style: normal;
+  font-display: swap;
+  src: url('@fonte:Starjedi.ttf') format('truetype');
+}
+:root {
+  --fonte-titulo-creditos: 'Titulo creditos', 'Segoe UI Semibold', sans-serif;
+  /* amarelo do título e do texto que sobe no pós-créditos */
+  --cor-creditos: #ffe81f;
+}
