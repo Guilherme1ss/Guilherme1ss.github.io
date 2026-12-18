@@ -33,7 +33,7 @@ src/
 ├── scripts/
 │   ├── site/             JS que compartilha funções ($, fmt, onSize...) num mesmo escopo
 │   ├── avulsos/          JS independente (chatbot, carrossel, referências...)
-│   ├── comum/            JS usado pelo site e pela página 404
+│   ├── comum/            JS usado pelo site e pela página 404 (e acompanhamento.js, usado nas três páginas)
 │   ├── powerbi/          o motor que desenha os dashboards ao vivo
 │   └── i18n.js           troca PT/EN usando i18n/en.json
 ├── dados/                dados inventados dos dashboards e do resumo semanal
@@ -71,6 +71,17 @@ Para ver no navegador antes de publicar, rode um servidor na raiz do repositóri
 ```
 python3 -m http.server 8000
 ```
+
+## Acompanhamento das visitas (Microsoft Clarity)
+
+O site, o modo planilha e a página 404 podem medir as visitas com o [Microsoft Clarity](https://clarity.microsoft.com) (gratuito): cidade e país, de onde a pessoa veio (LinkedIn, Google, link direto), páginas vistas, cliques, tempo de cada visita, mapas de calor e a gravação da visita com o movimento do mouse. Ele não mostra o nome de quem acessou.
+
+- **Onde fica o ID:** em `src/conteudo/site.json`, campo `"acompanhamento": {"clarity_id": ""}`. Enquanto estiver vazio, nada é medido e o aviso de privacidade não aparece. Depois de colar o ID, rode o build e publique.
+- **O código:** `src/scripts/comum/acompanhamento.js`, embutido pelo `build.py` no fim das três páginas.
+- **Aviso de privacidade (PT/EN):** aparece no canto de baixo até a pessoa escolher. Antes da escolha, o Clarity mede sem cookies (cada página conta separada). Aceitar libera os cookies e a visita fica inteira numa gravação. Recusar para de medir. A escolha fica salva no navegador (`gf-privacidade`) e vale nas três páginas. O link "Privacidade e cookies" no rodapé reabre o aviso.
+- **Eventos e marcadores no Clarity:** `rota <nome>` a cada página do site; `contato e-mail`, `contato WhatsApp`, `contato LinkedIn`, `contato GitHub`, `abrir modo planilha`, `pdf <arquivo>` e `idioma en`/`idioma pt` nos cliques. Marcadores (tags): `pagina` (site, planilha, 404), `rota` e `idioma`.
+- **Origem do LinkedIn:** o LinkedIn nem sempre manda a origem. Use links com `?utm_source=linkedin` no perfil e `?utm_source=curriculo` no currículo (ex.: `https://guilherme1ss.github.io/?utm_source=linkedin`) para o Clarity separar as visitas.
+- **Prévia:** `GF_CLARITY_ID=previa python3 src/build.py --saida /tmp/previa` mostra o aviso sem carregar o Clarity.
 
 ## Como adicionar um projeto novo
 

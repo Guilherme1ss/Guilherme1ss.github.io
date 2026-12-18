@@ -134,6 +134,22 @@ def corpo_index(site, projetos, capitulos):
     return trocar_dados(html)
 
 
+def clarity_id():
+    """ID do projeto no Microsoft Clarity: site.json, "acompanhamento" > "clarity_id".
+    A variável de ambiente GF_CLARITY_ID passa na frente (usada só para gerar a prévia)."""
+    site = ler_json("conteudo", "site.json")
+    return os.environ.get("GF_CLARITY_ID", site.get("acompanhamento", {}).get("clarity_id", "")).strip()
+
+
+def acompanhamento():
+    """Script do Clarity com o aviso de privacidade. Vazio enquanto não houver ID: nada é medido."""
+    i = clarity_id()
+    if not i:
+        return ""
+    js = ler("scripts", "comum", "acompanhamento.js").replace("__CLARITY_ID__", json.dumps(i))
+    return f"<script>{js}</script>"
+
+
 def versao(conteudo):
     """Marca curta tirada do conteúdo do arquivo. Vai no endereço (?v=...) para o navegador
     buscar o arquivo novo sempre que ele muda, em vez de usar a cópia guardada (17/12/2026)."""
@@ -142,6 +158,7 @@ def versao(conteudo):
 
 def index(um_arquivo):
     site = ler_json("conteudo", "site.json")
+    site.setdefault("acompanhamento", {})["clarity_id"] = clarity_id()
     projetos = ler_json("conteudo", "projetos.json")
     capitulos = ler_json("conteudo", "linha_do_tempo.json")
     if um_arquivo:
@@ -161,6 +178,7 @@ def index(um_arquivo):
         ler("modelo.html"), titulo=site["titulo"], icones=ICONES, estilos=estilos,
         corpo=corpo_index(site, projetos, capitulos),
         dados=dados_script("pb-spec.json") + "\n" + dados_script("resumo_semanal.html"), scripts=scripts,
+        acompanhamento=acompanhamento(),
     )
 
 
@@ -168,7 +186,7 @@ def pagina_404():
     return preencher(
         ler("erro404", "modelo.html"), icones=ICONES, estilo=ler("erro404", "estilo.css"), corpo=ler("erro404", "corpo.html"),
         script1=ler("erro404", "1-idioma.js"), easter_egg=ler("scripts", "comum", "easter-egg.js"),
-        script2=ler("erro404", "2-nome-volta-ao-inicio.js"),
+        script2=ler("erro404", "2-nome-volta-ao-inicio.js"), acompanhamento=acompanhamento(),
     )
 
 
@@ -181,7 +199,7 @@ def planilha(um_arquivo):
         scripts = f'<script src="../assets/planilha.js?v={versao(ler("planilha", "app.js"))}"></script>'
     return preencher(
         ler("planilha", "modelo.html"), icones=ICONES, estilos=estilos, corpo=ler("planilha", "corpo.html"),
-        dados=json_embutido(ler("planilha", "dados.json")), scripts=scripts,
+        dados=json_embutido(ler("planilha", "dados.json")), scripts=scripts, acompanhamento=acompanhamento(),
     )
 
 
