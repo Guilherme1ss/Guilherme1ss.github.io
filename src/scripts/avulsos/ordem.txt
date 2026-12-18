@@ -13,3 +13,5 @@
 13-canvas-do-fluxo-do-typebot.js
 14-estalo-na-troca-de-idioma.js
 15-menu-do-celular.js
+16-musica-da-abertura-pos-creditos.js
+17-tamanho-do-titulo-pos-creditos.js

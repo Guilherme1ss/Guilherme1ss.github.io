@@ -41,7 +41,7 @@ src/
 ├── planilha/             a versão em modo planilha (modelo, CSS, JS e dados)
 ├── erro404/              a página 404 (modelo, CSS e JS)
 ├── bibliotecas/          GSAP e SplitText (gsap.com, pacote gsap 3.15.1), para o ponto que pula no título do Início
-└── fontes/               fonte Selawik (woff2)
+└── fontes/               fontes woff2: Selawik, News Cycle (texto do pós-créditos) e titulo-creditos (título do pós-créditos)
 ```
 
 ## Tema
@@ -114,10 +114,27 @@ npx prettier --write "src/**/*.{css,js}"
 ## Outros arquivos
 
 - `img/`: telas e fotos usadas no site e no modo planilha.
+- `audio/`: a música da abertura do pós-créditos (`abertura-creditos.mp3`).
 - `relatorios/`: os PDFs de exemplo e o resumo semanal (gerado de `src/dados/resumo_semanal.html`).
 - Ícone do site (G com ponto vermelho): `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` e `site.webmanifest`. As tags do `<head>` vêm do `build.py`.
 - As telas dos dashboards, o `src/dados/pb-spec.json` e o resumo semanal saem de um processo privado que usa os dados reais e troca tudo por valores inventados; aqui só entra o resultado.
 
+## Pós-créditos (página Contato)
+
+Depois de "Há pouco tempo...", o nome aparece grande em amarelo, fica parado um tempinho e depois se afasta cada vez mais rápido, enquanto o texto começa a subir. A cena espera a música começar de verdade para o nome aparecer no primeiro som (o arquivo é baixado quando o visitante chega perto do fim da página); se o som for bloqueado ou demorar mais de 1,5 s, a cena segue sem esperar. A música só toca enquanto o texto sobe: quando ele termina, o som some em 3 s e para (`FADE` em `src/scripts/avulsos/16-musica-da-abertura-pos-creditos.js`); a composição tem 48 s para cobrir a cena toda. O nome começa 2,4 vezes maior; em telas estreitas (celular) a fonte diminui sozinha para o nome caber inteiro na tela, sem quebrar (`src/scripts/avulsos/17-tamanho-do-titulo-pos-creditos.js`). Os navegadores só deixam tocar som depois de um clique ou tecla do visitante, então o botão no canto (Ligar o som / Desligar o som) fica sempre disponível e guarda a escolha. Com movimento reduzido, o título não aparece e a música só toca pelo botão.
+
+Para trocar depois:
+
+- **Nome do título:** `src/conteudo/rodape/efeitos.html`, linha com `class="pctl"` (cada `<span>` é uma linha). Vale para PT e EN.
+- **Fonte do título:** hoje é a `Starjedi.ttf`. Ponha o arquivo novo em `src/fontes/` e troque o nome dele na linha `src: url('@fonte:Starjedi.ttf') format('truetype');` de `src/estilos/00-fontes.css`. Se a fonte for `.woff2`, troque também `format('truetype')` por `format('woff2')`. O nome da família (`Titulo creditos`) fica igual.
+- **Amarelo:** `--cor-creditos` em `src/estilos/00-fontes.css`.
+- **Música:** ponha o arquivo em `audio/` e troque o `data-musica` da linha `class="postcred"` em `src/conteudo/rodape/efeitos.html`.
+
+Depois de qualquer troca, rode `python3 src/build.py`.
+
 ## Créditos
 
 - Fonte [Selawik](https://github.com/microsoft/Selawik), da Microsoft, sob a SIL Open Font License 1.1.
+- Fonte [News Cycle](https://github.com/google/fonts/tree/main/ofl/newscycle), de Nathan Willis, sob a SIL Open Font License 1.1 (`src/fontes/newscycle-OFL.txt`).
+- Fonte [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack), da Omnibus-Type, sob a SIL Open Font License 1.1 (`src/fontes/titulo-creditos-OFL.txt`).
+- Música da abertura do pós-créditos: composição original feita para este site, montada com os timbres do FluidR3_GM (Frank Wen), sob a [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/), a partir dos arquivos de [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
