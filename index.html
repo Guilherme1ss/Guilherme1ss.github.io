@@ -737,7 +737,7 @@
 <footer class="foot"><div class="page">
   <div class="ftop">
     <div class="fid"><a class="fname" href="#/">Guilherme Ferreira</a><p>Analista de Dados. Power BI, BigQuery e Python para decisões de negócio.</p></div>
-    <nav class="fcol" aria-label="Páginas"><h2>Páginas</h2><ul><li><a href="#/">Início</a></li><li><a href="#/sobre">Sobre mim</a></li><li><a href="#/projetos">Projetos</a></li><li><a href="#/contato">Contato</a></li><li><a class="fplan" href="/planilha/">Ver em modo planilha</a></li></ul></nav>
+    <nav class="fcol" aria-label="Páginas"><h2>Páginas</h2><ul><li><a href="#/">Início</a></li><li><a href="#/sobre">Sobre mim</a></li><li><a href="#/projetos">Projetos</a></li><li><a href="#/contato">Contato</a></li><li><a class="fplan" href="/planilha/">Ver em modo planilha</a></li><li><button type="button" class="fpriv" data-privacidade>Privacidade e cookies</button></li></ul></nav>
     <nav class="fcol" aria-label="Contato no rodapé"><h2>Contato</h2><ul>
       <li><a href="mailto:guilherme.ferreira1ss@gmail.com" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>E-mail</a></li>
       <li><a href="https://wa.me/5571997140258" target="_blank" rel="noopener"><svg class="fic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/></svg>WhatsApp</a></li>
@@ -3476,7 +3476,184 @@ $('#btnDesc').onclick=()=>setDesc(document.body.classList.contains('nodesc'));
 <script src="assets/bibliotecas/gsap.min.js?v=a16e5d1f4e"></script>
 <script src="assets/bibliotecas/SplitText.min.js?v=b77398eec2"></script>
 <script src="assets/powerbi.js?v=33366b02fd"></script>
-<script src="assets/site.js?v=5448ec27bf"></script>
+<script src="assets/site.js?v=5448ec27bf"></script><script>/* acompanhamento das visitas com o Microsoft Clarity e aviso de privacidade (PT/EN).
+   O build troca o marcador da linha "const ID" pelo ID do projeto no Clarity (site.json, "acompanhamento").
+   Antes da escolha: mede sem cookies. Aceitar: usa cookies para juntar as páginas da visita.
+   Recusar: para de medir. A escolha fica no navegador (gf-privacidade) e vale no site,
+   no modo planilha e na página 404. */
+(() => {
+  const ID = "zv6ji0s6cb";
+  if (!ID) return;
+  const W = window,
+    D = document,
+    CH = 'gf-privacidade';
+  const T = {
+    pt: {
+      txt: 'Uso o Microsoft Clarity para ver, sem saber quem você é, quais páginas são vistas, os cliques e o movimento do mouse. Com sua permissão, ele usa cookies para juntar as páginas da mesma visita.',
+      sim: 'Aceitar',
+      nao: 'Recusar',
+      mais: 'Política do Clarity',
+      rot: 'Aviso de privacidade',
+    },
+    en: {
+      txt: "I use Microsoft Clarity to see, without knowing who you are, which pages are viewed, the clicks and the mouse movement. With your permission, it uses cookies to link the pages of the same visit.",
+      sim: 'Accept',
+      nao: 'Decline',
+      mais: 'Clarity policy',
+      rot: 'Privacy notice',
+    },
+  };
+  const lg = () => (D.documentElement.lang.startsWith('en') ? 'en' : 'pt');
+  let esc = null;
+  try {
+    esc = localStorage.getItem(CH);
+  } catch (e) {}
+
+  const c = (...a) => W.clarity && W.clarity(...a);
+  let ligado = false;
+  function ligar() {
+    if (ligado) return;
+    ligado = true;
+    (function (c, l, a, r, i, t, y) {
+      c[a] =
+        c[a] ||
+        function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+      if (i === 'previa') return;
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(W, D, 'clarity', 'script', ID);
+    consent();
+    marcar();
+  }
+  function consent() {
+    const s = esc === 'sim' ? 'granted' : 'denied';
+    c('consentv2', { ad_Storage: 'denied', analytics_Storage: s });
+  }
+
+  const rota = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')) || 'inicio';
+  const pagina = () =>
+    location.pathname.startsWith('/planilha') ? 'planilha' : D.querySelector('.nfsvg') ? '404' : 'site';
+  function marcar() {
+    c('set', 'pagina', pagina());
+    c('set', 'idioma', lg());
+    if (pagina() === 'site') {
+      c('set', 'rota', rota());
+      c('event', 'rota ' + rota());
+    }
+  }
+  addEventListener('hashchange', () => {
+    if (!ligado || pagina() !== 'site') return;
+    c('set', 'rota', rota());
+    c('event', 'rota ' + rota());
+  });
+  new MutationObserver(() => {
+    if (ligado) c('set', 'idioma', lg());
+    texto();
+  }).observe(D.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  const ALVOS = [
+    [/^mailto:/, 'contato e-mail'],
+    [/wa\.me|whatsapp/, 'contato WhatsApp'],
+    [/linkedin\.com/, 'contato LinkedIn'],
+    [/github\.com/, 'contato GitHub'],
+    [/^\/planilha\/?$/, 'abrir modo planilha'],
+  ];
+  D.addEventListener(
+    'click',
+    (e) => {
+      if (!ligado) return;
+      const el = e.target.closest && e.target.closest('a[href], button[data-l]');
+      if (!el) return;
+      if (el.matches('button[data-l]')) return c('event', 'idioma ' + el.dataset.l);
+      const h = el.getAttribute('href');
+      if (/\.pdf($|[?#])/i.test(h)) return c('event', 'pdf ' + h.split('/').pop().split(/[?#]/)[0]);
+      for (const [re, nome] of ALVOS) if (re.test(h)) return c('event', nome);
+    },
+    true,
+  );
+
+  let caixa = null;
+  function texto() {
+    if (!caixa) return;
+    const t = T[lg()];
+    caixa.setAttribute('aria-label', t.rot);
+    caixa.querySelector('p span').textContent = t.txt + ' ';
+    caixa.querySelector('p a').textContent = t.mais;
+    caixa.querySelector('[data-r="sim"]').textContent = t.sim;
+    caixa.querySelector('[data-r="nao"]').textContent = t.nao;
+  }
+  function estilo() {
+    if (D.getElementById('gfpv-css')) return;
+    const s = D.createElement('style');
+    s.id = 'gfpv-css';
+    s.textContent =
+      '.gfpv{position:fixed;left:16px;bottom:16px;z-index:1300;max-width:380px;box-sizing:border-box;padding:14px 16px;' +
+      'border:1px solid #30363c;border-radius:12px;background:#1a1d21f5;box-shadow:0 8px 24px #0006;color:#b3bac1;' +
+      "font:13px/1.45 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:left}" +
+      '.gfpv[hidden]{display:none}.gfpv p{margin:0 0 12px}.gfpv a{color:#f3f4f5;text-underline-offset:3px}' +
+      '.gfpv div{display:flex;gap:8px;justify-content:flex-end}' +
+      '.gfpv button{font:inherit;font-weight:600;min-height:32px;padding:6px 14px;border-radius:8px;cursor:pointer;' +
+      'border:1px solid #30363c;background:none;color:#f3f4f5}.gfpv button:hover{border-color:#b3bac1}' +
+      '.gfpv button[data-r="sim"]{background:#f3f4f5;border-color:#f3f4f5;color:#111315}' +
+      '.gfpv button[data-r="sim"]:hover{background:#fff}' +
+      '.gfpv button:focus-visible,.gfpv a:focus-visible{outline:2px solid #ff3b2f;outline-offset:2px}' +
+      '@media (max-width:719px){.gfpv{left:12px;right:12px;max-width:none;bottom:max(12px,env(safe-area-inset-bottom))}' +
+      'body:has(.mobnote:not([hidden])) .gfpv{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px)}}' +
+      '@media print{.gfpv{display:none}}';
+    D.head.appendChild(s);
+  }
+  function abrir() {
+    estilo();
+    if (!caixa) {
+      caixa = D.createElement('section');
+      caixa.className = 'gfpv';
+      caixa.setAttribute('role', 'region');
+      caixa.setAttribute('data-noi18n', '');
+      caixa.innerHTML =
+        '<p><span></span><a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener"></a></p>' +
+        '<div><button type="button" data-r="nao"></button><button type="button" data-r="sim"></button></div>';
+      caixa.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-r]');
+        if (b) escolher(b.dataset.r);
+      });
+      D.body.appendChild(caixa);
+    }
+    texto();
+    caixa.hidden = false;
+  }
+  function escolher(r) {
+    esc = r;
+    try {
+      localStorage.setItem(CH, r);
+    } catch (e) {}
+    caixa.hidden = true;
+    if (r === 'sim') {
+      ligar();
+      consent();
+    } else if (ligado) {
+      c('consent', false);
+      c('stop');
+    }
+  }
+  D.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('[data-privacidade]')) {
+      e.preventDefault();
+      abrir();
+    }
+  });
+
+  if (esc !== 'nao') ligar();
+  if (esc !== 'sim' && esc !== 'nao') {
+    if (D.body) abrir();
+    else D.addEventListener('DOMContentLoaded', abrir);
+  }
+})();
+</script>
 
 </body>
 </html>

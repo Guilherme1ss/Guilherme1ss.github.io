@@ -76,7 +76,7 @@ python3 -m http.server 8000
 
 O site, o modo planilha e a página 404 podem medir as visitas com o [Microsoft Clarity](https://clarity.microsoft.com) (gratuito): cidade e país, de onde a pessoa veio (LinkedIn, Google, link direto), páginas vistas, cliques, tempo de cada visita, mapas de calor e a gravação da visita com o movimento do mouse. Ele não mostra o nome de quem acessou.
 
-- **Onde fica o ID:** em `src/conteudo/site.json`, campo `"acompanhamento": {"clarity_id": ""}`. Enquanto estiver vazio, nada é medido e o aviso de privacidade não aparece. Depois de colar o ID, rode o build e publique.
+- **Onde fica o ID:** em `src/conteudo/site.json`, campo `"acompanhamento": {"clarity_id": ""}`. Hoje ele é `zv6ji0s6cb` (projeto "Portfólio Guilherme Ferreira" no Clarity). Se ficar vazio, nada é medido e o aviso de privacidade não aparece.
 - **O código:** `src/scripts/comum/acompanhamento.js`, embutido pelo `build.py` no fim das três páginas.
 - **Aviso de privacidade (PT/EN):** aparece no canto de baixo até a pessoa escolher. Antes da escolha, o Clarity mede sem cookies (cada página conta separada). Aceitar libera os cookies e a visita fica inteira numa gravação. Recusar para de medir. A escolha fica salva no navegador (`gf-privacidade`) e vale nas três páginas. O link "Privacidade e cookies" no rodapé reabre o aviso.
 - **Eventos e marcadores no Clarity:** `rota <nome>` a cada página do site; `contato e-mail`, `contato WhatsApp`, `contato LinkedIn`, `contato GitHub`, `abrir modo planilha`, `pdf <arquivo>` e `idioma en`/`idioma pt` nos cliques. Marcadores (tags): `pagina` (site, planilha, 404), `rota` e `idioma`.
