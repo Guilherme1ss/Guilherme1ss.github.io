@@ -74,15 +74,15 @@ python3 -m http.server 8000
 
 ## Acompanhamento das visitas (Microsoft Clarity)
 
-O site, o modo planilha e a página 404 podem medir as visitas com o [Microsoft Clarity](https://clarity.microsoft.com) (gratuito): cidade e país, de onde a pessoa veio (LinkedIn, Google, link direto), páginas vistas, cliques, tempo de cada visita, mapas de calor e a gravação da visita com o movimento do mouse. Ele não mostra o nome de quem acessou.
+O site, o modo planilha e a página 404 podem medir as visitas com o [Microsoft Clarity](https://clarity.microsoft.com) (gratuito): cidade e país, de onde a pessoa veio (LinkedIn, Google, link direto), páginas vistas, cliques, tempo de cada visita, mapas de calor e a gravação de cada página com o movimento do mouse. Ele não mostra o nome de quem acessou.
 
 - **Onde fica o ID:** em `src/conteudo/site.json`, campo `"acompanhamento": {"clarity_id": ""}`. Hoje ele é `zv6ji0s6cb` (projeto "Portfólio Guilherme Ferreira" no Clarity). Se ficar vazio, nada é medido e o aviso de privacidade não aparece.
 - **O código:** `src/scripts/comum/acompanhamento.js`, embutido pelo `build.py` no fim das três páginas.
-- **Aviso de privacidade (PT/EN):** aparece no canto de baixo até a pessoa escolher. Antes da escolha, o Clarity mede sem cookies (cada página conta separada). Aceitar libera os cookies e a visita fica inteira numa gravação. Recusar para de medir. A escolha fica salva no navegador (`gf-privacidade`) e vale nas três páginas. O link "Privacidade e cookies" no rodapé reabre o aviso.
+- **Sem cookies e sem pop-up:** o Clarity roda sempre no modo sem cookies (`consentv2` negado), então cada página conta separada e nenhum aviso aparece sozinho. O botão "Privacidade" no rodapé abre um bloco curto (PT/EN) que explica a medição e tem "Não medir minhas visitas", que grava `gf-sem-medicao` no navegador (o mesmo do `?medicao=off`).
 - **Visitas que não contam:** navegadores automatizados (robôs, testes, agentes de IA como o Claude: `navigator.webdriver` ligado ou navegador headless) não carregam o Clarity nem o aviso. Para desligar a medição no seu próprio navegador, abra o site uma vez com `?medicao=off` (ex.: `https://guilherme1ss.github.io/?medicao=off`): fica gravado no navegador (`gf-sem-medicao`) e vale no site, no modo planilha e na 404. `?medicao=on` liga de novo.
 - **Eventos e marcadores no Clarity:** `rota <nome>` a cada página do site; `contato e-mail`, `contato WhatsApp`, `contato LinkedIn`, `contato GitHub`, `abrir modo planilha`, `pdf <arquivo>` e `idioma en`/`idioma pt` nos cliques. Marcadores (tags): `pagina` (site, planilha, 404), `rota` e `idioma`.
 - **Origem do LinkedIn:** o LinkedIn nem sempre manda a origem. Use links com `?utm_source=linkedin` no perfil e `?utm_source=curriculo` no currículo (ex.: `https://guilherme1ss.github.io/?utm_source=linkedin`) para o Clarity separar as visitas.
-- **Prévia:** `GF_CLARITY_ID=previa python3 src/build.py --saida /tmp/previa` mostra o aviso sem carregar o Clarity.
+- **Prévia:** `GF_CLARITY_ID=previa python3 src/build.py --saida /tmp/previa` gera o site com o bloco de privacidade sem carregar o Clarity.
 
 ## Como adicionar um projeto novo
 
