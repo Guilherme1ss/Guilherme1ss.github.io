@@ -459,7 +459,8 @@ body {
    Nada aparece na tela: a explicação fica no botão "Privacidade" do rodapé, que abre um bloco
    curto com a opção de não medir este navegador.
    Nada carrega em navegador automatizado (navigator.webdriver, headless). ?medicao=off grava
-   gf-sem-medicao e desliga a medição no site, no modo planilha e na 404; ?medicao=on liga de novo. */
+   gf-sem-medicao e desliga a medição no site, no modo planilha e na 404; ?medicao=on liga de novo.
+   Clique em contato (e-mail, WhatsApp, LinkedIn, GitHub) marca a gravação com upgrade, para o Clarity guardá-la. */
 (() => {
   const ID = "zv6ji0s6cb";
   if (!ID) return;
@@ -566,7 +567,12 @@ body {
       if (el.matches('button[data-l]')) return c('event', 'idioma ' + el.dataset.l);
       const h = el.getAttribute('href');
       if (/\.pdf($|[?#])/i.test(h)) return c('event', 'pdf ' + h.split('/').pop().split(/[?#]/)[0]);
-      for (const [re, nome] of ALVOS) if (re.test(h)) return c('event', nome);
+      for (const [re, nome] of ALVOS)
+        if (re.test(h)) {
+          c('event', nome);
+          if (nome.startsWith('contato')) c('upgrade', nome);
+          return;
+        }
     },
     true,
   );
