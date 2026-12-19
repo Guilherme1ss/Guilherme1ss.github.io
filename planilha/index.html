@@ -120,7 +120,7 @@
 
   const rota = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')) || 'inicio';
   const pagina = () =>
-    location.pathname.startsWith('/planilha') ? 'planilha' : D.querySelector('.nfsvg') ? '404' : 'site';
+    location.pathname.startsWith('/planilha') ? 'planilha' : D.getElementById('lng') ? 'site' : '404';
   function marcar() {
     c('set', 'pagina', pagina());
     c('set', 'idioma', lg());
