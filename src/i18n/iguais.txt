@@ -31,6 +31,7 @@ PyAutoGUI
 PowerPoint
 PWA
 IndexedDB
+Dashboard
 Dashboards
 Power BI, DAX, BigQuery, Figma, Python
 Python, pandas, NumPy, BigQuery, SQL

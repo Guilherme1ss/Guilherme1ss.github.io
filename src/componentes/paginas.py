@@ -3,7 +3,7 @@ from . import projeto
 from .base import ler
 from .icones import SETA_DIR, SETA_ESQ
 from .layout import lista_contatos
-from .projeto import cartao_linha, cartao_vitrine, navegacao
+from .projeto import cartao_linha, cartao_vitrine, navegacao, topo_simples, trilha
 
 AVISO_FICTICIO = '<p class="fict"><span>Dados fictícios</span> Números inventados, sem relação com valores reais.</p>'
 
@@ -55,7 +55,9 @@ def linha_do_tempo(capitulos, por_id, nav):
             f'<h2>{c["titulo"]}</h2><p class="tstory">{c["texto"]}</p><div class="tsteps">{etapas}</div></li>'
         )
     return (
-        '<div data-route="projetos" class="page allp" hidden>\n'
+        '<div data-route="projetos" class="page allp" hidden>\n  '
+        + topo_simples("Projetos")
+        + "\n"
         + ler("conteudo", "paginas", "projetos-abertura.html")
         + '<ol class="tline">'
         + "".join(itens)
@@ -68,6 +70,7 @@ def painel(p):
     pid = p["id"]
     return (
         f'<article class="painel" data-route="painel/{pid}" hidden aria-labelledby="h-pn-{pid}">\n'
+        f'  <div class="ptopo">{trilha(("", "Início"), ("projetos", "Projetos"), (p["rota"], p["titulo"]), (None, "Dashboard"))}</div>\n'
         f'  <div class="pnhead"><a class="back" href="#/p/{pid}">Sobre o projeto</a><h1 id="h-pn-{pid}" tabindex="-1">{p["painel"]["titulo"]}</h1></div>\n'
         f"  {AVISO_FICTICIO}"
         '<p class="dl pnhint">A estrutura é a do dashboard real. Todos os números são inventados. Clique numa barra, linha ou célula '
@@ -80,7 +83,8 @@ def painel(p):
 def contato(site, nav):
     c = site["contato"]
     return (
-        '<div data-route="contato" class="page contp" hidden>\n  <header class="chead"><div><p class="cat">Contato</p>\n'
+        '<div data-route="contato" class="page contp" hidden>\n'
+        f'  {topo_simples("Contato")}\n  <header class="chead"><div><p class="cat">Contato</p>\n'
         f'  <h1 id="h-cont" tabindex="-1">{c["titulo"]}</h1>\n  <p class="lead">{c["lead"]}</p>\n'
         f'  <p class="cvask">{c["curriculo"]}</p></div>\n'
         '  <figure class="bigph cfoto"><div class="pop"><img src="img/guilherme-estudio-1128.webp" srcset="img/guilherme-estudio-564.webp 564w, img/guilherme-estudio-1128.webp 1128w" sizes="(max-width: 760px) 300px, 320px" width="1128" height="1457" alt="Foto de Guilherme Ferreira" loading="lazy"></div></figure></header>\n'

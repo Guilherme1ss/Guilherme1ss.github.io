@@ -45,14 +45,22 @@ def navegacao(anterior, proximo):
     return '<nav class="pg" aria-label="Sequência do portfólio">' + lado("pgp", "Anterior", anterior) + lado("pgn", "Próximo", proximo) + "</nav>"
 
 
-def topo(titulo):
-    """Linha do topo da página de projeto: botão Voltar e a trilha Início / Projetos / nome do projeto."""
-    return (
-        '<div class="ptopo"><a class="pvolta" href="#/projetos" data-volta>Voltar</a>'
-        '<nav class="trilha" aria-label="Você está aqui"><ol>'
-        '<li><a href="#/">Início</a></li><li><a href="#/projetos">Projetos</a></li>'
-        f'<li><span aria-current="page">{titulo}</span></li></ol></nav></div>'
-    )
+def trilha(*partes):
+    """Trilha clicável do topo das subpáginas. Cada parte é (rota, texto); a última é a página atual e não leva a nada."""
+    itens = "".join(f'<li><a href="#/{rota}">{texto}</a></li>' for rota, texto in partes[:-1])
+    itens += f'<li><span aria-current="page">{partes[-1][1]}</span></li>'
+    return f'<nav class="trilha" aria-label="Você está aqui"><ol>{itens}</ol></nav>'
+
+
+def topo(titulo, voltar=True):
+    """Linha do topo de uma subpágina: botão Voltar (nas páginas de projeto) e a trilha a partir do Início."""
+    botao = '<a class="pvolta" href="#/projetos" data-volta>Voltar</a>' if voltar else ""
+    return f'<div class="ptopo">{botao}{trilha(("", "Início"), ("projetos", "Projetos"), (None, titulo))}</div>'
+
+
+def topo_simples(texto):
+    """Linha do topo das páginas do menu (Sobre mim, Projetos, Contato): Início / página."""
+    return f'<div class="ptopo">{trilha(("", "Início"), (None, texto))}</div>'
 
 
 def fim_do_projeto():
