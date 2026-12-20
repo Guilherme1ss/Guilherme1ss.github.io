@@ -406,15 +406,15 @@
           "c": 5,
           "k": "a",
           "v": {
-            "pt": "Nota do estoque, de 0 a 100",
-            "en": "Stock score, from 0 to 100"
+            "pt": "Nota do estoque de 0 a 100",
+            "en": "Stock score from 0 to 100"
           },
           "go": "nota-do-estoque",
           "cs": 3,
           "m": 3,
           "f": {
-            "pt": "=HIPERLINK(\"#'01 Nota do estoque'!A1\";\"Nota do estoque, de 0 a 100\")",
-            "en": "=HYPERLINK(\"#'01 Stock score'!A1\",\"Stock score, from 0 to 100\")"
+            "pt": "=HIPERLINK(\"#'01 Nota do estoque'!A1\";\"Nota do estoque de 0 a 100\")",
+            "en": "=HYPERLINK(\"#'01 Stock score'!A1\",\"Stock score from 0 to 100\")"
           }
         },
         {
@@ -765,8 +765,8 @@
           "c": 8,
           "k": "td",
           "v": {
-            "pt": "O prompt que escrevi para uma assistente de voz com IA, na plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
-            "en": "The prompt I wrote for an AI voice assistant, on the PitchYes platform, that calls customers from the base, invites them to a dealership event and only ends with a confirmed visit day or a respected no."
+            "pt": "O prompt que escrevi para uma assistente de voz com IA da plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
+            "en": "The prompt I wrote for an AI voice assistant on the PitchYes platform that calls customers from the base, invites them to a dealership event and only ends with a confirmed visit day or a respected no."
           },
           "cs": 5,
           "m": 4,
@@ -814,8 +814,8 @@
           "c": 8,
           "k": "td",
           "v": {
-            "pt": "Um app de desktop que monta um evento de vendas inteiro, com time, vendedores e leads, a partir de uma lista de e-mails.",
-            "en": "A desktop app that sets up an entire sales event, with team, salespeople and leads, from a list of emails."
+            "pt": "Um app de desktop que monta um evento de vendas inteiro (time, vendedores e leads) a partir de uma lista de e-mails.",
+            "en": "A desktop app that sets up an entire sales event (team, salespeople and leads) from a list of emails."
           },
           "cs": 5,
           "m": 4,
@@ -1010,8 +1010,8 @@
           "c": 8,
           "k": "td",
           "v": {
-            "pt": "Um robô que lê as chances do meu time na tabela e posta sozinho, duas vezes por dia, só quando algo muda.",
-            "en": "A bot that reads my team's odds in the league table and posts on its own, twice a day, only when something changes."
+            "pt": "Um robô que lê as chances do meu time na tabela e posta sozinho duas vezes por dia, só quando algo muda.",
+            "en": "A bot that reads my team's odds in the league table and posts on its own twice a day, only when something changes."
           },
           "cs": 5,
           "m": 4,
@@ -1428,7 +1428,7 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Onde começou. Foi na robótica que comecei a resolver problemas em equipe. Na FIRST LEGO League, passamos pela regional Bahia e chegamos ao nacional, em Curitiba, em 2018. No mesmo ano competimos na OBR, na Arena Fonte Nova.",
+            "pt": "Onde começou. Foi na robótica que comecei a resolver problemas em equipe. Na FIRST LEGO League, passamos pela regional Bahia e chegamos ao nacional em Curitiba, em 2018. No mesmo ano competimos na OBR, na Arena Fonte Nova.",
             "en": "Where it started. Robotics is where I started solving problems as a team. In the FIRST LEGO League, we went through the Bahia regional and made it to the national championship in Curitiba, in 2018. That same year we competed in the OBR, at the Arena Fonte Nova."
           },
           "cs": 6,
@@ -1465,8 +1465,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Juntar dados de fontes diferentes. Na UFBA fiz o bacharelado interdisciplinar em Ciência e Tecnologia, concluído em 2025. Na iniciação científica, de 2022 a 2024, montei um grafo de conhecimento que integrava bases de educação, com Java, SQL, Python e SPARQL. Juntar fontes diferentes numa estrutura só é o que faço até hoje.",
-            "en": "Bringing together data from different sources. At UFBA I did the interdisciplinary bachelor's degree in Science and Technology, completed in 2025. In undergraduate research, from 2022 to 2024, I built a knowledge graph that integrated education databases, with Java, SQL, Python and SPARQL. Bringing different sources into a single structure is what I still do today."
+            "pt": "Juntar dados de fontes diferentes. Na UFBA fiz o bacharelado interdisciplinar em Ciência e Tecnologia, concluído em 2025. Na iniciação científica (2022 a 2024), montei um grafo de conhecimento que integrava bases de educação, com Java, SQL, Python e SPARQL. Juntar fontes diferentes numa estrutura só é o que faço até hoje.",
+            "en": "Bringing together data from different sources. At UFBA I did the interdisciplinary bachelor's degree in Science and Technology, completed in 2025. In undergraduate research (2022 to 2024), I built a knowledge graph that integrated education databases, with Java, SQL, Python and SPARQL. Bringing different sources into a single structure is what I still do today."
           },
           "cs": 6,
           "m": 4,
@@ -1650,8 +1650,8 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "O caminho do cliente de ponta a ponta. Levei o CRM para as concessionárias e cuidei do caminho do lead: a árvore do chatbot no WhatsApp, montada do zero no Converx e no Typebot, os prompts da IA de ligação e a qualidade dos dados. Para medir tudo, dashboards de taxa de contato, SLA e conversão.",
-            "en": "The customer's path from end to end. I brought CRM to the dealerships and took care of the lead's path: the WhatsApp chatbot tree, built from scratch in Converx and Typebot, the prompts for the AI phone calls and data quality. To measure it all, dashboards of contact rate, SLA and conversion."
+            "pt": "O caminho do cliente de ponta a ponta. Levei o CRM para as concessionárias e cuidei do caminho do lead: a árvore do chatbot no WhatsApp (montada do zero no Converx e no Typebot), os prompts da IA de ligação e a qualidade dos dados. Para medir tudo, dashboards de taxa de contato, SLA e conversão.",
+            "en": "The customer's path from end to end. I brought CRM to the dealerships and took care of the lead's path: the WhatsApp chatbot tree (built from scratch in Converx and Typebot), the prompts for the AI phone calls and data quality. To measure it all, dashboards of contact rate, SLA and conversion."
           },
           "cs": 6,
           "m": 4,
@@ -1687,7 +1687,7 @@
           "c": 7,
           "k": "td",
           "v": {
-            "pt": "Onde tudo se junta. Fui promovido do CRM para o planejamento comercial, no mesmo grupo. Hoje junto o que aprendi em cada etapa num problema só, o estoque de seminovos: a nota do estoque, a esteira de entrada, os relatórios automáticos e o app de compra. E os carros, que sempre foram um interesse, viraram trabalho.",
+            "pt": "Onde tudo se junta. Fui promovido do CRM para o planejamento comercial no mesmo grupo. Hoje junto o que aprendi em cada etapa num problema só, o estoque de seminovos: a nota do estoque, a esteira de entrada, os relatórios automáticos e o app de compra. E os carros, que sempre foram um interesse, viraram trabalho.",
             "en": "Where it all comes together. I was promoted from CRM to commercial planning within the same group. Today I bring what I learned at each stage into a single problem, used-car stock: the stock score, the intake pipeline, the automated reports and the buying app. And cars, which were always an interest, became my work."
           },
           "cs": 6,
@@ -1709,8 +1709,8 @@
           "c": 2,
           "k": "img",
           "v": {
-            "pt": "Eu no notebook da equipe na etapa Bahia da OBR, na Arena Fonte Nova, em 2018",
-            "en": "Me at the team's laptop in the Bahia stage of the OBR, at the Arena Fonte Nova, in 2018"
+            "pt": "Eu no notebook da equipe na etapa Bahia da OBR (Arena Fonte Nova, 2018)",
+            "en": "Me at the team's laptop in the Bahia stage of the OBR (Arena Fonte Nova, 2018)"
           },
           "src": "img/2a201092d645.jpg",
           "cs": 2,
@@ -1724,8 +1724,8 @@
           "c": 4,
           "k": "img",
           "v": {
-            "pt": "Selfie com o técnico da equipe no nacional da FLL, em Curitiba, em 2018",
-            "en": "Selfie with the team's coach at the FLL nationals, in Curitiba, in 2018"
+            "pt": "Selfie com o técnico da equipe no nacional da FLL (Curitiba, 2018)",
+            "en": "Selfie with the team's coach at the FLL nationals (Curitiba, 2018)"
           },
           "src": "img/acf9e6cd63f8.jpg",
           "cs": 2,
@@ -1739,8 +1739,8 @@
           "c": 6,
           "k": "img",
           "v": {
-            "pt": "Eu recebendo o certificado de destaque do mês, em outubro de 2025",
-            "en": "Me receiving the employee of the month certificate, in October 2025"
+            "pt": "Eu recebendo o certificado de destaque do mês em outubro de 2025",
+            "en": "Me receiving the employee of the month certificate in October 2025"
           },
           "src": "img/92c656663465.jpg",
           "cs": 2,
@@ -2187,8 +2187,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Com o estoque de seminovos, um dashboard só não bastava. Montei uma cadeia, nesta ordem: ver o estoque, conferir os números, decidir o que comprar e fazer a rotina rodar sozinha.",
-            "en": "With the used-car stock, one dashboard wasn't enough. I built a chain, in this order: see the stock, check the numbers, decide what to buy and make the routine run itself."
+            "pt": "Com o estoque de seminovos, um dashboard só não bastava. Montei uma cadeia nesta ordem: ver o estoque, conferir os números, decidir o que comprar e fazer a rotina rodar sozinha.",
+            "en": "With the used-car stock, one dashboard wasn't enough. I built a chain in this order: see the stock, check the numbers, decide what to buy and make the routine run itself."
           },
           "cs": 10
         },
@@ -2255,8 +2255,8 @@
           "c": 3,
           "k": "a",
           "v": {
-            "pt": "Nota do estoque, de 0 a 100",
-            "en": "Stock score, from 0 to 100"
+            "pt": "Nota do estoque de 0 a 100",
+            "en": "Stock score from 0 to 100"
           },
           "sub": {
             "pt": "Qual carro comprar, qual segurar, qual vender? Um número de 0 a 100 responde, família por família.",
@@ -2706,8 +2706,8 @@
             "en": "AI phone-call prompt that invites customers to a sales event"
           },
           "sub": {
-            "pt": "O prompt que escrevi para uma assistente de voz com IA, na plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
-            "en": "The prompt I wrote for an AI voice assistant, on the PitchYes platform, that calls customers from the base, invites them to a dealership event and only ends with a confirmed visit day or a respected no."
+            "pt": "O prompt que escrevi para uma assistente de voz com IA da plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
+            "en": "The prompt I wrote for an AI voice assistant on the PitchYes platform that calls customers from the base, invites them to a dealership event and only ends with a confirmed visit day or a respected no."
           },
           "go": "ia-de-ligacao",
           "cs": 4,
@@ -2764,8 +2764,8 @@
             "en": "An app that automates setting up sales events"
           },
           "sub": {
-            "pt": "Um app de desktop que monta um evento de vendas inteiro, com time, vendedores e leads, a partir de uma lista de e-mails.",
-            "en": "A desktop app that sets up an entire sales event, with team, salespeople and leads, from a list of emails."
+            "pt": "Um app de desktop que monta um evento de vendas inteiro (time, vendedores e leads) a partir de uma lista de e-mails.",
+            "en": "A desktop app that sets up an entire sales event (team, salespeople and leads) from a list of emails."
           },
           "go": "eventos",
           "cs": 4,
@@ -2821,8 +2821,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Numa rede de supermercados, fiz o meu primeiro dashboard em Power BI, para ver quanto o encarte de ofertas vendia. Também automatizei a planilha que alimentava esse encarte e a busca das imagens dos produtos, e montava apresentações para a indústria e análises das compras dos clientes do clube.",
-            "en": "At a supermarket chain, I built my first Power BI dashboard, to see how much the offers flyer sold. I also automated the spreadsheet behind that flyer and the search for product images, and put together presentations for suppliers and analyses of loyalty club customers' purchases."
+            "pt": "Numa rede de supermercados, fiz o meu primeiro dashboard em Power BI para ver quanto o encarte de ofertas vendia. Também automatizei a planilha que alimentava esse encarte e a busca das imagens dos produtos, e montava apresentações para a indústria e análises das compras dos clientes do clube.",
+            "en": "At a supermarket chain, I built my first Power BI dashboard to see how much the offers flyer sold. I also automated the spreadsheet behind that flyer and the search for product images, and put together presentations for suppliers and analyses of loyalty club customers' purchases."
           },
           "cs": 10
         },
@@ -3138,8 +3138,8 @@
             "en": "A bot that posts football stats on X"
           },
           "sub": {
-            "pt": "Um robô que lê as chances do meu time na tabela e posta sozinho, duas vezes por dia, só quando algo muda.",
-            "en": "A bot that reads my team's odds in the league table and posts on its own, twice a day, only when something changes."
+            "pt": "Um robô que lê as chances do meu time na tabela e posta sozinho duas vezes por dia, só quando algo muda.",
+            "en": "A bot that reads my team's odds in the league table and posts on its own twice a day, only when something changes."
           },
           "go": "robo-do-x",
           "cs": 4,
@@ -3247,8 +3247,8 @@
           "c": 8,
           "k": "a",
           "v": {
-            "pt": "Nota do estoque, de 0 a 100 ▸",
-            "en": "Stock score, from 0 to 100 ▸"
+            "pt": "Nota do estoque de 0 a 100 ▸",
+            "en": "Stock score from 0 to 100 ▸"
           },
           "go": "nota-do-estoque",
           "cs": 5,
@@ -3321,8 +3321,8 @@
           "c": 2,
           "k": "h1",
           "v": {
-            "pt": "Nota do estoque, de 0 a 100",
-            "en": "Stock score, from 0 to 100"
+            "pt": "Nota do estoque de 0 a 100",
+            "en": "Stock score from 0 to 100"
           },
           "cs": 11,
           "nm": "Titulo"
@@ -3399,8 +3399,8 @@
           "c": 2,
           "k": "good",
           "v": {
-            "pt": "Dashboard completo para explorar, com dados inventados",
-            "en": "A full dashboard to explore, with made-up data"
+            "pt": "Dashboard completo para explorar com dados inventados",
+            "en": "A full dashboard to explore with made-up data"
           },
           "cs": 4,
           "m": 4
@@ -3580,8 +3580,8 @@
           "c": 4,
           "k": "t",
           "v": {
-            "pt": "A nota grande, com cor e a variação contra a semana anterior, passa a mensagem num relance. A visão geral vem primeiro, e o detalhe, até o carro a carro, só quando alguém pede.",
-            "en": "The big score, with color and the change from the previous week, gets the message across at a glance. The overview comes first, and the detail, down to each car, only when someone asks for it."
+            "pt": "A nota grande, com cor e a variação contra a semana anterior, passa a mensagem num relance. A visão geral vem primeiro, e o detalhe até o carro a carro só quando alguém pede.",
+            "en": "The big score, with color and the change from the previous week, gets the message across at a glance. The overview comes first, and the detail down to each car only when someone asks for it."
           },
           "cs": 9
         },
@@ -4567,8 +4567,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Qualquer número abre até o carro, pelo chassi, com dois cliques.",
-            "en": "Any number drills down to the car, by chassis number, in two clicks."
+            "pt": "Qualquer número abre até o carro pelo chassi com dois cliques.",
+            "en": "Any number drills down to the car by chassis number in two clicks."
           },
           "cs": 10,
           "m": 3
@@ -4610,8 +4610,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -6498,8 +6498,8 @@
           "c": 2,
           "k": "good",
           "v": {
-            "pt": "Dashboard completo para explorar, com dados inventados",
-            "en": "A full dashboard to explore, with made-up data"
+            "pt": "Dashboard completo para explorar com dados inventados",
+            "en": "A full dashboard to explore with made-up data"
           },
           "cs": 4,
           "m": 4
@@ -6562,8 +6562,8 @@
           "c": 8,
           "k": "t",
           "v": {
-            "pt": "Um dashboard em Power BI sobre a posição diária do estoque. Ele mostra quanto passou de 60 dias, por praça, loja e faixa de idade, e como isso evolui semana a semana.",
-            "en": "A Power BI dashboard on the daily stock position. It shows how much has passed 60 days, by market, store and age bracket, and how that evolves week by week."
+            "pt": "Um dashboard em Power BI sobre a posição diária do estoque. Ele mostra quanto passou de 60 dias por praça, loja e faixa de idade e como isso evolui semana a semana.",
+            "en": "A Power BI dashboard on the daily stock position. It shows how much has passed 60 days by market, store and age bracket and how that evolves week by week."
           },
           "cs": 5,
           "mr": 11.6
@@ -6673,8 +6673,8 @@
           "c": 2,
           "k": "h2",
           "v": {
-            "pt": "O dashboard, ao vivo",
-            "en": "The dashboard, live"
+            "pt": "O dashboard ao vivo",
+            "en": "The live dashboard"
           },
           "cs": 7
         },
@@ -6838,8 +6838,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -7811,8 +7811,8 @@
           "c": 2,
           "k": "a",
           "v": {
-            "pt": "◂ Nota do estoque, de 0 a 100",
-            "en": "◂ Stock score, from 0 to 100"
+            "pt": "◂ Nota do estoque de 0 a 100",
+            "en": "◂ Stock score from 0 to 100"
           },
           "go": "nota-do-estoque",
           "cs": 5,
@@ -8076,8 +8076,8 @@
           "c": 2,
           "k": "good",
           "v": {
-            "pt": "Dashboard completo para explorar, com dados inventados",
-            "en": "A full dashboard to explore, with made-up data"
+            "pt": "Dashboard completo para explorar com dados inventados",
+            "en": "A full dashboard to explore with made-up data"
           },
           "cs": 4,
           "m": 4
@@ -8298,8 +8298,8 @@
           "c": 2,
           "k": "h2",
           "v": {
-            "pt": "O dashboard, ao vivo",
-            "en": "The dashboard, live"
+            "pt": "O dashboard ao vivo",
+            "en": "The live dashboard"
           },
           "cs": 7
         },
@@ -8463,8 +8463,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -9607,8 +9607,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Cada regional recebe toda semana só a parte dela, no mesmo dia, e nada sai se a validação falhar.",
-            "en": "Each region gets only its own part every week, on the same day, and nothing goes out if validation fails."
+            "pt": "Cada regional recebe toda semana só a parte dela no mesmo dia, e nada sai se a validação falhar.",
+            "en": "Each region gets only its own part every week on the same day, and nothing goes out if validation fails."
           },
           "cs": 10,
           "cls": "big"
@@ -9628,8 +9628,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -11229,8 +11229,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Cada valor conferido contra a planilha oficial, um a um. Nenhuma diferença.",
-            "en": "Every value checked against the official spreadsheet, one by one. No differences."
+            "pt": "Cada valor conferido contra a planilha oficial um a um. Nenhuma diferença.",
+            "en": "Every value checked against the official spreadsheet one by one. No differences."
           },
           "cs": 10,
           "cls": "big"
@@ -11296,8 +11296,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Lê as mesmas tabelas do dashboard e refaz cada métrica, semana a semana.",
-            "en": "It reads the same tables as the dashboard and rebuilds each metric, week by week."
+            "pt": "Lê as mesmas tabelas do dashboard e refaz cada métrica semana a semana.",
+            "en": "It reads the same tables as the dashboard and rebuilds each metric week by week."
           },
           "cs": 10,
           "m": 3
@@ -11395,8 +11395,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -12366,8 +12366,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "As famílias, lojas e carros que mais puxaram a nota aparecem em ordem, com o detalhe carro a carro.",
-            "en": "The families, stores and cars that moved the score the most are listed in order, with car-by-car detail."
+            "pt": "As famílias, lojas e carros que mais puxaram a nota aparecem em ordem com o detalhe carro a carro.",
+            "en": "The families, stores and cars that moved the score the most are listed in order with car-by-car detail."
           },
           "cs": 10,
           "m": 3
@@ -12385,8 +12385,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "As saídas que não foram venda aparecem uma a uma, com o motivo, para serem tratadas como exceção.",
-            "en": "Exits that weren't sales show up one by one, with the reason, to be handled as exceptions."
+            "pt": "As saídas que não foram venda aparecem uma a uma com o motivo, para serem tratadas como exceção.",
+            "en": "Exits that weren't sales show up one by one with the reason, to be handled as exceptions."
           },
           "cs": 10,
           "m": 3
@@ -12477,8 +12477,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Gerado pelo próprio código do relatório, com lojas, carros, pessoas e valores inventados. Clique numa página para vê-la em destaque, com zoom, e baixar o PDF. Arraste para o lado para ver as outras.",
-            "en": "Generated by the report's own code, with made-up stores, cars, people and values. Click a page to see it up close, with zoom, and download the PDF. Swipe sideways to see the others."
+            "pt": "Gerado pelo próprio código do relatório, com lojas, carros, pessoas e valores inventados. Clique numa página para vê-la em destaque com zoom e baixar o PDF. Arraste para o lado para ver as outras.",
+            "en": "Generated by the report's own code, with made-up stores, cars, people and values. Click a page to see it up close with zoom and download the PDF. Swipe sideways to see the others."
           },
           "cs": 11
         },
@@ -12513,8 +12513,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -13312,8 +13312,8 @@
           "c": 8,
           "k": "t",
           "v": {
-            "pt": "Um app web em Streamlit, com login próprio, que cruza a nota da família, as vendas dos últimos 90 dias e a cobertura do estoque e devolve um sinal: priorizar, observar, segurar ou neutro.",
-            "en": "A Streamlit web app, with its own login, that combines the family's score, sales from the last 90 days and stock coverage and returns a signal: prioritize, watch, hold or neutral."
+            "pt": "Um app web em Streamlit com login próprio que cruza a nota da família, as vendas dos últimos 90 dias e a cobertura do estoque e devolve um sinal: priorizar, observar, segurar ou neutro.",
+            "en": "A Streamlit web app with its own login that combines the family's score, sales from the last 90 days and stock coverage and returns a signal: prioritize, watch, hold or neutral."
           },
           "cs": 5,
           "mr": 11.6
@@ -13447,8 +13447,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Os cortes são parâmetros, fáceis de ajustar com a área.",
-            "en": "The cutoffs are parameters, easy to tune with the team."
+            "pt": "Os cortes são parâmetros fáceis de ajustar com a área.",
+            "en": "The cutoffs are parameters that are easy to tune with the team."
           },
           "cs": 10,
           "m": 3
@@ -13466,8 +13466,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Cada sinal vem com o motivo, em uma frase.",
-            "en": "Each signal comes with its reason, in one sentence."
+            "pt": "Cada sinal vem com o motivo em uma frase.",
+            "en": "Each signal comes with its reason in one sentence."
           },
           "cs": 10,
           "m": 3
@@ -13527,8 +13527,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -14543,8 +14543,8 @@
           "c": 10,
           "k": "good",
           "v": {
-            "pt": "Resumo que abre no celular, sem login",
-            "en": "A summary that opens on the phone, no login"
+            "pt": "Resumo que abre no celular sem login",
+            "en": "A summary that opens on the phone with no login"
           },
           "cs": 3,
           "m": 4
@@ -14575,8 +14575,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Nem todo gestor abre o Power BI. Estoque, captação e desempenho das lojas precisavam chegar prontos, com o que pede decisão em destaque, sem alguém montar cada relatório à mão.",
-            "en": "Not every manager opens Power BI. Stock, sourcing and store performance had to arrive ready, with what needs a decision highlighted, without someone building each report by hand."
+            "pt": "Nem todo gestor abre o Power BI. Estoque, captação e desempenho das lojas precisavam chegar prontos, com o que pede decisão em destaque e sem alguém montar cada relatório à mão.",
+            "en": "Not every manager opens Power BI. Stock, sourcing and store performance had to arrive ready, with what needs a decision highlighted and without someone building each report by hand."
           },
           "cs": 5
         },
@@ -14783,8 +14783,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Loja a loja, a cobertura é comparada com a meta, e as lojas acima dela aparecem em destaque.",
-            "en": "Store by store, coverage is compared with the target, and the stores above it are highlighted."
+            "pt": "Loja a loja, a cobertura é comparada com a meta e as lojas acima dela aparecem em destaque.",
+            "en": "Store by store, coverage is compared with the target and the stores above it are highlighted."
           },
           "cs": 10,
           "m": 3
@@ -14802,8 +14802,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Os carros acima de 180 dias aparecem um a um, com o valor que prendem.",
-            "en": "Cars over 180 days show up one by one, with the money they tie up."
+            "pt": "Os carros acima de 180 dias aparecem um a um com o valor que prendem.",
+            "en": "Cars over 180 days show up one by one with the money they tie up."
           },
           "cs": 10,
           "m": 3
@@ -14894,8 +14894,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Gerado pelo próprio código do relatório, com lojas, carros, pessoas e valores inventados. Clique numa página para vê-la em destaque, com zoom, e baixar o PDF. Arraste para o lado para ver as outras.",
-            "en": "Generated by the report's own code, with made-up stores, cars, people and values. Click a page to see it up close, with zoom, and download the PDF. Swipe sideways to see the others."
+            "pt": "Gerado pelo próprio código do relatório, com lojas, carros, pessoas e valores inventados. Clique numa página para vê-la em destaque com zoom e baixar o PDF. Arraste para o lado para ver as outras.",
+            "en": "Generated by the report's own code, with made-up stores, cars, people and values. Click a page to see it up close with zoom and download the PDF. Swipe sideways to see the others."
           },
           "cs": 11
         },
@@ -15119,8 +15119,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Gerado pelo próprio código do relatório, com lojas, carros, pessoas e valores inventados. Clique numa página para vê-la em destaque, com zoom, e baixar o PDF. Arraste para o lado para ver as outras.",
-            "en": "Generated by the report's own code, with made-up stores, cars, people and values. Click a page to see it up close, with zoom, and download the PDF. Swipe sideways to see the others."
+            "pt": "Gerado pelo próprio código do relatório, com lojas, carros, pessoas e valores inventados. Clique numa página para vê-la em destaque com zoom e baixar o PDF. Arraste para o lado para ver as outras.",
+            "en": "Generated by the report's own code, with made-up stores, cars, people and values. Click a page to see it up close with zoom and download the PDF. Swipe sideways to see the others."
           },
           "cs": 11
         },
@@ -15166,8 +15166,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Cada loja comparada com as outras em sete indicadores, da avaliação à venda, com alerta no terço pior do grupo.",
-            "en": "Each store compared with the others on seven indicators, from appraisal to sale, with an alert in the group's worst third."
+            "pt": "Cada loja comparada com as outras em sete indicadores da avaliação à venda, com alerta no terço pior do grupo.",
+            "en": "Each store compared with the others on seven indicators from appraisal to sale, with an alert in the group's worst third."
           },
           "cs": 10,
           "cls": "big"
@@ -15344,8 +15344,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Gerado pelo próprio código do relatório, com lojas, carros, pessoas e valores inventados. Clique numa página para vê-la em destaque, com zoom, e baixar o PDF. Arraste para o lado para ver as outras.",
-            "en": "Generated by the report's own code, with made-up stores, cars, people and values. Click a page to see it up close, with zoom, and download the PDF. Swipe sideways to see the others."
+            "pt": "Gerado pelo próprio código do relatório, com lojas, carros, pessoas e valores inventados. Clique numa página para vê-la em destaque com zoom e baixar o PDF. Arraste para o lado para ver as outras.",
+            "en": "Generated by the report's own code, with made-up stores, cars, people and values. Click a page to see it up close with zoom and download the PDF. Swipe sideways to see the others."
           },
           "cs": 11
         },
@@ -15380,8 +15380,8 @@
           "c": 2,
           "k": "h1",
           "v": {
-            "pt": "Resumo semanal em HTML, para o celular",
-            "en": "Weekly HTML summary, for the phone"
+            "pt": "Resumo semanal em HTML para o celular",
+            "en": "Weekly HTML summary for the phone"
           },
           "cs": 11,
           "cls": "h1s"
@@ -15548,8 +15548,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -16206,8 +16206,8 @@
           "c": 6,
           "k": "good",
           "v": {
-            "pt": "Entrega ao time certo, só no horário de atendimento",
-            "en": "Handed to the right team, only during business hours"
+            "pt": "Entrega ao time certo só no horário de atendimento",
+            "en": "Handed to the right team only during business hours"
           },
           "cs": 4,
           "m": 4
@@ -16491,8 +16491,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "O cliente passou a ser atendido na hora, a qualquer momento, e o vendedor recebe a conversa já sabendo o que o cliente procura. A triagem que era feita à mão saiu da rotina do time.",
-            "en": "Customers started being served right away, at any time, and the salesperson gets the chat already knowing what the customer wants. The manual triage left the team's routine."
+            "pt": "O cliente passou a ser atendido na hora e a qualquer momento, e o vendedor recebe a conversa já sabendo o que o cliente procura. A triagem que era feita à mão saiu da rotina do time.",
+            "en": "Customers started being served right away and at any time, and the salesperson gets the chat already knowing what the customer wants. The manual triage left the team's routine."
           },
           "cs": 10,
           "cls": "big"
@@ -16512,8 +16512,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -16962,8 +16962,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "O prompt que escrevi para uma assistente de voz com IA, na plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
-            "en": "The prompt I wrote for an AI voice assistant, on the PitchYes platform, that calls customers from the base, invites them to a dealership event and only ends with a confirmed visit day or a respected no."
+            "pt": "O prompt que escrevi para uma assistente de voz com IA da plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
+            "en": "The prompt I wrote for an AI voice assistant on the PitchYes platform that calls customers from the base, invites them to a dealership event and only ends with a confirmed visit day or a respected no."
           },
           "cs": 9,
           "cls": "big"
@@ -17026,8 +17026,8 @@
           "c": 6,
           "k": "good",
           "v": {
-            "pt": "Quatro etapas, do \"alô\" à visita confirmada",
-            "en": "Four steps, from \"hello\" to a confirmed visit"
+            "pt": "Quatro etapas do \"alô\" à visita confirmada",
+            "en": "Four steps from \"hello\" to a confirmed visit"
           },
           "cs": 4,
           "m": 4
@@ -17322,8 +17322,8 @@
           "c": 2,
           "k": "h2",
           "v": {
-            "pt": "O prompt, em blocos",
-            "en": "The prompt, in blocks"
+            "pt": "O prompt em blocos",
+            "en": "The prompt in blocks"
           },
           "cs": 5
         },
@@ -17332,8 +17332,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -18383,8 +18383,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Um app de desktop que monta um evento de vendas inteiro, com time, vendedores e leads, a partir de uma lista de e-mails.",
-            "en": "A desktop app that sets up an entire sales event, with team, salespeople and leads, from a list of emails."
+            "pt": "Um app de desktop que monta um evento de vendas inteiro (time, vendedores e leads) a partir de uma lista de e-mails.",
+            "en": "A desktop app that sets up an entire sales event (team, salespeople and leads) from a list of emails."
           },
           "cs": 9,
           "cls": "big"
@@ -18766,8 +18766,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -19568,8 +19568,8 @@
           "c": 6,
           "k": "good",
           "v": {
-            "pt": "Feito por vontade própria, para me desafiar",
-            "en": "Made on my own initiative, to challenge myself"
+            "pt": "Feito por vontade própria para me desafiar",
+            "en": "Made on my own initiative to challenge myself"
           },
           "cs": 4,
           "m": 4
@@ -19611,8 +19611,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Toda semana a rede lançava um encarte de ofertas, mas depois ninguém sabia direito quanto ele tinha vendido, nem quais produtos, lojas e horários puxaram o resultado.",
-            "en": "Every week the chain launched an offers flyer, but afterwards nobody really knew how much it had sold, or which products, stores and hours drove the result."
+            "pt": "Toda semana a rede lançava um encarte de ofertas, mas depois ninguém sabia direito quanto ele tinha vendido nem quais produtos, lojas e horários puxaram o resultado.",
+            "en": "Every week the chain launched an offers flyer, but afterwards nobody really knew how much it had sold or which products, stores and hours drove the result."
           },
           "cs": 5
         },
@@ -19695,8 +19695,8 @@
           "c": 2,
           "k": "h2",
           "v": {
-            "pt": "O dashboard, ao vivo",
-            "en": "The dashboard, live"
+            "pt": "O dashboard ao vivo",
+            "en": "The live dashboard"
           },
           "cs": 7
         },
@@ -20002,8 +20002,8 @@
           "c": 10,
           "k": "good",
           "v": {
-            "pt": "Imagens buscadas sozinhas, com resumo do que falhou",
-            "en": "Images found automatically, with a summary of what failed"
+            "pt": "Imagens buscadas sozinhas com resumo do que falhou",
+            "en": "Images found automatically with a summary of what failed"
           },
           "cs": 3,
           "m": 4
@@ -20206,7 +20206,7 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Um sistema de pontos procura, nas primeiras 20 linhas, qual delas é o cabeçalho de verdade.",
+            "pt": "Um sistema de pontos procura qual das primeiras 20 linhas é o cabeçalho de verdade.",
             "en": "A scoring system looks through the first 20 rows for the one that is the real header."
           },
           "cs": 10,
@@ -20324,8 +20324,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -21505,8 +21505,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Pausar, ou a barra de espaço, segura o processo; a tecla Esc encerra a qualquer momento.",
-            "en": "Pause, or the space bar, holds the process; the Esc key stops it at any time."
+            "pt": "O botão Pausar ou a barra de espaço seguram o processo, e a tecla Esc encerra a qualquer momento.",
+            "en": "The Pause button or the space bar holds the process, and the Esc key stops it at any time."
           },
           "cs": 10,
           "m": 3
@@ -21524,7 +21524,7 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Os cliques se ajustam à resolução e à escala de cada monitor, para funcionar fora do meu computador.",
+            "pt": "Os cliques se ajustam à resolução e à escala de cada monitor para funcionar fora do meu computador.",
             "en": "The clicks adapt to each monitor's resolution and scaling, so it works beyond my own computer."
           },
           "cs": 10,
@@ -21543,8 +21543,8 @@
           "c": 3,
           "k": "t",
           "v": {
-            "pt": "Link de miniatura não entra: o item vai para a lista de falhas, com o motivo.",
-            "en": "Thumbnail links are rejected: the item goes to the failure list, with the reason."
+            "pt": "Link de miniatura não entra: o item vai para a lista de falhas com o motivo.",
+            "en": "Thumbnail links are rejected: the item goes to the failure list with the reason."
           },
           "cs": 10,
           "m": 3
@@ -21604,8 +21604,8 @@
           "c": 7,
           "k": "tm",
           "v": {
-            "pt": "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.",
-            "en": "Adapted excerpts of the project, with generic table and field names."
+            "pt": "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.",
+            "en": "Adapted excerpts of the project with generic table and field names."
           },
           "cs": 6
         },
@@ -23222,8 +23222,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Uma versão de exemplo, inspirada nas que eu fazia, com marcas, lojas e números inventados. Clique num slide para vê-lo em destaque, com zoom, e baixar o PDF. Arraste para o lado para ver os outros.",
-            "en": "A sample version, inspired by the ones I used to make, with made-up brands, stores and numbers. Click a slide to see it up close, with zoom, and download the PDF. Swipe sideways to see the others."
+            "pt": "Uma versão de exemplo, inspirada nas que eu fazia, com marcas, lojas e números inventados. Clique num slide para vê-lo em destaque com zoom e baixar o PDF. Arraste para o lado para ver os outros.",
+            "en": "A sample version, inspired by the ones I used to make, with made-up brands, stores and numbers. Click a slide to see it up close with zoom and download the PDF. Swipe sideways to see the others."
           },
           "cs": 11
         },
@@ -23428,8 +23428,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Uma versão de exemplo, inspirada nas que eu fazia, com marcas, lojas e números inventados. Clique num slide para vê-lo em destaque, com zoom, e baixar o PDF. Arraste para o lado para ver os outros.",
-            "en": "A sample version, inspired by the ones I used to make, with made-up brands, stores and numbers. Click a slide to see it up close, with zoom, and download the PDF. Swipe sideways to see the others."
+            "pt": "Uma versão de exemplo, inspirada nas que eu fazia, com marcas, lojas e números inventados. Clique num slide para vê-lo em destaque com zoom e baixar o PDF. Arraste para o lado para ver os outros.",
+            "en": "A sample version, inspired by the ones I used to make, with made-up brands, stores and numbers. Click a slide to see it up close with zoom and download the PDF. Swipe sideways to see the others."
           },
           "cs": 11
         },
@@ -23534,8 +23534,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Um robô que lê as chances do meu time na tabela e posta sozinho, duas vezes por dia, só quando algo muda.",
-            "en": "A bot that reads my team's odds in the league table and posts on its own, twice a day, only when something changes."
+            "pt": "Um robô que lê as chances do meu time na tabela e posta sozinho duas vezes por dia, só quando algo muda.",
+            "en": "A bot that reads my team's odds in the league table and posts on its own twice a day, only when something changes."
           },
           "cs": 9,
           "cls": "big"
@@ -24709,8 +24709,8 @@
           "c": 10,
           "k": "good",
           "v": {
-            "pt": "Uma compra dividida com outra pessoa fecha no centavo, parcela a parcela.",
-            "en": "A purchase split with another person balances to the cent, installment by installment."
+            "pt": "Uma compra dividida com outra pessoa fecha no centavo parcela a parcela.",
+            "en": "A purchase split with another person balances to the cent installment by installment."
           },
           "cs": 3,
           "m": 4
@@ -24736,8 +24736,8 @@
           "cs": 2,
           "m": 2,
           "note": {
-            "pt": "Telas reais do app, com os dados de exemplo que ele mesmo carrega.",
-            "en": "Real app screens, with the sample data the app loads by itself."
+            "pt": "Telas reais do app com os dados de exemplo que ele mesmo carrega.",
+            "en": "Real app screens with the sample data the app loads by itself."
           }
         },
         {
@@ -24745,8 +24745,8 @@
           "c": 2,
           "k": "tm",
           "v": {
-            "pt": "Telas reais do app no celular, com os dados de exemplo que ele mesmo carrega. Clique numa imagem para ampliar.",
-            "en": "Real app screens on a phone, with the sample data the app loads by itself. Click an image to enlarge it."
+            "pt": "Telas reais do app no celular com os dados de exemplo que ele mesmo carrega. Clique numa imagem para ampliar.",
+            "en": "Real app screens on a phone with the sample data the app loads by itself. Click an image to enlarge it."
           },
           "cs": 11
         },

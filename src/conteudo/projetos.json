@@ -4,7 +4,7 @@
     "rota": "p/saude",
     "n": 1,
     "grupo": "Estoque de seminovos",
-    "titulo": "Nota do estoque, de 0 a 100",
+    "titulo": "Nota do estoque de 0 a 100",
     "resumo": "Qual carro comprar, qual segurar, qual vender? Um número de 0 a 100 responde, família por família.",
     "quando": "Out. a nov. 2026 · Planejamento comercial",
     "ferramentas": [
@@ -26,11 +26,11 @@
     "cabecalho": {
       "area": "Dashboards",
       "fatos": [
-        "Dashboard completo para explorar, com dados inventados",
+        "Dashboard completo para explorar com dados inventados",
         "Filtros, destaque cruzado e detalhe carro a carro",
         "Regras documentadas e versionadas no GitHub"
       ],
-      "principios": "A nota grande, com cor e a variação contra a semana anterior, passa a mensagem num relance. A visão geral vem primeiro, e o detalhe, até o carro a carro, só quando alguém pede.",
+      "principios": "A nota grande, com cor e a variação contra a semana anterior, passa a mensagem num relance. A visão geral vem primeiro, e o detalhe até o carro a carro só quando alguém pede.",
       "botao": {
         "link": "#/painel/saude",
         "texto": "Explorar o dashboard completo"
@@ -55,7 +55,7 @@
           "Quatro pilares com peso: liquidez 35%, capital 30%, mercado 20% e rentabilidade 15%.",
           "Cada família ganha uma nota, e a nota geral pondera as notas pelo valor em estoque.",
           "Cinco faixas, de Crítico a Saudável, definem a cor e o alerta de cada visual.",
-          "Qualquer número abre até o carro, pelo chassi, com dois cliques."
+          "Qualquer número abre até o carro pelo chassi com dois cliques."
         ]
       },
       {
@@ -73,7 +73,7 @@
       }
     ],
     "painel": {
-      "titulo": "Nota do estoque, de 0 a 100"
+      "titulo": "Nota do estoque de 0 a 100"
     }
   },
   {
@@ -101,7 +101,7 @@
     "cabecalho": {
       "area": "Dashboards",
       "fatos": [
-        "Dashboard completo para explorar, com dados inventados",
+        "Dashboard completo para explorar com dados inventados",
         "Mapa de calor e evolução semanal",
         "Duplo clique abre a placa"
       ],
@@ -113,7 +113,7 @@
     },
     "historia": {
       "problema": "Carro parado custa todo dia. Sem uma visão diária, o envelhecimento do estoque só aparecia no fechamento do mês, quando já era tarde para agir.",
-      "construcao": "Um dashboard em Power BI sobre a posição diária do estoque. Ele mostra quanto passou de 60 dias, por praça, loja e faixa de idade, e como isso evolui semana a semana."
+      "construcao": "Um dashboard em Power BI sobre a posição diária do estoque. Ele mostra quanto passou de 60 dias por praça, loja e faixa de idade e como isso evolui semana a semana."
     },
     "blocos": [
       {
@@ -178,7 +178,7 @@
     "cabecalho": {
       "area": "Dashboards",
       "fatos": [
-        "Dashboard completo para explorar, com dados inventados",
+        "Dashboard completo para explorar com dados inventados",
         "Versão geral e uma por regional",
         "Nada sai sem passar pela validação"
       ],
@@ -254,7 +254,7 @@
       },
       {
         "tipo": "muda",
-        "texto": "Cada regional recebe toda semana só a parte dela, no mesmo dia, e nada sai se a validação falhar."
+        "texto": "Cada regional recebe toda semana só a parte dela no mesmo dia, e nada sai se a validação falhar."
       },
       {
         "tipo": "codigo",
@@ -311,7 +311,7 @@
         "n": 1,
         "de": 2,
         "titulo": "A conferência contra a planilha oficial",
-        "texto": "Cada valor conferido contra a planilha oficial, um a um. Nenhuma diferença."
+        "texto": "Cada valor conferido contra a planilha oficial um a um. Nenhuma diferença."
       },
       {
         "tipo": "html",
@@ -320,7 +320,7 @@
       {
         "tipo": "como",
         "itens": [
-          "Lê as mesmas tabelas do dashboard e refaz cada métrica, semana a semana.",
+          "Lê as mesmas tabelas do dashboard e refaz cada métrica semana a semana.",
           "Cruza com a planilha oficial pela chave semana, família e métrica e aponta qualquer diferença acima da tolerância.",
           "A projeção sorteia variações semanais do histórico recente, e um backtest mede se o valor real caiu dentro da faixa prevista.",
           "Testa cenários, como vender primeiro os carros parados há mais tempo."
@@ -351,8 +351,8 @@
         "itens": [
           "A variação da nota é dividida entre os carros que entraram, os que saíram e a mudança de nota das famílias.",
           "A conta fecha: a soma por loja, por praça, por diretor e por pilar dá exatamente a mesma variação.",
-          "As famílias, lojas e carros que mais puxaram a nota aparecem em ordem, com o detalhe carro a carro.",
-          "As saídas que não foram venda aparecem uma a uma, com o motivo, para serem tratadas como exceção.",
+          "As famílias, lojas e carros que mais puxaram a nota aparecem em ordem com o detalhe carro a carro.",
+          "As saídas que não foram venda aparecem uma a uma com o motivo, para serem tratadas como exceção.",
           "Antes de montar o documento, as validações conferem frescor, volume e totais. O que não passa bloqueia o relatório.",
           "Roda com um comando, também offline, e o texto é conferido contra os números: se um número do texto não está nos dados, o PDF não sai."
         ]
@@ -404,7 +404,7 @@
     },
     "historia": {
       "problema": "Na avaliação de compra, a decisão dependia da experiência de cada avaliador. Ele não tinha à mão como cada família estava vendendo nem quanto já havia em estoque.",
-      "construcao": "Um app web em Streamlit, com login próprio, que cruza a nota da família, as vendas dos últimos 90 dias e a cobertura do estoque e devolve um sinal: priorizar, observar, segurar ou neutro."
+      "construcao": "Um app web em Streamlit com login próprio que cruza a nota da família, as vendas dos últimos 90 dias e a cobertura do estoque e devolve um sinal: priorizar, observar, segurar ou neutro."
     },
     "blocos": [
       {
@@ -415,8 +415,8 @@
         "tipo": "como",
         "itens": [
           "Combina a nota da família, as vendas de 90 dias e a cobertura do estoque.",
-          "Os cortes são parâmetros, fáceis de ajustar com a área.",
-          "Cada sinal vem com o motivo, em uma frase.",
+          "Os cortes são parâmetros fáceis de ajustar com a área.",
+          "Cada sinal vem com o motivo em uma frase.",
           "Senhas guardadas em hash, nunca em texto."
         ]
       },
@@ -464,12 +464,12 @@
       "fatos": [
         "Mesma base de código, relatórios diferentes",
         "PDF e Excel com os mesmos números",
-        "Resumo que abre no celular, sem login"
+        "Resumo que abre no celular sem login"
       ],
       "principios": "A conclusão primeiro: cada relatório abre com o que pede decisão, e o detalhe carro a carro fica no Excel."
     },
     "historia": {
-      "problema": "Nem todo gestor abre o Power BI. Estoque, captação e desempenho das lojas precisavam chegar prontos, com o que pede decisão em destaque, sem alguém montar cada relatório à mão.",
+      "problema": "Nem todo gestor abre o Power BI. Estoque, captação e desempenho das lojas precisavam chegar prontos, com o que pede decisão em destaque e sem alguém montar cada relatório à mão.",
       "construcao": "Uma base de código em Python que consulta o BigQuery e gera cada relatório com pergunta, estrutura e texto próprios: estoque e giro, captação e avaliação, comparativo de lojas e um resumo da semana em HTML."
     },
     "blocos": [
@@ -486,8 +486,8 @@
         "itens": [
           "A cobertura é o estoque dividido pela venda média diária dos últimos 90 dias.",
           "As faixas de idade mostram quanto do estoque e do valor está em cada faixa, de até 30 dias a mais de 180.",
-          "Loja a loja, a cobertura é comparada com a meta, e as lojas acima dela aparecem em destaque.",
-          "Os carros acima de 180 dias aparecem um a um, com o valor que prendem.",
+          "Loja a loja, a cobertura é comparada com a meta e as lojas acima dela aparecem em destaque.",
+          "Os carros acima de 180 dias aparecem um a um com o valor que prendem.",
           "O Excel traz o estoque carro a carro, por loja, por faixa e semana a semana.",
           "Sai da mesma base de código da esteira de entrada: roda com um comando, também offline a partir da última consulta salva, e o texto é conferido contra os números. Se um número do texto não está nos dados, o PDF não sai."
         ]
@@ -533,7 +533,7 @@
         "n": 3,
         "de": 4,
         "titulo": "Comparativo de lojas",
-        "texto": "Cada loja comparada com as outras em sete indicadores, da avaliação à venda, com alerta no terço pior do grupo."
+        "texto": "Cada loja comparada com as outras em sete indicadores da avaliação à venda, com alerta no terço pior do grupo."
       },
       {
         "tipo": "como",
@@ -559,7 +559,7 @@
         "id": "resumo",
         "n": 4,
         "de": 4,
-        "titulo": "Resumo semanal em HTML, para o celular",
+        "titulo": "Resumo semanal em HTML para o celular",
         "texto": "A semana inteira em uma tela de celular, sem login e sem servidor."
       },
       {
@@ -612,7 +612,7 @@
       "area": "Automação e IA",
       "fatos": [
         "Menu com seis setores e perguntas por setor",
-        "Entrega ao time certo, só no horário de atendimento",
+        "Entrega ao time certo só no horário de atendimento",
         "Anúncios de redes sociais roteados por palavra-chave"
       ]
     },
@@ -642,7 +642,7 @@
       },
       {
         "tipo": "muda",
-        "texto": "O cliente passou a ser atendido na hora, a qualquer momento, e o vendedor recebe a conversa já sabendo o que o cliente procura. A triagem que era feita à mão saiu da rotina do time."
+        "texto": "O cliente passou a ser atendido na hora e a qualquer momento, e o vendedor recebe a conversa já sabendo o que o cliente procura. A triagem que era feita à mão saiu da rotina do time."
       },
       {
         "tipo": "codigo",
@@ -660,7 +660,7 @@
     "n": 8,
     "grupo": "CRM",
     "titulo": "Prompt de IA de ligação que convida clientes para um evento de vendas",
-    "resumo": "O prompt que escrevi para uma assistente de voz com IA, na plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
+    "resumo": "O prompt que escrevi para uma assistente de voz com IA da plataforma PitchYes, que liga para os clientes da base, convida para um evento da concessionária e só encerra com o dia da visita confirmado ou com um não respeitado.",
     "quando": "2026 · CRM e atendimento ao cliente",
     "ferramentas": [
       "PitchYes (plataforma de ligações com IA)",
@@ -678,7 +678,7 @@
       "area": "Automação e IA",
       "fatos": [
         "Painel único com os dados do evento",
-        "Quatro etapas, do \"alô\" à visita confirmada",
+        "Quatro etapas do \"alô\" à visita confirmada",
         "Objeções e regras de compliance escritas no prompt"
       ]
     },
@@ -718,7 +718,7 @@
     "n": 9,
     "grupo": "CRM",
     "titulo": "App que automatiza a montagem de eventos de vendas",
-    "resumo": "Um app de desktop que monta um evento de vendas inteiro, com time, vendedores e leads, a partir de uma lista de e-mails.",
+    "resumo": "Um app de desktop que monta um evento de vendas inteiro (time, vendedores e leads) a partir de uma lista de e-mails.",
     "quando": "Nov. 2026 · CRM e eventos de vendas",
     "ferramentas": [
       "Python",
@@ -797,12 +797,12 @@
       "area": "Dashboards",
       "fatos": [
         "Meu primeiro dashboard em Power BI",
-        "Feito por vontade própria, para me desafiar",
+        "Feito por vontade própria para me desafiar",
         "Venda por produto, loja, dia e horário"
       ]
     },
     "historia": {
-      "problema": "Toda semana a rede lançava um encarte de ofertas, mas depois ninguém sabia direito quanto ele tinha vendido, nem quais produtos, lojas e horários puxaram o resultado.",
+      "problema": "Toda semana a rede lançava um encarte de ofertas, mas depois ninguém sabia direito quanto ele tinha vendido nem quais produtos, lojas e horários puxaram o resultado.",
       "construcao": "Um dashboard em Power BI que mede a venda do encarte: total vendido, ticket médio, média de itens, ranking de produtos e venda por loja, dia da semana e horário, com filtro por loja, perfil e semana."
     },
     "blocos": [
@@ -855,7 +855,7 @@
       "fatos": [
         "Planilha montada à mão, arquivo pronto para o CRM",
         "Um arquivo por perfil de loja",
-        "Imagens buscadas sozinhas, com resumo do que falhou"
+        "Imagens buscadas sozinhas com resumo do que falhou"
       ]
     },
     "historia": {
@@ -878,7 +878,7 @@
       {
         "tipo": "como",
         "itens": [
-          "Um sistema de pontos procura, nas primeiras 20 linhas, qual delas é o cabeçalho de verdade.",
+          "Um sistema de pontos procura qual das primeiras 20 linhas é o cabeçalho de verdade.",
           "Preço vazio herda o da linha de cima quando o produto é da mesma família de código.",
           "Código curto vira código interno vendido por quilo; o resto é código de barras vendido por unidade.",
           "Cada perfil de loja (Geral, Premium ou os dois) gera o seu arquivo, com a lista de lojas certa.",
@@ -915,9 +915,9 @@
         "tipo": "como",
         "itens": [
           "Linha que já tem link é pulada, então dá para parar e retomar do mesmo ponto.",
-          "Pausar, ou a barra de espaço, segura o processo; a tecla Esc encerra a qualquer momento.",
-          "Os cliques se ajustam à resolução e à escala de cada monitor, para funcionar fora do meu computador.",
-          "Link de miniatura não entra: o item vai para a lista de falhas, com o motivo.",
+          "O botão Pausar ou a barra de espaço seguram o processo, e a tecla Esc encerra a qualquer momento.",
+          "Os cliques se ajustam à resolução e à escala de cada monitor para funcionar fora do meu computador.",
+          "Link de miniatura não entra: o item vai para a lista de falhas com o motivo.",
           "A tela mostra o arquivo atual, quantas linhas faltam e o log de cada produto."
         ]
       },
@@ -1027,7 +1027,7 @@
     "n": 13,
     "grupo": "Projetos pessoais",
     "titulo": "Robô que posta estatísticas de futebol no X",
-    "resumo": "Um robô que lê as chances do meu time na tabela e posta sozinho, duas vezes por dia, só quando algo muda.",
+    "resumo": "Um robô que lê as chances do meu time na tabela e posta sozinho duas vezes por dia, só quando algo muda.",
     "quando": "Dez. 2025 · projeto pessoal",
     "ferramentas": [
       "Python",
