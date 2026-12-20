@@ -10635,3 +10635,22 @@ html.tbc-preso body {
 .home .hero .stats dd {
   max-width: 24em;
 }
+.pvolta {
+  margin: 0;
+}
+.pvolta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soft);
+  text-decoration: none;
+}
+.pvolta a::before {
+  content: '←';
+}
+.pvolta a:hover {
+  color: var(--accent);
+}

@@ -45,6 +45,9 @@ def navegacao(anterior, proximo):
     return '<nav class="pg" aria-label="Sequência do portfólio">' + lado("pgp", "Anterior", anterior) + lado("pgn", "Próximo", proximo) + "</nav>"
 
 
+VOLTAR = '<p class="pvolta"><a href="#/projetos" data-volta>Voltar</a></p>'
+
+
 def fim_do_projeto():
     return f'<p class="flagend">{bandeira()}<span>Bandeirada! Você chegou ao fim deste projeto.</span></p>'
 
@@ -116,6 +119,7 @@ def pagina_projeto(p, anterior, proximo):
     github = f'<p class="cta"><a class="btn ghost" href="{p["github"]}" rel="noopener">Ver no GitHub</a></p>' if p.get("github") else ""
     return (
         f'<article class="ppage page" data-route="{p["rota"]}" hidden aria-labelledby="h-{p["id"]}">\n'
+        f"  {VOLTAR}\n"
         f'  <p class="crumb step"><span>{p["grupo"]}</span><span aria-hidden="true">·</span><span>Projeto {p["n"]} de {TOTAL}</span></p>\n'
         f"  {cabecalho_projeto(p)}\n"
         f"  {historia(p)}{blocos}{github}\n  \n"
