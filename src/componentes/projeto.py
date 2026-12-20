@@ -72,7 +72,7 @@ def bloco_muda(b, p):
 def bloco_codigo(b, p):
     """Abas com os arquivos de código, lidos de conteudo/projetos/<id>/codigo/."""
     arquivos = [(nome, ler("conteudo", "projetos", p["id"], "codigo", nome)) for nome in b["arquivos"]]
-    nota = b.get("nota", "Trechos adaptados do projeto, com nomes de tabelas e campos genéricos.")
+    nota = b.get("nota", "Trechos adaptados do projeto com nomes de tabelas e campos genéricos.")
     return f'<section class="blk rv"><h2>O código</h2><p class="dl">{nota}</p>{visualizador(b["vid"], arquivos)}</section>'
 
 

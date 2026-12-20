@@ -26,9 +26,9 @@ def inicio(projetos, nav):
     cartoes = "".join(cartao_vitrine(p, k, len(escolhidos)) for k, p in enumerate(escolhidos, 1))
     vitrine = (
         '<section class="page sec" id="vitrine" aria-labelledby="h-vit"><div class="sech"><h2 id="h-vit">Principais projetos</h2>'
-        f'<p class="dl">Os que mais mostram o meu trabalho. Clique para abrir, ou veja todos em Projetos.</p></div>'
+        f'<p class="dl">Os que mais mostram o meu trabalho. Clique para abrir ou veja todos em Projetos.</p></div>'
         '<div class="oca" id="oca"><div class="ogrid oca-t" id="oca-t" tabindex="0" role="group" aria-roledescription="carrossel" '
-        f'aria-label="Principais projetos, passam sozinhos">{cartoes}</div>'
+        f'aria-label="Principais projetos que passam sozinhos">{cartoes}</div>'
         f'<div class="oca-ctl"><button type="button" class="oca-b" id="oca-pv" aria-label="Projeto anterior">{SETA_ESQ}</button>'
         '<div class="oca-dots" id="oca-dots" role="group" aria-label="Escolher a posição do carrossel"></div>'
         f'<button type="button" class="oca-b" id="oca-nx" aria-label="Próximo projeto">{SETA_DIR}</button></div></div></section>'
