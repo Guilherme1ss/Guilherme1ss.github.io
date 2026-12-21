@@ -45,6 +45,24 @@ def navegacao(anterior, proximo):
     return '<nav class="pg" aria-label="Sequência do portfólio">' + lado("pgp", "Anterior", anterior) + lado("pgn", "Próximo", proximo) + "</nav>"
 
 
+def trilha(*partes):
+    """Trilha clicável do topo das subpáginas. Cada parte é (rota, texto); a última é a página atual e não leva a nada."""
+    itens = "".join(f'<li><a href="#/{rota}">{texto}</a></li>' for rota, texto in partes[:-1])
+    itens += f'<li><span aria-current="page">{partes[-1][1]}</span></li>'
+    return f'<nav class="trilha" aria-label="Você está aqui"><ol>{itens}</ol></nav>'
+
+
+def topo(titulo, voltar=True):
+    """Linha do topo de uma subpágina: botão Voltar (nas páginas de projeto) e a trilha a partir do Início."""
+    botao = '<a class="pvolta" href="#/projetos" data-volta>Voltar</a>' if voltar else ""
+    return f'<div class="ptopo">{botao}{trilha(("", "Início"), ("projetos", "Projetos"), (None, titulo))}</div>'
+
+
+def topo_simples(texto):
+    """Linha do topo das páginas do menu (Sobre mim, Projetos, Contato): Início / página."""
+    return f'<div class="ptopo">{trilha(("", "Início"), (None, texto))}</div>'
+
+
 def fim_do_projeto():
     return f'<p class="flagend">{bandeira()}<span>Bandeirada! Você chegou ao fim deste projeto.</span></p>'
 
@@ -116,6 +134,7 @@ def pagina_projeto(p, anterior, proximo):
     github = f'<p class="cta"><a class="btn ghost" href="{p["github"]}" rel="noopener">Ver no GitHub</a></p>' if p.get("github") else ""
     return (
         f'<article class="ppage page" data-route="{p["rota"]}" hidden aria-labelledby="h-{p["id"]}">\n'
+        f"  {topo(p['titulo'])}\n"
         f'  <p class="crumb step"><span>{p["grupo"]}</span><span aria-hidden="true">·</span><span>Projeto {p["n"]} de {TOTAL}</span></p>\n'
         f"  {cabecalho_projeto(p)}\n"
         f"  {historia(p)}{blocos}{github}\n  \n"
