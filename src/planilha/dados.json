@@ -44,17 +44,17 @@
           "c": 2,
           "k": "h1",
           "v": {
-            "pt": "Transformo dados em decisões e rotinas automáticas.",
-            "en": "I turn data into decisions and automated routines."
+            "pt": "Transformo dados em análises, rotinas e decisões que geram resultado.",
+            "en": "I turn data into analyses, routines and decisions that deliver results."
           },
           "cs": 8,
           "hl": {
-            "pt": "decisões e rotinas automáticas",
-            "en": "decisions and automated routines"
+            "pt": "geram resultado",
+            "en": "deliver results"
           },
           "f": {
-            "pt": "=CONCATENAR(\"Transformo dados em \";Destaque)",
-            "en": "=CONCAT(\"I turn data into \",Highlight)"
+            "pt": "=CONCATENAR(\"Transformo dados em análises, rotinas e decisões que \";Destaque)",
+            "en": "=CONCAT(\"I turn data into analyses, routines and decisions that \",Highlight)"
           }
         },
         {
