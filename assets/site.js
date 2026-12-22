@@ -7592,7 +7592,8 @@ document.addEventListener('route', (e) => {
     barra.hidden = travada || sobra() <= 0;
     if (barra.hidden) return;
     const tela = barra.clientHeight;
-    altura = Math.max(48, (tela * tela) / raiz.scrollHeight);
+    /* metade do tamanho proporcional, para a linha ficar curta */
+    altura = Math.max(32, (tela * tela) / raiz.scrollHeight / 2);
     puxador.style.height = altura + 'px';
     puxador.style.transform = `translateY(${(scrollY / sobra()) * (tela - altura)}px)`;
   };
