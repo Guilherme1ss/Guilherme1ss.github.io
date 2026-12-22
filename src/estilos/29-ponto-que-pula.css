@@ -34,6 +34,7 @@
   justify-content: center;
   font-style: normal;
   letter-spacing: 0;
+  transform-origin: 50% 62%;
   opacity: 0.6;
 }
 .home .hero h1 .hwc i[hidden] {

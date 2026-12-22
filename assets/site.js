@@ -4269,15 +4269,18 @@ if ($('#col-i')) {
     esperando = false;
 
   /* Palavra cifrada: o texto real continua no lugar (não muda a largura nem o que o leitor de tela
-     lê), só recortado; os símbolos ficam por cima, um em cada letra. Eles seguem a altura e a
-     largura da letra, para a palavra manter o desenho e o ponto pousar rente a ela. */
-  const ALTOS = [...'#$&?§€£¥ΔΣ¶ß'],
-    BAIXOS = [...'≈≠±×÷«»πøµ¢'],
-    FINOS = [...'!|/()[]{}¡'],
-    CURTOS = [...'~:;*+‹›'],
+     lê), só recortado; os símbolos ficam por cima, um em cada letra. Símbolo mais largo que a letra
+     encolhe para caber, e letra estreita só recebe símbolo estreito. */
+  const LARGOS = [...'!@#$%&*?'],
+    FINOS = [...'!*?'],
     cifras = new Map();
   const embaralhar = (c) =>
-    c.letras.forEach((l) => (l.el.dataset.s = l.de[Math.floor(Math.random() * l.de.length)]));
+    c.letras.forEach((l) => {
+      const s = l.de[Math.floor(Math.random() * l.de.length)];
+      l.el.dataset.s = s;
+      const cabe = Math.min(1, (l.larg * 1.05) / c.medidas[s]);
+      l.el.style.transform = `scale(${l.de === FINOS ? Math.max(0.8, cabe) : cabe})`;
+    });
   let trocou = 0;
   const trocar = () => {
     const t = performance.now();
@@ -4291,7 +4294,12 @@ if ($('#col-i')) {
       real = document.createElement('span'),
       capa = document.createElement('span'),
       f = fs(),
+      est = getComputedStyle(w),
+      lapis = document.createElement('canvas').getContext('2d'),
+      medidas = {},
       faixa = document.createRange();
+    lapis.font = `${est.fontWeight} ${est.fontSize} ${est.fontFamily}`;
+    LARGOS.forEach((s) => (medidas[s] = lapis.measureText(s).width));
     real.className = 'hwr';
     real.textContent = texto;
     capa.className = 'hwc';
@@ -4302,14 +4310,13 @@ if ($('#col-i')) {
       faixa.setStart(real.firstChild, i);
       faixa.setEnd(real.firstChild, i + 1);
       const r = faixa.getBoundingClientRect(),
-        el = document.createElement('i'),
-        fina = r.width < f * 0.42;
+        el = document.createElement('i');
       el.style.left = r.left - r0.left + 'px';
       el.style.width = r.width + 'px';
-      return { el, fim: r.right - r0.left, de: ALTA.test(ch) ? (fina ? FINOS : ALTOS) : fina ? CURTOS : BAIXOS };
+      return { el, larg: r.width, fim: r.right - r0.left, de: r.width < f * 0.42 ? FINOS : LARGOS };
     });
     capa.append(...letras.map((l) => l.el));
-    const c = { texto, real, letras, larg: r0.width };
+    const c = { texto, real, letras, medidas, larg: r0.width };
     embaralhar(c);
     if (!cifras.size) G.ticker.add(trocar);
     cifras.set(w, c);
@@ -4379,9 +4386,9 @@ if ($('#col-i')) {
     const r = dot.getBoundingClientRect();
     return { cx: r.left + r.width / 2, top: r.top };
   };
-  const spot = (w, b0, f) => {
+  const spot = (w, b0, f, cifrada) => {
     const r = w.getBoundingClientRect(),
-      alta = ALTA.test(w.textContent);
+      alta = cifrada || ALTA.test(w.textContent);
     return { x: r.left + r.width / 2 - b0.cx, y: r.top - b0.top - f * (alta ? 0.74 : 0.56) };
   };
 
@@ -4414,7 +4421,7 @@ if ($('#col-i')) {
       f = fs(),
       b0 = base();
     if (ws.length < 2) return;
-    const pts = ws.map((w) => spot(w, b0, f));
+    const pts = ws.map((w) => spot(w, b0, f, true));
     pts.push({ x: 0, y: 0 });
     ws.forEach(cifrar);
     G.set(dot, { x: pts[0].x });
