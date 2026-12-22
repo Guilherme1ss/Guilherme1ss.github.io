@@ -4242,8 +4242,9 @@ if ($('#col-i')) {
     });
 }
 /* Início: o ponto final do título pula palavra por palavra até o lugar dele toda vez que o
-   Início abre, e cada palavra reage quando é tocada. Roda mesmo com "reduzir movimento" ligado
-   no sistema (pedido do Guilherme, 17/12/2026). Usa GSAP e SplitText (assets/bibliotecas).
+   Início abre, e cada palavra reage quando é tocada. As palavras começam cifradas, com símbolos
+   no lugar das letras, e cada uma é descriptografada quando o ponto pousa nela. Roda mesmo com "reduzir
+   movimento" ligado no sistema (pedido do Guilherme, 17/12/2026). Usa GSAP e SplitText (assets/bibliotecas).
    O título tem data-noi18n: a tradução dele é feita aqui, porque o SplitText separa as palavras. */
 (() => {
   const h1 = $('#h-home'),
@@ -4264,11 +4265,38 @@ if ($('#col-i')) {
   }
   let split = null,
     intro = null,
-    hop = null;
+    hop = null,
+    esperando = false;
+
+  /* os símbolos vêm de scripts/comum/titulo-cifrado.js, que já rodou junto com o título */
+  const { cifrar, revelar, abrir, abrirTudo } = window.__cifra;
+  const decifrar = (tl, w, at) => {
+    const p = { k: 0 };
+    tl.to(
+      p,
+      {
+        k: 1,
+        duration: 0.36,
+        ease: 'none',
+        onStart: () => cifrar(w),
+        onUpdate: () => revelar(w, p.k),
+        onComplete: () => abrir(w),
+      },
+      at
+    );
+  };
+  /* antes de o ponto entrar: ele escondido e o título inteiro cifrado */
+  const esconder = () => {
+    if (!split || split.words.length < 2) return;
+    esperando = true;
+    G.set(ball, { opacity: 0 });
+    split.words.forEach(cifrar);
+  };
 
   const reset = () => {
     [intro, hop].forEach((t) => t && t.kill());
     intro = hop = null;
+    abrirTudo();
     if (!vivo) return;
     G.set([dot, ball], { clearProps: 'transform,opacity' });
     if (split) G.set(split.words, { clearProps: 'transform' });
@@ -4281,17 +4309,19 @@ if ($('#col-i')) {
     hl.textContent = tr(pt[1]);
     split = vivo ? S.create([hpt, hl], { type: 'words', wordsClass: 'hw', tag: 'span' }) : null;
     if (tocando) go();
+    else if (esperando) esconder();
   };
 
   /* lugar de pouso em cima de cada palavra, medido a partir do lugar do ponto */
+  const ALTA = /[A-ZÀ-Ýbdfhiklt0-9áàâãéêíóôõú]/;
   const fs = () => parseFloat(getComputedStyle(h1).fontSize);
   const base = () => {
     const r = dot.getBoundingClientRect();
     return { cx: r.left + r.width / 2, top: r.top };
   };
-  const spot = (w, b0, f) => {
+  const spot = (w, b0, f, cifrada) => {
     const r = w.getBoundingClientRect(),
-      alta = /[A-ZÀ-Ýbdfhiklt0-9áàâãéêíóôõú]/.test(w.textContent);
+      alta = cifrada || ALTA.test(w.textContent);
     return { x: r.left + r.width / 2 - b0.cx, y: r.top - b0.top - f * (alta ? 0.74 : 0.56) };
   };
 
@@ -4319,23 +4349,29 @@ if ($('#col-i')) {
   const play = () => {
     if (!vivo || h1.offsetParent === null || !split) return;
     reset();
+    esperando = false;
     const ws = split.words,
       f = fs(),
       b0 = base();
     if (ws.length < 2) return;
-    const pts = ws.map((w) => spot(w, b0, f));
+    const pts = ws.map((w) => spot(w, b0, f, true));
     pts.push({ x: 0, y: 0 });
+    ws.forEach(cifrar);
     G.set(dot, { x: pts[0].x });
     G.set(ball, { y: pts[0].y - f * 1.6, opacity: 0, transformOrigin: '50% 85%' });
-    const tl = (intro = G.timeline({ delay: 0.35, onComplete: () => (intro = null) }));
+    const tl = (intro = G.timeline({ delay: 0.1, onComplete: () => (intro = null) }));
     tl.to(ball, { opacity: 1, duration: 0.3, ease: 'none' }, 0)
       .to(ball, { y: pts[0].y, duration: 0.5, ease: 'power2.in' }, 0);
     let at = pouso(tl, 0.5, f, ws[0]);
-    for (let i = 1; i < pts.length; i++) at = pulo(tl, pts[i - 1], pts[i], at, f, ws[i]);
+    decifrar(tl, ws[0], at);
+    for (let i = 1; i < pts.length; i++) {
+      at = pulo(tl, pts[i - 1], pts[i], at, f, ws[i]);
+      if (ws[i]) decifrar(tl, ws[i], at);
+    }
     tl.to(ball, { scaleX: 1.12, scaleY: 0.9, duration: 0.12, ease: 'sine.inOut', yoyo: true, repeat: 1 }, at + 0.3);
   };
 
-  /* toque numa palavra: o ponto vai até ela, a palavra pula, e o ponto volta para o lugar */
+  /* toque numa palavra: o ponto vai até ela, a palavra pula e se decifra de novo, e o ponto volta para o lugar */
   const toque = (w) => {
     if (intro) intro.progress(1);
     if (hop) hop.progress(1);
@@ -4346,6 +4382,7 @@ if ($('#col-i')) {
       tl = (hop = G.timeline({ onComplete: () => (hop = null) }));
     G.set(ball, { transformOrigin: '50% 85%' });
     const at = pulo(tl, casa, p, 0, f, null);
+    decifrar(tl, w, at);
     tl.to(w, { y: -f * 0.2, duration: 0.2, ease: 'power2.out' }, at + 0.04)
       .to(w, { y: 0, duration: 0.55, ease: 'bounce.out' }, at + 0.24)
       .to(w, { rotation: -4, duration: 0.1, ease: 'sine.out', yoyo: true, repeat: 1 }, at + 0.04);
@@ -4407,15 +4444,16 @@ if ($('#col-i')) {
          espaços entre as palavras separadas. Por isso o título é separado de novo, já visível. */
       void h1.offsetWidth;
       render();
+      esconder();
       go();
     } else if (rota !== '') {
-      armado = false;
+      armado = esperando = false;
       reset();
     }
   });
   if (h1.offsetParent !== null) {
     armado = true;
-    if (split && split.words.length >= 2) G.set(ball, { opacity: 0 });
+    esconder();
   }
 })();
 /* Números do Início: contam a partir do 0 toda vez que o Início abre, mas só quando aparecem

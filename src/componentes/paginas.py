@@ -36,6 +36,8 @@ def inicio(projetos, nav):
     return (
         '<div data-route="" class="home">\n  '
         + ler("conteudo", "paginas", "inicio-abertura.html")
+        .replace("<h1 ", "<script>document.documentElement.classList.add('cifrando')</script><h1 ", 1)
+        .replace("</h1>", "</h1><script>" + ler("scripts", "comum", "titulo-cifrado.js") + "</script>", 1)
         + "\n  "
         + vitrine
         + f'\n  <div class="page homepg">{navegacao(*nav)}</div>\n</div>'

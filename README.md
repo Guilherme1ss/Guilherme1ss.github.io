@@ -33,7 +33,7 @@ src/
 ├── scripts/
 │   ├── site/             JS que compartilha funções ($, fmt, onSize...) num mesmo escopo
 │   ├── avulsos/          JS independente (chatbot, carrossel, referências...)
-│   ├── comum/            JS usado pelo site e pela página 404 (e acompanhamento.js, usado nas três páginas)
+│   ├── comum/            JS usado pelo site e pela página 404 (acompanhamento.js, usado nas três páginas; titulo-cifrado.js, embutido junto do título do Início)
 │   ├── powerbi/          o motor que desenha os dashboards ao vivo
 │   └── i18n.js           troca PT/EN usando i18n/en.json
 ├── dados/                dados inventados dos dashboards e do resumo semanal
