@@ -4269,10 +4269,11 @@ if ($('#col-i')) {
     esperando = false;
 
   /* Palavra cifrada: o texto real continua no lugar (não muda a largura nem o que o leitor de tela
-     lê), só recortado; os símbolos ficam por cima, um em cada letra. Símbolo mais largo que a letra
+     lê), só recortado; os símbolos ficam por cima, um em cada letra. Há poucas letras no meio, para o
+     texto continuar parecendo cifrado e não uma palavra errada. Símbolo mais largo que a letra
      encolhe para caber, e letra estreita só recebe símbolo estreito. */
-  const LARGOS = [...'!@#$%&*?'],
-    FINOS = [...'!*?'],
+  const LARGOS = [...'!@#$%&*?{}[]()<>/\\=+XKZRkxz'],
+    FINOS = [...'!*?{}[]()/\\'],
     cifras = new Map();
   const embaralhar = (c) =>
     c.letras.forEach((l) => {
