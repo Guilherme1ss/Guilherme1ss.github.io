@@ -43,3 +43,7 @@
 .home .hero h1 .hwc i::before {
   content: attr(data-s);
 }
+/* entre o título chegar e o script logo depois dele rodar, o texto legível não aparece */
+.cifrando #h-home {
+  visibility: hidden;
+}

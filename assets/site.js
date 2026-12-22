@@ -4243,8 +4243,8 @@ if ($('#col-i')) {
 }
 /* Início: o ponto final do título pula palavra por palavra até o lugar dele toda vez que o
    Início abre, e cada palavra reage quando é tocada. As palavras começam cifradas, com símbolos
-   no lugar das letras, e cada uma é descriptografada quando o ponto pousa nela. Roda mesmo com "reduzir movimento" ligado
-   no sistema (pedido do Guilherme, 17/12/2026). Usa GSAP e SplitText (assets/bibliotecas).
+   no lugar das letras, e cada uma é descriptografada quando o ponto pousa nela. Roda mesmo com "reduzir
+   movimento" ligado no sistema (pedido do Guilherme, 17/12/2026). Usa GSAP e SplitText (assets/bibliotecas).
    O título tem data-noi18n: a tradução dele é feita aqui, porque o SplitText separa as palavras. */
 (() => {
   const h1 = $('#h-home'),
@@ -4268,76 +4268,8 @@ if ($('#col-i')) {
     hop = null,
     esperando = false;
 
-  /* Palavra cifrada: o texto real continua no lugar (não muda a largura nem o que o leitor de tela
-     lê), só recortado; os símbolos ficam por cima, um em cada letra. Há poucas letras no meio, para o
-     texto continuar parecendo cifrado e não uma palavra errada. Símbolo mais largo que a letra
-     encolhe para caber, e letra estreita só recebe símbolo estreito. */
-  const LARGOS = [...'!@#$%&*?{}[]()<>/\\=+XKZRkxz'],
-    FINOS = [...'!*?{}[]()/\\'],
-    cifras = new Map();
-  const embaralhar = (c) =>
-    c.letras.forEach((l) => {
-      const s = l.de[Math.floor(Math.random() * l.de.length)];
-      l.el.dataset.s = s;
-      const cabe = Math.min(1, (l.larg * 1.05) / c.medidas[s]);
-      l.el.style.transform = `scale(${l.de === FINOS ? Math.max(0.8, cabe) : cabe})`;
-    });
-  let trocou = 0;
-  const trocar = () => {
-    const t = performance.now();
-    if (t - trocou < 55) return;
-    trocou = t;
-    cifras.forEach(embaralhar);
-  };
-  const cifrar = (w) => {
-    if (cifras.has(w)) return;
-    const texto = w.textContent,
-      real = document.createElement('span'),
-      capa = document.createElement('span'),
-      f = fs(),
-      est = getComputedStyle(w),
-      lapis = document.createElement('canvas').getContext('2d'),
-      medidas = {},
-      faixa = document.createRange();
-    lapis.font = `${est.fontWeight} ${est.fontSize} ${est.fontFamily}`;
-    LARGOS.forEach((s) => (medidas[s] = lapis.measureText(s).width));
-    real.className = 'hwr';
-    real.textContent = texto;
-    capa.className = 'hwc';
-    capa.setAttribute('aria-hidden', 'true');
-    w.replaceChildren(real, capa);
-    const r0 = real.getBoundingClientRect();
-    const letras = [...texto].map((ch, i) => {
-      faixa.setStart(real.firstChild, i);
-      faixa.setEnd(real.firstChild, i + 1);
-      const r = faixa.getBoundingClientRect(),
-        el = document.createElement('i');
-      el.style.left = r.left - r0.left + 'px';
-      el.style.width = r.width + 'px';
-      return { el, larg: r.width, fim: r.right - r0.left, de: r.width < f * 0.42 ? FINOS : LARGOS };
-    });
-    capa.append(...letras.map((l) => l.el));
-    const c = { texto, real, letras, medidas, larg: r0.width };
-    embaralhar(c);
-    if (!cifras.size) G.ticker.add(trocar);
-    cifras.set(w, c);
-    revelar(w, 0);
-  };
-  /* k vai de 0 (tudo cifrado) a 1 (tudo legível), da esquerda para a direita */
-  const revelar = (w, k) => {
-    const c = cifras.get(w);
-    if (!c) return;
-    const n = Math.floor(k * c.letras.length);
-    c.letras.forEach((l, i) => (l.el.hidden = i < n));
-    c.real.style.clipPath = n ? `inset(-0.3em ${c.larg - c.letras[n - 1].fim}px -0.3em -0.3em)` : 'inset(0 100% 0 0)';
-  };
-  const abrir = (w) => {
-    const c = cifras.get(w);
-    if (!c) return;
-    cifras.delete(w);
-    w.textContent = c.texto;
-    if (!cifras.size) G.ticker.remove(trocar);
-  };
+  /* os símbolos vêm de scripts/comum/titulo-cifrado.js, que já rodou junto com o título */
+  const { cifrar, revelar, abrir, abrirTudo } = window.__cifra;
   const decifrar = (tl, w, at) => {
     const p = { k: 0 };
     tl.to(
@@ -4364,8 +4296,8 @@ if ($('#col-i')) {
   const reset = () => {
     [intro, hop].forEach((t) => t && t.kill());
     intro = hop = null;
+    abrirTudo();
     if (!vivo) return;
-    [...cifras.keys()].forEach(abrir);
     G.set([dot, ball], { clearProps: 'transform,opacity' });
     if (split) G.set(split.words, { clearProps: 'transform' });
   };
@@ -4427,7 +4359,7 @@ if ($('#col-i')) {
     ws.forEach(cifrar);
     G.set(dot, { x: pts[0].x });
     G.set(ball, { y: pts[0].y - f * 1.6, opacity: 0, transformOrigin: '50% 85%' });
-    const tl = (intro = G.timeline({ delay: 0.35, onComplete: () => (intro = null) }));
+    const tl = (intro = G.timeline({ delay: 0.1, onComplete: () => (intro = null) }));
     tl.to(ball, { opacity: 1, duration: 0.3, ease: 'none' }, 0)
       .to(ball, { y: pts[0].y, duration: 0.5, ease: 'power2.in' }, 0);
     let at = pouso(tl, 0.5, f, ws[0]);
