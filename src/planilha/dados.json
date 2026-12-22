@@ -44,17 +44,17 @@
           "c": 2,
           "k": "h1",
           "v": {
-            "pt": "Transformo dados de estoque em decisões de compra e venda.",
-            "en": "I turn stock data into buying and selling decisions."
+            "pt": "Transformo dados em decisões e rotinas automáticas.",
+            "en": "I turn data into decisions and automated routines."
           },
           "cs": 8,
           "hl": {
-            "pt": "decisões de compra e venda",
-            "en": "buying and selling decisions"
+            "pt": "decisões e rotinas automáticas",
+            "en": "decisions and automated routines"
           },
           "f": {
-            "pt": "=CONCATENAR(\"Transformo dados de estoque em \";Destaque)",
-            "en": "=CONCAT(\"I turn stock data into \",Highlight)"
+            "pt": "=CONCATENAR(\"Transformo dados em \";Destaque)",
+            "en": "=CONCAT(\"I turn data into \",Highlight)"
           }
         },
         {
@@ -62,8 +62,8 @@
           "c": 2,
           "k": "t",
           "v": {
-            "pt": "Faço dashboards, consultas e automações que mostram a uma rede de concessionárias o que comprar, o que segurar e o que vender no estoque de seminovos.",
-            "en": "I build dashboards, queries and automations that show a dealership network what to buy, what to hold and what to sell in its used-car stock."
+            "pt": "Faço dashboards, consultas e automações que mostram onde agir e tiram o trabalho manual do caminho.",
+            "en": "I build dashboards, queries and automations that show where to act and take manual work out of the way."
           },
           "cs": 8,
           "cls": "big"
