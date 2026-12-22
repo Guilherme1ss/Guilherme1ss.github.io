@@ -21,9 +21,30 @@
   border-width: 2px;
   background-color: #d92d22;
 }
+/* A barra da página só aparece durante a rolagem ou com o mouse na borda (classe posta pelo 19-barra-some.js).
+   As caixas com rolagem própria continuam com a barra visível, para dar para perceber que rolam. */
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: transparent padding-box;
+}
+html.rolando::-webkit-scrollbar-thumb,
+body.rolando::-webkit-scrollbar-thumb {
+  background: var(--rule) padding-box;
+}
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: var(--accent) padding-box;
+}
+html::-webkit-scrollbar-thumb:active,
+body::-webkit-scrollbar-thumb:active {
+  background: #d92d22 padding-box;
+}
 /* O Firefox não tem esses pseudo-elementos. O scrollbar-color fica só para ele, porque no Chrome anularia o desenho acima. */
 @supports not selector(::-webkit-scrollbar) {
   html {
+    scrollbar-color: transparent var(--bg);
+  }
+  html.rolando {
     scrollbar-color: var(--rule) var(--bg);
   }
 }
