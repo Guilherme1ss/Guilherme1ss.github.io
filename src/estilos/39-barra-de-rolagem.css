@@ -1,7 +1,7 @@
-/* Barra de rolagem própria. No Chrome, Edge e Safari o desenho vem dos pseudo-elementos ::-webkit-scrollbar. */
+/* Barra nativa, fina: vale para as caixas com rolagem própria e para a página sem o 19-barra-animada.js (celular). */
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
@@ -9,42 +9,64 @@
 }
 ::-webkit-scrollbar-thumb {
   min-height: 48px;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
   border-radius: 999px;
   background: var(--rule) padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  border-width: 2px;
   background-color: var(--accent);
-}
-::-webkit-scrollbar-thumb:active {
-  border-width: 2px;
-  background-color: #d92d22;
-}
-/* A barra da página só aparece durante a rolagem ou com o mouse na borda (classe posta pelo 19-barra-some.js).
-   As caixas com rolagem própria continuam com a barra visível, para dar para perceber que rolam. */
-html::-webkit-scrollbar-thumb,
-body::-webkit-scrollbar-thumb {
-  background: transparent padding-box;
-}
-html.rolando::-webkit-scrollbar-thumb,
-body.rolando::-webkit-scrollbar-thumb {
-  background: var(--rule) padding-box;
-}
-html::-webkit-scrollbar-thumb:hover,
-body::-webkit-scrollbar-thumb:hover {
-  background: var(--accent) padding-box;
-}
-html::-webkit-scrollbar-thumb:active,
-body::-webkit-scrollbar-thumb:active {
-  background: #d92d22 padding-box;
 }
 /* O Firefox não tem esses pseudo-elementos. O scrollbar-color fica só para ele, porque no Chrome anularia o desenho acima. */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: transparent var(--bg);
-  }
-  html.rolando {
     scrollbar-color: var(--rule) var(--bg);
   }
+}
+/* Com mouse, a barra da página é desenhada pelo 19-barra-animada.js, porque a nativa não aceita animação.
+   Some encolhendo ("implode") e aparece crescendo. */
+html.barra-propria {
+  scrollbar-width: none;
+}
+.barra {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  width: 12px;
+  touch-action: none;
+}
+.barra i {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 4px;
+  border-radius: 999px;
+}
+.barra i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #596069;
+  opacity: 0;
+  transform: scale(0, 0.2);
+  /* saindo: incha um pouco e fecha para o centro */
+  transition:
+    transform 0.35s cubic-bezier(0.55, -0.6, 0.75, 0.2),
+    opacity 0.35s ease-in,
+    background-color 0.15s;
+}
+.barra.visivel i::before {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1),
+    opacity 0.2s ease-out,
+    background-color 0.15s;
+}
+.barra:hover i::before,
+.barra.arrastando i::before {
+  background: var(--accent);
+  transform: scaleX(1.5);
 }
