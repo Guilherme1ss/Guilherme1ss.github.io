@@ -15,3 +15,5 @@
 15-menu-do-celular.js
 16-musica-da-abertura-pos-creditos.js
 17-tamanho-do-titulo-pos-creditos.js
+18-rolagem-suave.js
+19-barra-animada.js
