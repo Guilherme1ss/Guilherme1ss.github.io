@@ -10379,6 +10379,34 @@ html.tbc-preso body {
 .home .hero h1 .hl {
   white-space: pre-wrap;
 }
+/* palavra cifrada: o texto real recortado (.hwr) e, por cima, um símbolo por letra (.hwc) */
+.home .hero h1 .hw {
+  position: relative;
+}
+.home .hero h1 .hwr {
+  display: inline-block;
+}
+.home .hero h1 .hwc {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.home .hero h1 .hwc i {
+  position: absolute;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  font-style: normal;
+  letter-spacing: 0;
+  opacity: 0.6;
+}
+.home .hero h1 .hwc i[hidden] {
+  display: none;
+}
+.home .hero h1 .hwc i::before {
+  content: attr(data-s);
+}
 /* Números do Início contando: largura fixa por dígito */
 .stats dt b {
   font-variant-numeric: tabular-nums;
