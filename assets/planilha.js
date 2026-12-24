@@ -1,3 +1,31 @@
+/* e-mail e WhatsApp escondidos dos robôs que varrem o HTML e o repositório.
+   Eles ficam embaralhados (texto invertido em base64) e só viram link quando alguém de verdade mexe na página:
+   mouse, toque, rolagem ou teclado. Para gerar um código novo: python3 src/build.py --esconder "texto".
+   data-gf-link = endereço do link, data-gf-texto = texto que aparece. O modo planilha escuta o evento "contatos". */
+(() => {
+  const ler = (s) => [...atob(s)].reverse().join('');
+  const SINAIS = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'click'];
+  let pos = null;
+  const abrir = (e) => {
+    if (!e.isTrusted) return;
+    if (e.type === 'pointermove') {
+      /* o navegador manda um movimento falso quando a página carrega: só vale se o mouse mudar de lugar */
+      const p = e.clientX + ',' + e.clientY;
+      if (pos === null || pos === p) return void (pos = p);
+    }
+    SINAIS.forEach((n) => removeEventListener(n, abrir, true));
+    document.querySelectorAll('[data-gf-link]').forEach((a) => {
+      a.href = ler(a.dataset.gfLink);
+      a.removeAttribute('data-gf-link');
+    });
+    document.querySelectorAll('[data-gf-texto]').forEach((t) => {
+      t.textContent = ler(t.dataset.gfTexto);
+      t.removeAttribute('data-gf-texto');
+    });
+    document.dispatchEvent(new CustomEvent('contatos', { detail: ler }));
+  };
+  SINAIS.forEach((n) => addEventListener(n, abrir, { capture: true, passive: true }));
+})();
 {
   const D = JSON.parse(document.getElementById('dados').textContent);
   const SH = D.sheets,
@@ -341,7 +369,7 @@
       case 'td':
         return (
           (c.dot ? '<i class="dot" style="background:' + c.dot + '"></i>' : '') +
-          '<span>' +
+          (c.cod ? '<span data-gf-texto="' + c.cod + '">' : '<span>') +
           esc(v) +
           (c.sub ? '<small class="sub">' + esc(tr(c.sub)) + '</small>' : '') +
           '</span>'
@@ -356,6 +384,7 @@
           '<a href="' +
           esc(h) +
           '"' +
+          (c.cod ? ' data-gf-link="' + c.cod + '"' : '') +
           ex +
           '>' +
           esc(v) +
@@ -1223,11 +1252,29 @@
   const ico = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic">' + IC[k] + '</svg>';
   const RT = ['file', 'home', 'form', 'view', 'help'];
   const CONT = [
-    ['mail', 'E-mail', 'mailto:guilherme.ferreira1ss@gmail.com'],
-    ['wa', 'WhatsApp', 'https://wa.me/5571997140258'],
+    ['mail', 'E-mail', '#contato', 'bW9jLmxpYW1nQHNzMWFyaWVycmVmLmVtcmVobGl1ZzpvdGxpYW0='],
+    ['wa', 'WhatsApp', '#contato', 'ODUyMDQxNzk5MTc1NS9lbS5hdy8vOnNwdHRo'],
     ['li', 'LinkedIn', 'https://www.linkedin.com/in/guilherme-ferreira-0a38aa113'],
     ['gh', 'GitHub', 'https://github.com/Guilherme1ss'],
   ];
+  /* contatos escondidos dos robôs (scripts/comum/contatos.js): depois do primeiro gesto da pessoa,
+     os valores de verdade entram nos dados, para as próximas vezes que a planilha for desenhada */
+  document.addEventListener('contatos', (e) => {
+    CONT.forEach((c) => {
+      if (c[3]) c[2] = e.detail(c.pop());
+    });
+    SH.forEach((s) =>
+      s.cells.forEach((c) => {
+        if (!c.cod) return;
+        const v = e.detail(c.cod);
+        delete c.cod;
+        if (c.k === 'a') {
+          c.href = v;
+          c.f = { pt: '=HIPERLINK("' + v + '")', en: '=HYPERLINK("' + v + '")' };
+        } else c.v = v;
+      })
+    );
+  });
   function ribbon() {
     $('rtabs').innerHTML = RT.map(
       (k) =>
@@ -1278,8 +1325,15 @@
         g(
           u('talk'),
           CONT.map(
-            ([k, l, h]) =>
-              '<a class="rbtn" href="' + h + '" target="_blank" rel="noopener">' + ico(k) + l + '</a>'
+            ([k, l, h, cod]) =>
+              '<a class="rbtn" href="' +
+              h +
+              '"' +
+              (cod ? ' data-gf-link="' + cod + '"' : '') +
+              ' target="_blank" rel="noopener">' +
+              ico(k) +
+              l +
+              '</a>'
           ).join('')
         );
     } else if (st.rtab === 'form') {

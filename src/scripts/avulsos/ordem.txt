@@ -17,3 +17,4 @@
 17-tamanho-do-titulo-pos-creditos.js
 18-rolagem-suave.js
 19-barra-animada.js
+@comum/contatos.js

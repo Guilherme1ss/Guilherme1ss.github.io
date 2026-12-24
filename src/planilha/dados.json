@@ -26190,10 +26190,14 @@
           "r": 7,
           "c": 4,
           "k": "td",
-          "v": "guilherme.ferreira1ss@gmail.com",
+          "v": {
+            "pt": "Clique para ver",
+            "en": "Click to show"
+          },
           "cs": 5,
           "m": 3,
-          "cls": "sel"
+          "cls": "sel",
+          "cod": "bW9jLmxpYW1nQHNzMWFyaWVycmVmLmVtcmVobGl1Zw=="
         },
         {
           "r": 7,
@@ -26203,14 +26207,15 @@
             "pt": "Abrir ▸",
             "en": "Open ▸"
           },
-          "href": "mailto:guilherme.ferreira1ss@gmail.com",
+          "href": "#contato",
           "cs": 4,
           "m": 4,
           "cls": "ext",
           "f": {
-            "pt": "=HIPERLINK(\"mailto:guilherme.ferreira1ss@gmail.com\")",
-            "en": "=HYPERLINK(\"mailto:guilherme.ferreira1ss@gmail.com\")"
-          }
+            "pt": "=HIPERLINK(\"Clique para ver\")",
+            "en": "=HYPERLINK(\"Click to show\")"
+          },
+          "cod": "bW9jLmxpYW1nQHNzMWFyaWVycmVmLmVtcmVobGl1ZzpvdGxpYW0="
         },
         {
           "r": 8,
@@ -26224,10 +26229,14 @@
           "r": 8,
           "c": 4,
           "k": "td",
-          "v": "(71) 99714-0258",
+          "v": {
+            "pt": "Clique para ver",
+            "en": "Click to show"
+          },
           "cs": 5,
           "m": 3,
-          "cls": "sel"
+          "cls": "sel",
+          "cod": "ODUyMC00MTc5OSApMTco"
         },
         {
           "r": 8,
@@ -26237,14 +26246,15 @@
             "pt": "Abrir ▸",
             "en": "Open ▸"
           },
-          "href": "https://wa.me/5571997140258",
+          "href": "#contato",
           "cs": 4,
           "m": 4,
           "cls": "ext",
           "f": {
-            "pt": "=HIPERLINK(\"https://wa.me/5571997140258\")",
-            "en": "=HYPERLINK(\"https://wa.me/5571997140258\")"
-          }
+            "pt": "=HIPERLINK(\"Clique para ver\")",
+            "en": "=HYPERLINK(\"Click to show\")"
+          },
+          "cod": "ODUyMDQxNzk5MTc1NS9lbS5hdy8vOnNwdHRo"
         },
         {
           "r": 9,
