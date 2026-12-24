@@ -75,6 +75,32 @@ def trocar_dados(html):
     return re.sub(r"<!--DADOS:([\w-]+)-->", lambda m: dados_script(m.group(1) + ".json"), html)
 
 
+def proteger(html, *embutidas):
+    """Põe a Content-Security-Policy no <head>: o navegador só roda os scripts do site e os do Clarity, e só
+    manda dados para o próprio site e para o Clarity. Cada script embutido entra pelo hash do conteúdo.
+    `embutidas` são páginas abertas dentro desta por srcdoc, que herdam a mesma regra."""
+    hashes = []
+    for pagina in (html, *embutidas):
+        sem_dados = re.sub(r"<script type=.*?</script>", "", pagina, flags=re.S)
+        for js in re.findall(r"<script>(.*?)</script>", sem_dados, flags=re.S):
+            h = base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode()
+            hashes.append(f"'sha256-{h}'")
+    clarity = "https://*.clarity.ms"
+    regras = "; ".join([
+        "default-src 'self'",
+        " ".join(["script-src 'self'", *hashes, clarity]),
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' data: https://fonts.gstatic.com",
+        f"img-src 'self' data: blob: {clarity} https://c.bing.com",
+        f"connect-src 'self' {clarity} https://c.bing.com",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+    ])
+    marca = '<meta charset="utf-8">'
+    return html.replace(marca, f'{marca}<meta http-equiv="Content-Security-Policy" content="{regras}">', 1)
+
+
 # ---------- partes do site ----------
 
 def css(embutir_fontes):
@@ -212,9 +238,9 @@ BIBLIOTECAS = ["gsap.min.js", "SplitText.min.js"]
 def gerar(um_arquivo=False):
     """Devolve {caminho relativo à raiz: conteúdo (str ou bytes)}."""
     saida = {
-        "index.html": index(um_arquivo),
-        "404.html": pagina_404(),
-        "planilha/index.html": planilha(um_arquivo),
+        "index.html": proteger(index(um_arquivo), ler("dados", "resumo_semanal.html")),
+        "404.html": proteger(pagina_404()),
+        "planilha/index.html": proteger(planilha(um_arquivo)),
         "relatorios/resumo_semanal.html": ler("dados", "resumo_semanal.html"),
     }
     if not um_arquivo:
