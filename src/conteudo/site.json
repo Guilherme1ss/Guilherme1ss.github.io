@@ -21,14 +21,14 @@
   "contatos": [
     {
       "nome": "E-mail",
-      "texto": "guilherme.ferreira1ss@gmail.com",
-      "link": "mailto:guilherme.ferreira1ss@gmail.com",
+      "texto_cod": "bW9jLmxpYW1nQHNzMWFyaWVycmVmLmVtcmVobGl1Zw==",
+      "link_cod": "bW9jLmxpYW1nQHNzMWFyaWVycmVmLmVtcmVobGl1ZzpvdGxpYW0=",
       "icone": "email"
     },
     {
       "nome": "WhatsApp",
-      "texto": "(71) 99714-0258",
-      "link": "https://wa.me/5571997140258",
+      "texto_cod": "ODUyMC00MTc5OSApMTco",
+      "link_cod": "ODUyMDQxNzk5MTc1NS9lbS5hdy8vOnNwdHRo",
       "icone": "whatsapp"
     },
     {

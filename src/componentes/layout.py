@@ -25,10 +25,23 @@ def cabecalho(site):
     )
 
 
+def endereco(c):
+    """href do contato. Os que têm "link_cod" vão embaralhados e só abrem com scripts/comum/contatos.js."""
+    if "link_cod" in c:
+        return f'href="#/contato" data-gf-link="{c["link_cod"]}"'
+    return f'href="{c["link"]}"'
+
+
+def texto_contato(c):
+    if "texto_cod" in c:
+        return f'<bdi data-gf-texto="{c["texto_cod"]}">Clique para ver</bdi>'
+    return c["texto"]
+
+
 def lista_contatos(site):
     """Lista da página Contato."""
     itens = "".join(
-        f'  <li><a href="{c["link"]}"{LINK_EXTERNO}><span>{c["nome"]}</span>{c["texto"]}{LINK_FORA}</a></li>\n' for c in site["contatos"]
+        f'  <li><a {endereco(c)}{LINK_EXTERNO}><span>{c["nome"]}</span>{texto_contato(c)}{LINK_FORA}</a></li>\n' for c in site["contatos"]
     )
     return f'<ul class="contact">\n{itens}</ul>'
 
@@ -40,7 +53,7 @@ def rodape(site):
     if site.get("acompanhamento", {}).get("clarity_id"):
         paginas += '<li><button type="button" class="fpriv" data-privacidade>Privacidade</button></li>'
     contatos = "".join(
-        f'\n      <li><a href="{c["link"]}"{LINK_EXTERNO}>{icone_rodape(c["icone"])}{c["nome"]}</a></li>' for c in site["contatos"]
+        f'\n      <li><a {endereco(c)}{LINK_EXTERNO}>{icone_rodape(c["icone"])}{c["nome"]}</a></li>' for c in site["contatos"]
     )
     return (
         '<footer class="foot"><div class="page">\n  <div class="ftop">\n'

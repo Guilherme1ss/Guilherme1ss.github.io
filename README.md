@@ -85,6 +85,14 @@ O site, o modo planilha e a página 404 podem medir as visitas com o [Microsoft 
 - **Origem do LinkedIn:** o LinkedIn nem sempre manda a origem. Use links com `?utm_source=linkedin` no perfil e `?utm_source=curriculo` no currículo (ex.: `https://guilherme1ss.github.io/?utm_source=linkedin`) para o Clarity separar as visitas.
 - **Prévia:** `GF_CLARITY_ID=previa python3 src/build.py --saida /tmp/previa` gera o site com o bloco de privacidade sem carregar o Clarity.
 
+## Proteção do site
+
+O repositório é público e o GitHub Pages publica tudo que está nele, inclusive `src/`. Por isso, nunca ponha aqui nada que não possa ser visto por qualquer pessoa.
+
+- **Contatos escondidos dos robôs:** o e-mail e o WhatsApp ficam embaralhados em `src/conteudo/site.json` (`texto_cod` e `link_cod`), em `src/planilha/dados.json` (`cod`) e em `src/planilha/app.js`. O `src/scripts/comum/contatos.js` mostra os dois no primeiro gesto da pessoa (mouse, toque, rolagem ou teclado). Isso para os robôs simples; não é criptografia. Para trocar um contato, gere o código com `python3 src/build.py --esconder "texto"` (use também para o link).
+- **Scripts de fora bloqueados:** o `build.py` põe nas três páginas uma Content-Security-Policy, que só deixa rodar os scripts do site e os do Clarity. Se um dia entrar um serviço novo (fonte, vídeo, formulário), inclua o endereço dele em `proteger()` no `build.py`.
+- **`robots.txt`:** pede aos robôs que coletam páginas para treinar IA ou montar bases de dados que não leiam o site. Google, Bing e as buscas seguem liberados. Só funciona com robôs que respeitam o pedido.
+
 ## Como adicionar um projeto novo
 
 1. Em `src/conteudo/projetos.json`, copie o bloco de um projeto parecido e mude os campos:

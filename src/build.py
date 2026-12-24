@@ -75,6 +75,37 @@ def trocar_dados(html):
     return re.sub(r"<!--DADOS:([\w-]+)-->", lambda m: dados_script(m.group(1) + ".json"), html)
 
 
+def esconder(texto):
+    """Embaralha um contato para os robôs não lerem. scripts/comum/contatos.js desfaz no navegador."""
+    return base64.b64encode(texto[::-1].encode("ascii")).decode()
+
+
+def proteger(html, *embutidas):
+    """Põe a Content-Security-Policy no <head>: o navegador só roda os scripts do site e os do Clarity, e só
+    manda dados para o próprio site e para o Clarity. Cada script embutido entra pelo hash do conteúdo.
+    `embutidas` são páginas abertas dentro desta por srcdoc, que herdam a mesma regra."""
+    hashes = []
+    for pagina in (html, *embutidas):
+        sem_dados = re.sub(r"<script type=.*?</script>", "", pagina, flags=re.S)
+        for js in re.findall(r"<script>(.*?)</script>", sem_dados, flags=re.S):
+            h = base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode()
+            hashes.append(f"'sha256-{h}'")
+    clarity = "https://*.clarity.ms"
+    regras = "; ".join([
+        "default-src 'self'",
+        " ".join(["script-src 'self'", *hashes, clarity]),
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' data: https://fonts.gstatic.com",
+        f"img-src 'self' data: blob: {clarity} https://c.bing.com",
+        f"connect-src 'self' {clarity} https://c.bing.com",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+    ])
+    marca = '<meta charset="utf-8">'
+    return html.replace(marca, f'{marca}<meta http-equiv="Content-Security-Policy" content="{regras}">', 1)
+
+
 # ---------- partes do site ----------
 
 def css(embutir_fontes):
@@ -190,13 +221,17 @@ def pagina_404():
     )
 
 
+def js_planilha():
+    return ler("scripts", "comum", "contatos.js") + ler("planilha", "app.js")
+
+
 def planilha(um_arquivo):
     if um_arquivo:
         estilos = f'<style>{ler("planilha", "estilo.css")}</style>'
-        scripts = f'<script>{ler("planilha", "app.js")}</script>'
+        scripts = f"<script>{js_planilha()}</script>"
     else:
         estilos = f'<link rel="stylesheet" href="../assets/planilha.css?v={versao(ler("planilha", "estilo.css"))}">'
-        scripts = f'<script src="../assets/planilha.js?v={versao(ler("planilha", "app.js"))}"></script>'
+        scripts = f'<script src="../assets/planilha.js?v={versao(js_planilha())}"></script>'
     return preencher(
         ler("planilha", "modelo.html"), icones=ICONES, estilos=estilos, corpo=ler("planilha", "corpo.html"),
         dados=json_embutido(ler("planilha", "dados.json")), scripts=scripts, acompanhamento=acompanhamento(),
@@ -212,9 +247,9 @@ BIBLIOTECAS = ["gsap.min.js", "SplitText.min.js"]
 def gerar(um_arquivo=False):
     """Devolve {caminho relativo à raiz: conteúdo (str ou bytes)}."""
     saida = {
-        "index.html": index(um_arquivo),
-        "404.html": pagina_404(),
-        "planilha/index.html": planilha(um_arquivo),
+        "index.html": proteger(index(um_arquivo), ler("dados", "resumo_semanal.html")),
+        "404.html": proteger(pagina_404()),
+        "planilha/index.html": proteger(planilha(um_arquivo)),
         "relatorios/resumo_semanal.html": ler("dados", "resumo_semanal.html"),
     }
     if not um_arquivo:
@@ -222,7 +257,7 @@ def gerar(um_arquivo=False):
         saida["assets/site.js"] = js_site()
         saida["assets/powerbi.js"] = js_powerbi()
         saida["assets/planilha.css"] = ler("planilha", "estilo.css")
-        saida["assets/planilha.js"] = ler("planilha", "app.js")
+        saida["assets/planilha.js"] = js_planilha()
         for nome in BIBLIOTECAS:
             saida["assets/bibliotecas/" + nome] = ler("bibliotecas", nome)
         for nome in sorted(os.listdir(caminho("fontes"))):
@@ -246,7 +281,11 @@ def main():
     ap.add_argument("--um-arquivo", action="store_true", help="embute CSS, JS e fontes no HTML")
     ap.add_argument("--saida", default=RAIZ, help="pasta onde escrever (padrão: raiz do repositório)")
     ap.add_argument("--traducao", action="store_true", help="lista textos sem tradução para o inglês")
+    ap.add_argument("--esconder", metavar="TEXTO", help="mostra o código de um contato para o site.json e a planilha")
     a = ap.parse_args()
+    if a.esconder:
+        print(esconder(a.esconder))
+        return 0
     saida = gerar(a.um_arquivo)
     if a.traducao:
         from traducao import faltando

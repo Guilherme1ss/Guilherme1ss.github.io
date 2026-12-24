@@ -42,7 +42,6 @@ Power BI, DAX, SQL, BigQuery
 Python, Playwright, Streamlit
 Web scraping
 Games
-guilherme.ferreira1ss@gmail.com
 LinkedIn
 guilherme-ferreira
 GitHub
